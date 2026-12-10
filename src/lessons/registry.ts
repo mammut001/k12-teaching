@@ -24,6 +24,11 @@ import ErciLesson from "./math/erci";
 import HanshuLesson from "./math/hanshu";
 import ZhishuLesson from "./math/zhishu";
 import SanjiaoLesson from "./math/sanjiao";
+import XiangliangLesson from "./math/xiangliang";
+import FushuLesson from "./math/fushu";
+import LitiLesson from "./math/liti";
+import TongjiLesson from "./math/tongji";
+import GailvLesson from "./math/gailv";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -201,6 +206,31 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   math: {
+    gailv: {
+      title: "概率",
+      description: "人教 A 版必修第二册第十章：掷两枚骰子看频率趋近概率，古典概型与相互独立事件。",
+      Component: GailvLesson,
+    },
+    tongji: {
+      title: "统计",
+      description: "人教 A 版必修第二册第九章：频率分布直方图，平均数、中位数、百分位数的估计，偏态数据中平均数与中位数的关系。",
+      Component: TongjiLesson,
+    },
+    liti: {
+      title: "立体几何初步",
+      description: "人教 A 版必修第二册第八章：可旋转的柱、锥、台、球（虚线表示看不见的棱），表面积与体积，圆锥侧面展开图。",
+      Component: LitiLesson,
+    },
+    fushu: {
+      title: "复数",
+      description: "人教 A 版必修第二册第七章：复平面上的加法与乘法（模相乘、辐角相加）、共轭与模，复数的乘除运算。",
+      Component: FushuLesson,
+    },
+    xiangliang: {
+      title: "平面向量及其应用",
+      description: "人教 A 版必修第二册第六章：拖动向量看加法、减法、数量积与投影，余弦定理和正弦定理解三角形。",
+      Component: XiangliangLesson,
+    },
     sanjiao: {
       title: "三角函数",
       description: "人教 A 版必修第一册第五章：单位圆上的正弦余弦、正弦曲线的生成，y = A sin(ωx + φ)的伸缩平移与求解析式。",

@@ -149,12 +149,12 @@ export function mark(ctx: CanvasRenderingContext2D, C: Palette, px: number, py: 
 }
 
 /** A draggable handle: a filled dot with a soft halo. */
-export function handle(ctx: CanvasRenderingContext2D, C: Palette, px: number, py: number, color: string, label?: string, active = false) {
+export function handle(ctx: CanvasRenderingContext2D, C: Palette, px: number, py: number, color: string, label?: string, active = false, left = false) {
   ctx.beginPath();
   ctx.arc(px, py, active ? 13 : 11, 0, 7);
   ctx.fillStyle = alpha(color, 0.18);
   ctx.fill();
-  mark(ctx, C, px, py, color, label, { r: 6 });
+  mark(ctx, C, px, py, color, label, left ? { r: 6, al: "right", dx: -10 } : { r: 6 });
 }
 
 /* ───────────── dragging on a canvas ───────────── */
@@ -234,3 +234,114 @@ export const poly = (...ts: [number, string][]) => {
   for (const [c, v] of ts) out += term(c, v, out === "");
   return out || "0";
 };
+
+/* ───────────── 3D wireframes (convex solids) ───────────── */
+
+export type P3 = [number, number, number];
+export type Mesh = { v: P3[]; f: number[][]; smooth?: boolean };
+
+/** Orthographic projection after rotating by `view` (y up on screen, z away from the viewer). */
+export function proj(p: P3, view: { yaw: number; pitch: number }, cx: number, cy: number, s: number) {
+  const [x, y, z] = rotP(p, view);
+  return [cx + x * s, cy - y * s, z] as const;
+}
+function rotP([x, y, z]: P3, v: { yaw: number; pitch: number }): P3 {
+  const cy = Math.cos(v.yaw),
+    sy = Math.sin(v.yaw),
+    cp = Math.cos(v.pitch),
+    sp = Math.sin(v.pitch);
+  const x1 = cy * x + sy * z,
+    z1 = -sy * x + cy * z;
+  return [x1, cp * y - sp * z1, sp * y + cp * z1];
+}
+
+/**
+ * Draw a convex mesh textbook-style: visible edges solid, hidden edges dashed, front faces lightly filled.
+ * Edges between nearly coplanar faces (a cylinder's side strips) are drawn only on the silhouette.
+ */
+export function drawMesh(ctx: CanvasRenderingContext2D, C: Palette, m: Mesh, view: { yaw: number; pitch: number }, cx: number, cy: number, s: number, o: { col?: string; fill?: string; hidden?: boolean } = {}) {
+  const R = m.v.map((p) => rotP(p, view));
+  const cen = R.reduce((a, p) => [a[0] + p[0] / R.length, a[1] + p[1] / R.length, a[2] + p[2] / R.length] as P3, [0, 0, 0] as P3);
+  const norm = m.f.map((f) => {
+    const [a, b, c] = [R[f[0]], R[f[1]], R[f[2]]];
+    const u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]],
+      w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]];
+    let n: P3 = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]];
+    const fc = f.reduce((acc, i) => [acc[0] + R[i][0] / f.length, acc[1] + R[i][1] / f.length, acc[2] + R[i][2] / f.length] as P3, [0, 0, 0] as P3);
+    if (n[0] * (fc[0] - cen[0]) + n[1] * (fc[1] - cen[1]) + n[2] * (fc[2] - cen[2]) < 0) n = [-n[0], -n[1], -n[2]];
+    const l = Math.hypot(...n) || 1;
+    return [n[0] / l, n[1] / l, n[2] / l] as P3;
+  });
+  const front = norm.map((n) => n[2] < -1e-6);
+  const X = (i: number) => cx + R[i][0] * s,
+    Y = (i: number) => cy - R[i][1] * s;
+  // faint fill on the faces that face us
+  ctx.fillStyle = o.fill ?? alpha(C.blue, 0.07);
+  m.f.forEach((f, k) => {
+    if (!front[k]) return;
+    ctx.beginPath();
+    f.forEach((i, j) => (j ? ctx.lineTo(X(i), Y(i)) : ctx.moveTo(X(i), Y(i))));
+    ctx.closePath();
+    ctx.fill();
+  });
+  const edges = new Map<string, number[]>();
+  m.f.forEach((f, k) =>
+    f.forEach((a, j) => {
+      const b = f[(j + 1) % f.length];
+      const key = a < b ? `${a}-${b}` : `${b}-${a}`;
+      edges.set(key, [...(edges.get(key) ?? []), k]);
+    }),
+  );
+  const solid: [number, number][] = [],
+    dashed: [number, number][] = [];
+  for (const [key, fs] of edges) {
+    const [a, b] = key.split("-").map(Number);
+    const [f1, f2] = fs;
+    const n1 = norm[f1],
+      n2 = f2 === undefined ? n1 : norm[f2];
+    const feature = n1[0] * n2[0] + n1[1] * n2[1] + n1[2] * n2[2] < 0.94;
+    const vis = front[f1] || (f2 !== undefined && front[f2]);
+    const sil = f2 !== undefined && front[f1] !== front[f2];
+    if (feature) (vis ? solid : dashed).push([a, b]);
+    else if (sil) solid.push([a, b]);
+  }
+  ctx.lineCap = "round";
+  if (o.hidden !== false) {
+    ctx.strokeStyle = alpha(o.col ?? C.ink, 0.55);
+    ctx.lineWidth = 1.3;
+    ctx.setLineDash([5, 4]);
+    ctx.beginPath();
+    for (const [a, b] of dashed) {
+      ctx.moveTo(X(a), Y(a));
+      ctx.lineTo(X(b), Y(b));
+    }
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+  ctx.strokeStyle = o.col ?? C.ink;
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  for (const [a, b] of solid) {
+    ctx.moveTo(X(a), Y(a));
+    ctx.lineTo(X(b), Y(b));
+  }
+  ctx.stroke();
+  return { X, Y, R };
+}
+
+/** Prism/frustum/cone family: a ring of radius r1 at y0 and r2 at y1 (r2 = 0 gives a cone or pyramid). */
+export function lathe(n: number, r1: number, r2: number, y0: number, y1: number, phase = 0): Mesh {
+  const v: P3[] = [];
+  const ang = (k: number) => phase + (2 * Math.PI * k) / n;
+  for (let k = 0; k < n; k++) v.push([r1 * Math.cos(ang(k)), y0, r1 * Math.sin(ang(k))]);
+  const f: number[][] = [Array.from({ length: n }, (_, k) => k)];
+  if (r2 < 1e-9) {
+    v.push([0, y1, 0]);
+    for (let k = 0; k < n; k++) f.push([k, (k + 1) % n, n]);
+  } else {
+    for (let k = 0; k < n; k++) v.push([r2 * Math.cos(ang(k)), y1, r2 * Math.sin(ang(k))]);
+    f.push(Array.from({ length: n }, (_, k) => n + k));
+    for (let k = 0; k < n; k++) f.push([k, (k + 1) % n, n + ((k + 1) % n), n + k]);
+  }
+  return { v, f };
+}

@@ -82,6 +82,7 @@ export function drawPlot(
   ctx.lineWidth = 1;
   for (let v = Math.ceil(P.y0 / ys) * ys; v <= P.y1 + 1e-9; v += ys) {
     ctx.strokeStyle = C.line;
+    ctx.lineWidth = 1;
     seg(box.L, Y(v), box.L + box.W, Y(v));
     txt(sig(v), box.L - 6, Y(v), C.mute, "right", "11px " + FF);
   }
@@ -90,6 +91,7 @@ export function drawPlot(
     txt(sig(v), X(v), box.T + box.H + 13, C.mute, "center", "11px " + FF);
   }
   ctx.strokeStyle = C.ink;
+  ctx.lineWidth = 1.2;
   ctx.beginPath();
   ctx.moveTo(box.L, box.T);
   ctx.lineTo(box.L, box.T + box.H);

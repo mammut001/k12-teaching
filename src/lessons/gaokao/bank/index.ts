@@ -2,13 +2,13 @@ import { CHEM_BANK } from "./chem";
 import { CHEM_PAPER_1 } from "./chem-paper-1";
 import { MATH_BANK } from "./math";
 import { MATH_PAPER_1 } from "./math-paper-1";
-import type { Paper, Question } from "./types";
+import type { Paper, Question, Subject } from "./types";
 
 const ORDER = { 单选: 0, 多选: 1, 填空: 2, 解答: 3 } as const;
 /** Show a bank grouped by question type, keeping the written order inside each type. */
 const byType = (qs: Question[]) => qs.map((q, i) => [q, i] as const).sort((a, b) => ORDER[a[0].type] - ORDER[b[0].type] || a[1] - b[1]).map(([q]) => q);
 
-export type Bank = { id: string; subject: "数学" | "化学"; title: string; lede: string; qs: Question[] };
+export type Bank = { id: string; subject: Subject; title: string; lede: string; qs: Question[] };
 
 export const BANKS: Record<string, Bank> = {
   math: {

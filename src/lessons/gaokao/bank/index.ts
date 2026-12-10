@@ -4,6 +4,10 @@ import { MATH_BANK } from "./math";
 import { MATH_PAPER_1 } from "./math-paper-1";
 import type { Paper, Question } from "./types";
 
+const ORDER = { 单选: 0, 多选: 1, 填空: 2, 解答: 3 } as const;
+/** Show a bank grouped by question type, keeping the written order inside each type. */
+const byType = (qs: Question[]) => qs.map((q, i) => [q, i] as const).sort((a, b) => ORDER[a[0].type] - ORDER[b[0].type] || a[1] - b[1]).map(([q]) => q);
+
 export type Bank = { id: string; subject: "数学" | "化学"; title: string; lede: string; qs: Question[] };
 
 export const BANKS: Record<string, Bank> = {
@@ -12,14 +16,14 @@ export const BANKS: Record<string, Bank> = {
     subject: "数学",
     title: "数学题库",
     lede: "按新高考数学卷的题型编写的原创题：单选、多选、填空、解答。选择填空自动判分，解答题给出分步评分标准；每道题都有讲解，并链接回对应的课和高考专题。",
-    qs: MATH_BANK,
+    qs: byType(MATH_BANK),
   },
   chem: {
     id: "chem",
     subject: "化学",
     title: "化学题库",
     lede: "按新高考化学卷的常考角度编写的原创题：选择题逐项讲清对错理由，非选择题（反应原理、工艺流程、实验、有机）给出分步评分标准；每道题都链接回对应的课和高考专题。",
-    qs: CHEM_BANK,
+    qs: byType(CHEM_BANK),
   },
 };
 

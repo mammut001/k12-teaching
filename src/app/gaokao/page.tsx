@@ -20,12 +20,18 @@ const STEPS = [
   },
   {
     n: "2",
+    t: "真题拆解",
+    d: "把 2026 年的解答题拆开：考了什么、说明了什么；再列出照着同一题型写的原创仿题，学完真题直接练。",
+    href: "/gaokao/zhenti",
+  },
+  {
+    n: "3",
     t: "题库",
     d: "按新高考题型写的原创题，按考点筛选。选择、填空当场判分；解答题给分步评分标准，看清每一分给在哪一步。",
     href: "#tiku",
   },
   {
-    n: "3",
+    n: "4",
     t: "模拟卷",
     d: "整卷限时作答，交卷后自动判分，按考点算得分率，失分的考点直接链接回该补的课。",
     href: "#moni",
@@ -49,16 +55,16 @@ export default function GaokaoHub() {
       <Band>
         <h1 className="text-[clamp(36px,5.4vw,54px)] font-bold tracking-[-0.01em]">高考专区</h1>
         <p className="mt-3 max-w-[40em] text-lg text-muted-foreground">
-          学的时候是一步一个公式，考的时候是几个知识点拧在一起。这里把课本和考场之间的路拆成三段：先看大题怎么从课本长出来，再在题库里按考点练，最后用整卷模拟检验。
+          学的时候是一步一个公式，考的时候是几个知识点拧在一起。这里把课本和考场之间的路拆成四段：先看大题怎么从课本长出来，再拆真题、看我们照着题型出的仿题，然后在题库里按考点练，最后用整卷模拟检验。
         </p>
-        <ol className="mt-6 grid gap-4 md:grid-cols-3">
+        <ol className="mt-6 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
           {STEPS.map((s) => (
             <li key={s.n}>
-              <a href={s.href} className="block h-full rounded-xl border p-5 hover:bg-muted">
+              <Link href={s.href} className="block h-full rounded-xl border p-5 hover:bg-muted">
                 <span className="grid size-9 place-items-center rounded-full bg-carmine font-bold text-white">{s.n}</span>
                 <h2 className="mt-3 text-xl font-bold">{s.t}</h2>
                 <p className="mt-1.5 text-[15px] text-muted-foreground">{s.d}</p>
-              </a>
+              </Link>
             </li>
           ))}
         </ol>

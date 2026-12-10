@@ -1,0 +1,106 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+
+import { Band, BandTitle } from "@/components/lesson/band";
+import { LessonHeader } from "@/components/lesson/lesson-header";
+import { Tex } from "@/lessons/gaokao/bank/tex";
+import { METHOD, ZHENTI } from "@/lessons/gaokao/bank/zhenti";
+import { Tag } from "@/lessons/gaokao/kit";
+
+export const metadata: Metadata = {
+  title: "真题拆解与仿题",
+  description: "把 2026 年高考数学、化学的解答题拆开：考了什么、说明了什么，再照着题型写原创仿题。",
+};
+
+export default function ZhentiPage() {
+  return (
+    <>
+      <LessonHeader
+        title="真题拆解与仿题"
+        where={
+          <>
+            高考专区
+            <br />
+            2026 数学 · 化学
+          </>
+        }
+        lede="先学真题，再自己出题。每道真题只写出处、考点和设问结构（用我们自己的话转述，不转载原题），然后列出本站照着这个题型写的原创仿题，点进去就能做、看讲解。"
+        back={{ href: "/gaokao", label: "高考专区" }}
+      />
+      <Band className="pt-0">
+        <ol className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          {METHOD.map((m, i) => (
+            <li key={m.t} className="flex gap-3 rounded-xl border p-4">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full bg-carmine font-serif text-lg font-bold text-white">{m.t}</span>
+              <p className="text-[15px]">
+                <b className="mr-1">第 {i + 1} 步</b>
+                <span className="text-muted-foreground">{m.d}</span>
+              </p>
+            </li>
+          ))}
+        </ol>
+      </Band>
+
+      {ZHENTI.map((p) => (
+        <Band ruled key={p.paper}>
+          <span className="text-sm font-medium text-muted-foreground">{p.subject}</span>
+          <BandTitle title={p.paper} />
+          <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+            {p.sources.map((s) => (
+              <a key={s.href} href={s.href} target="_blank" rel="noreferrer" className="text-prussian underline">
+                {s.site} ↗
+              </a>
+            ))}
+          </p>
+          <div className="mt-5 grid gap-4">
+            {p.items.map((it) => (
+              <article key={it.no} className="grid gap-4 rounded-xl border p-4 sm:p-5 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)]">
+                <div>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Tag kind="真题" />
+                    <b className="text-lg">{it.no}</b>
+                    <span className="text-muted-foreground">
+                      <Tex>{it.topic}</Tex>
+                    </span>
+                  </div>
+                  <p className="mt-2 text-[16px]">
+                    <span className="mr-1 text-sm font-semibold text-muted-foreground">考了什么</span>
+                    <Tex>{it.asks}</Tex>
+                  </p>
+                  <p className="mt-1.5 text-[16px]">
+                    <span className="mr-1 text-sm font-semibold text-carmine">说明了什么</span>
+                    <Tex>{it.lesson}</Tex>
+                  </p>
+                </div>
+                <div className="rounded-lg bg-panel p-3.5">
+                  <div className="flex items-center gap-2">
+                    <Tag kind="原创" />
+                    <b>本站仿题</b>
+                  </div>
+                  <p className="mt-1.5 text-[15px] text-muted-foreground">
+                    <Tex>{it.keep}</Tex>
+                  </p>
+                  <ul className="mt-2 grid gap-1">
+                    {it.ours.map((o) => (
+                      <li key={o.href + o.label}>
+                        <Link href={o.href} className="text-[15px] text-prussian underline">
+                          <Tex>{o.label}</Tex>
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </article>
+            ))}
+          </div>
+        </Band>
+      ))}
+
+      <Band ruled>
+        <p className="max-w-[46em] text-[15px] text-muted-foreground">
+          真题的考点与设问结构依据上面链接的公开评析与解析转述；原题请到原卷或链接页面查看。仿题全部为本站原创，数据与情境均已改写，答案经程序复算。
+        </p>
+      </Band>
+    </>
+  );
+}

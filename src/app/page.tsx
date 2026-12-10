@@ -134,9 +134,10 @@ export default function Home() {
             <Link href="/gaokao">进入高考专区</Link>
           </Button>
         </div>
-        <div className="mt-6 grid gap-5 md:grid-cols-3">
+        <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {[
-            { t: "大题专题", d: "数学 6 类、化学 4 类大题：真题出处、三级台阶、互动图和按得分点批改的例题。", href: "/gaokao#zhuanti", cta: "看专题" },
+            { t: "大题专题", d: "物理 6 类、数学 6 类、化学 4 类大题：真题出处、三级台阶、互动图和按得分点批改的例题。", href: "/gaokao#zhuanti", cta: "看专题" },
+            { t: "真题拆解", d: "2026 年真题考了什么、说明了什么，以及照着同一题型写的原创仿题。", href: "/gaokao/zhenti", cta: "看拆解" },
             { t: "题库", d: "按新高考题型写的原创题，按考点筛选，当场判分，每题有讲解和易错点。", href: "/gaokao#tiku", cta: "去刷题" },
             { t: "模拟卷", d: "整卷限时作答，自动判分，按考点给出得分率和该回去补的课。", href: "/gaokao#moni", cta: "去考一场" },
           ].map((c) => (

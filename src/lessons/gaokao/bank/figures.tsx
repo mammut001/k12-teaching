@@ -150,9 +150,35 @@ function Hyper() {
   );
 }
 
+/** 直三棱柱 ABC-A₁B₁C₁，D 为 BC 中点 */
+function Prism() {
+  const A = [70, 235],
+    B = [235, 235],
+    C = [150, 190],
+    A1 = [70, 85],
+    B1 = [235, 85],
+    C1 = [150, 40];
+  const D = [(B[0] + C[0]) / 2, (B[1] + C[1]) / 2];
+  return (
+    <svg viewBox="0 0 300 260" className="h-auto w-full" role="img" aria-label="直三棱柱 ABC-A1B1C1 示意图">
+      <path d={`M${A} L${B} L${B1} L${C1} L${A1} Z M${A1} L${B1} M${A1} L${B}`} {...ink} />
+      <path d={`M${A} L${C} L${B} M${C} L${C1} M${A} L${D} M${A1} L${C}`} {...hid} />
+      <path d={`M${A1} L${D}`} stroke="var(--red)" strokeWidth={1.4} strokeDasharray="5 4" fill="none" />
+      <Pt x={A[0]} y={A[1]} t="A" dx={-10} dy={14} />
+      <Pt x={B[0]} y={B[1]} t="B" dx={8} dy={16} />
+      <Pt x={C[0]} y={C[1]} t="C" dx={-4} dy={-8} />
+      <Pt x={D[0]} y={D[1]} t="D" dx={10} dy={-4} />
+      <Pt x={A1[0]} y={A1[1]} t="A₁" dx={-14} dy={4} />
+      <Pt x={B1[0]} y={B1[1]} t="B₁" dx={14} dy={4} />
+      <Pt x={C1[0]} y={C1[1]} t="C₁" dy={-8} />
+    </svg>
+  );
+}
+
 export const FIGS: Record<string, () => React.ReactElement> = {
   pabc: Pabc,
   pabcd: Pabcd,
   ellipse: Ellipse,
   hyper: Hyper,
+  prism: Prism,
 };

@@ -32,7 +32,7 @@ function pieces(s: string) {
 
 /** Plain text with $inline$ and $$display$$ maths; "\n" breaks the line, "____" is a blank to fill. */
 export function Tex({ children, className }: { children: string; className?: string }) {
-  const parts = React.useMemo(() => pieces(children), [children]);
+  const parts = pieces(children);
   return (
     <span className={cn("leading-[1.9]", className)}>
       {parts.map((p, i) =>

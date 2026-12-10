@@ -61,7 +61,7 @@ function Card({ q, no, mark, onMark }: { q: Question; no: number; mark?: Mark; o
   };
 
   return (
-    <article id={q.id} className={cn("scroll-mt-20 rounded-xl border p-4 sm:p-5", mark === "ok" && "border-ok/60", mark === "bad" && "border-carmine/60")}>
+    <article id={q.id} className={cn("scroll-mt-36 rounded-xl border p-4 sm:p-5", mark === "ok" && "border-ok/60", mark === "bad" && "border-carmine/60")}>
       <div className="flex items-start justify-between gap-3">
         <Meta q={q} no={`${no}.`} />
         {mark && (
@@ -177,10 +177,10 @@ export function QuestionBank({ bankId, questions }: { bankId: string; questions:
 
   return (
     <div>
-      <div className="sticky top-14 z-20 -mx-[max(5vw,16px)] border-b bg-background/95 px-[max(5vw,16px)] py-3 backdrop-blur">
+      <div className="z-20 -mx-[max(5vw,16px)] border-b bg-background/95 px-[max(5vw,16px)] py-3 backdrop-blur sm:sticky sm:top-14">
         <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
           <div className="flex flex-wrap gap-1.5" role="group" aria-label="题型">
-            {TYPES.map((t) => (
+            {TYPES.filter((t) => t === "全部" || questions.some((q) => q.type === t)).map((t) => (
               <Chip key={t} on={type === t} onClick={() => setType(t)}>
                 {t}
               </Chip>

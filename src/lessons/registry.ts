@@ -29,6 +29,9 @@ import FushuLesson from "./math/fushu";
 import LitiLesson from "./math/liti";
 import TongjiLesson from "./math/tongji";
 import GailvLesson from "./math/gailv";
+import KongjianLesson from "./math/kongjian";
+import ZhixianyuanLesson from "./math/zhixianyuan";
+import YuanzhuiLesson from "./math/yuanzhui";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -290,6 +293,21 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   math: {
+    yuanzhui: {
+      title: "圆锥曲线的方程",
+      description: "人教 A 版选择性必修第一册第三章：沿椭圆、双曲线、抛物线拖动点，验证定义中的距离关系，离心率与焦点三角形。",
+      Component: YuanzhuiLesson,
+    },
+    zhixianyuan: {
+      title: "直线和圆的方程",
+      description: "人教 A 版选择性必修第一册第二章：拖动直线与圆，看斜率、一般式方程、圆心到直线的距离、位置关系和弦长。",
+      Component: ZhixianyuanLesson,
+    },
+    kongjian: {
+      title: "空间向量与立体几何",
+      description: "人教 A 版选择性必修第一册第一章：正方体中建立坐标系，用方向向量和法向量求异面直线所成角、线面角、点到平面的距离。",
+      Component: KongjianLesson,
+    },
     gailv: {
       title: "概率",
       description: "人教 A 版必修第二册第十章：掷两枚骰子看频率趋近概率，古典概型与相互独立事件。",

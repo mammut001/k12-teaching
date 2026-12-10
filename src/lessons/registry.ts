@@ -128,6 +128,7 @@ import TubianLesson from "./bio/tubian";
 import JinhuaLesson from "./bio/jinhua";
 import NeihuanjingLesson from "./bio/neihuanjing";
 import ShenjingLesson from "./bio/shenjing";
+import XuetangLesson from "./bio/xuetang";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -711,6 +712,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    xuetang: {
+      title: "血糖调节：胰岛素与胰高血糖素",
+      description: "安排进食、运动、注射激素，看血糖、胰岛素、胰高血糖素与肝糖原的变化，对比胰岛 B 细胞受损的患者；激素调节特点、分级与反馈调节；血液中葡萄糖的量。",
+      Component: XuetangLesson,
+    },
     shenjing: {
       title: "兴奋的传导与传递：电表怎么偏转",
       description: "刺激神经纤维或两个神经元，看兴奋传导、突触单向传递和电表偏转次数；记录动作电位，改变膜外 Na⁺ 浓度；用神经—肌肉标本算传导速度。",

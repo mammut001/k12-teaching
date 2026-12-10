@@ -123,6 +123,9 @@ export default function GaokaoHub() {
             <Button asChild variant="outline">
               <Link href="/gaokao/cuoti">打开错题本</Link>
             </Button>
+            <Button asChild variant="outline">
+              <Link href="/gaokao/yicuo">易错点清单</Link>
+            </Button>
           </div>
         </div>
         <div className="mt-6 grid gap-5 md:grid-cols-2">

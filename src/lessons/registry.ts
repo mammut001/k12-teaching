@@ -134,6 +134,9 @@ import GeoQuyuLesson from "./geo/quyu";
 import GeoZiyuanLesson from "./geo/ziyuan";
 import GeoChanyeLesson from "./geo/chanye";
 import GeoQujiLesson from "./geo/quji";
+import GeoChengzaiLesson from "./geo/chengzai";
+import GeoAnquanLesson from "./geo/anquan";
+import GeoTanpaifangLesson from "./geo/tanpaifang";
 import XianweijingLesson from "./bio/xianweijing";
 import JianceLesson from "./bio/jiance";
 import XibaoLesson from "./bio/xibao";
@@ -998,6 +1001,21 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "区际联系与区域协调发展：调水与流域",
       description: "人教版选择性必修 2 第四章：跨流域调水、节水与缺水量；流域上游植被、中游梯田淤地坝、干流水库对下游泥沙与洪峰的影响；调水供需计算。",
       Component: GeoQujiLesson,
+    },
+    chengzai: {
+      title: "自然环境与人类社会：自然资源与资源环境承载力",
+      description: "人教版选择性必修 3 第一章：消费增长与新探明储量下非可再生资源的耗尽时间；捕捞量与鱼类种群的持续利用；自然资源的特征与资源环境承载力；储采比计算。",
+      Component: GeoChengzaiLesson,
+    },
+    anquan: {
+      title: "资源安全与国家安全：耕地、粮食与能源",
+      description: "人教版选择性必修 3 第二章：耕地面积、单产、复种指数和消费水平决定的粮食自给率与耕地红线；石油对外依存度、进口来源与战略储备；对外依存度与储备天数计算。",
+      Component: GeoAnquanLesson,
+    },
+    tanpaifang: {
+      title: "环境安全与国家安全：碳中和与气候变化",
+      description: "人教版选择性必修 3 第三章：减排速度与碳汇增长决定的碳中和年份；海平面上升与风暴潮对低平海岸的淹没；生态保护红线与污染防治；家庭碳足迹计算。",
+      Component: GeoTanpaifangLesson,
     },
   },
 };

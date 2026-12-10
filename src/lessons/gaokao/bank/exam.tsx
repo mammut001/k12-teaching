@@ -12,6 +12,8 @@ import { Tex } from "./tex";
 import { checkNum, objPoints, type Paper, type Question } from "./types";
 import { Explain, Meta, Options, RefLine, Stem, letters } from "./ui";
 
+const BANK_OF: Record<string, string> = { 数学: "math", 化学: "chem" };
+
 const mmss = (ms: number) => {
   const s = Math.max(0, Math.round(ms / 1000));
   const h = Math.floor(s / 3600);
@@ -352,13 +354,18 @@ function Report({
               <div className="h-2.5 overflow-hidden rounded-full bg-muted">
                 <div className={cn("h-full rounded-full", r.got / r.full >= 0.8 ? "bg-ok" : r.got / r.full >= 0.5 ? "bg-prussian" : "bg-carmine")} style={{ width: `${(r.got / r.full) * 100}%` }} />
               </div>
-              {r.lessons.size > 0 && (
+              {r.got < r.full && (
                 <div className="mt-0.5 flex flex-wrap gap-x-3 text-sm">
                   {[...r.lessons.entries()].map(([href, title]) => (
                     <Link key={href} href={href} className="text-prussian underline">
                       {title}
                     </Link>
                   ))}
+                  {BANK_OF[paper.subject] && (
+                    <Link href={`/gaokao/tiku/${BANK_OF[paper.subject]}#topic=${encodeURIComponent(t)}`} className="text-carmine underline">
+                      题库里练这个考点
+                    </Link>
+                  )}
                 </div>
               )}
             </div>

@@ -240,6 +240,30 @@ function Parab() {
   );
 }
 
+/** 矩形 ABCD 沿 AE 翻折后的立体图：△AD′E 立起，平面 AD′E ⊥ 平面 ABCE */
+function Fold() {
+  const P = (x: number, y: number, z: number) => [60 + 100 * x + 45 * y, 205 - 40 * y - 110 * z];
+  const A = P(0, 0, 0),
+    B = P(2, 0, 0),
+    C = P(2, 1, 0),
+    E = P(1, 1, 0),
+    D = P(0.5, 0.5, Math.SQRT1_2),
+    M = P(0.5, 0.5, 0);
+  return (
+    <svg viewBox="0 75 330 160" className="h-auto w-full" role="img" aria-label="翻折后的四棱锥 D′-ABCE 示意图">
+      <path d={`M${A} L${B} L${C} L${E} Z M${D} L${A} M${D} L${E}`} {...ink} />
+      <path d={`M${D} L${M}`} {...hid} />
+      <path d={`M${D} L${B}`} stroke="var(--red)" strokeWidth={1.4} strokeDasharray="5 4" fill="none" />
+      <Pt x={A[0]} y={A[1]} t="A" dx={-10} dy={14} />
+      <Pt x={B[0]} y={B[1]} t="B" dx={6} dy={16} />
+      <Pt x={C[0]} y={C[1]} t="C" dx={12} dy={4} />
+      <Pt x={E[0]} y={E[1]} t="E" dx={-4} dy={-8} />
+      <Pt x={D[0]} y={D[1]} t="D′" dy={-8} />
+      <Pt x={M[0]} y={M[1]} t="M" dx={2} dy={16} />
+    </svg>
+  );
+}
+
 export const FIGS: Record<string, () => React.ReactElement> = {
   pabc: Pabc,
   pabcd: Pabcd,
@@ -248,4 +272,5 @@ export const FIGS: Record<string, () => React.ReactElement> = {
   prism: Prism,
   pabcd2: Pabcd2,
   parab: Parab,
+  fold: Fold,
 };

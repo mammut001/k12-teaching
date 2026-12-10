@@ -4,6 +4,7 @@ import { CHEM_PAPER_2 } from "./chem-paper-2";
 import { MATH_BANK } from "./math";
 import { MATH_PAPER_1 } from "./math-paper-1";
 import { MATH_PAPER_2 } from "./math-paper-2";
+import { MATH_PAPER_3 } from "./math-paper-3";
 import type { Paper, Question, Subject } from "./types";
 
 const ORDER = { 单选: 0, 多选: 1, 填空: 2, 解答: 3 } as const;
@@ -32,6 +33,7 @@ export const BANKS: Record<string, Bank> = {
 export const PAPERS: Record<string, Paper> = {
   [MATH_PAPER_1.id]: MATH_PAPER_1,
   [MATH_PAPER_2.id]: MATH_PAPER_2,
+  [MATH_PAPER_3.id]: MATH_PAPER_3,
   [CHEM_PAPER_1.id]: CHEM_PAPER_1,
   [CHEM_PAPER_2.id]: CHEM_PAPER_2,
 };

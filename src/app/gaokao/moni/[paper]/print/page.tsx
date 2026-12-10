@@ -75,7 +75,13 @@ export default async function PrintPaper({ params }: PageProps<"/gaokao/moni/[pa
                   </p>
                   <Figure q={q} />
                   {q.options && (
-                    <div className={(q.options ?? []).every((o) => o.length < 18) ? "mt-1 grid grid-cols-4 gap-x-4" : (q.options ?? []).every((o) => o.length < 40) ? "mt-1 grid grid-cols-2 gap-x-4" : "mt-1 grid gap-0.5"}>
+                    <div className={
+                        (q.options ?? []).every((o) => o.length < 18)
+                          ? "mt-1 grid grid-cols-2 gap-x-4 sm:grid-cols-4 print:grid-cols-4"
+                          : (q.options ?? []).every((o) => o.length < 40)
+                            ? "mt-1 grid gap-x-4 sm:grid-cols-2 print:grid-cols-2"
+                            : "mt-1 grid gap-0.5"
+                      }>
                       {q.options.map((o, i) => (
                         <p key={i}>
                           {L[i]}. <Tex>{o}</Tex>

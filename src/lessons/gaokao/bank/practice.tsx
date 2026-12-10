@@ -163,13 +163,30 @@ export function PracticeCard({ q, no, mark, onMark }: { q: Question; no: number 
   );
 }
 
+function subscribeHash(cb: () => void) {
+  window.addEventListener("hashchange", cb);
+  return () => window.removeEventListener("hashchange", cb);
+}
+function readHashTopic() {
+  const m = /topic=([^&]+)/.exec(window.location.hash);
+  if (!m) return "";
+  try {
+    return decodeURIComponent(m[1]);
+  } catch {
+    return "";
+  }
+}
+
 export function QuestionBank({ bankId, questions }: { bankId: string; questions: Question[] }) {
   const [type, setType] = React.useState<QType | "全部">("全部");
-  const [topic, setTopic] = React.useState<string>("全部");
+  // “#topic=数列” in the address (links from the exam report) preselects a topic
+  const hashTopic = React.useSyncExternalStore(subscribeHash, readHashTopic, () => "");
+  const [topicSel, setTopic] = React.useState<string | null>(null);
   const [onlyWrong, setOnlyWrong] = React.useState(false);
   const [marks, setMarks, clearMarks] = useStored<Record<string, Mark>>(bankKey(bankId), {});
 
   const topics = React.useMemo(() => ["全部", ...Array.from(new Set(questions.map((q) => q.topic)))], [questions]);
+  const topic = topicSel ?? (topics.includes(hashTopic) ? hashTopic : "全部");
   const list = questions.filter(
     (q) => (type === "全部" || q.type === type) && (topic === "全部" || q.topic === topic) && (!onlyWrong || marks[q.id] === "bad" || marks[q.id] === "half"),
   );

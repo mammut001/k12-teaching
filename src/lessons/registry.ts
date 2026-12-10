@@ -136,6 +136,7 @@ import ShenjingLesson from "./bio/shenjing";
 import XuetangLesson from "./bio/xuetang";
 import MianyiLesson from "./bio/mianyi";
 import ShengzhangsuLesson from "./bio/shengzhangsu";
+import ZhongqunLesson from "./bio/zhongqun";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -719,6 +720,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    zhongqun: {
+      title: "种群：J 形与 S 形增长、标记重捕法",
+      description: "对比 J 形与 S 形增长曲线及增长速率，调节 r 和 K；在池塘中做标记重捕，看估算值的波动与标记物脱落的影响；种群密度与 J 形增长计算。",
+      Component: ZhongqunLesson,
+    },
     shengzhangsu: {
       title: "生长素浓度与根、芽、茎的反应",
       description: "拖动生长素浓度，对比根、芽、茎的反应；单侧光、横放幼苗、顶端优势三个情景标出各部位浓度；其他植物激素；探索插条生根最适浓度的预实验。",

@@ -19,6 +19,11 @@ import TingLesson from "./chem/ting";
 import GntLesson from "./chem/guannengtuan";
 import ShengwuLesson from "./chem/shengwu";
 import GaofenziLesson from "./chem/gaofenzi";
+import JiheLesson from "./math/jihe";
+import ErciLesson from "./math/erci";
+import HanshuLesson from "./math/hanshu";
+import ZhishuLesson from "./math/zhishu";
+import SanjiaoLesson from "./math/sanjiao";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -193,6 +198,33 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "4B 完整电路",
       description: "Edexcel IAL Physics 4B Complete electrical circuits：自己接线的电路板，串并联、分压、e.m.f. 与内阻、功率。",
       Component: Ial4BLesson,
+    },
+  },
+  math: {
+    sanjiao: {
+      title: "三角函数",
+      description: "人教 A 版必修第一册第五章：单位圆上的正弦余弦、正弦曲线的生成，y = A sin(ωx + φ)的伸缩平移与求解析式。",
+      Component: SanjiaoLesson,
+    },
+    zhishu: {
+      title: "指数函数与对数函数",
+      description: "人教 A 版必修第一册第四章：底数变化时的指数与对数图像、反函数的对称性，二分法求零点。",
+      Component: ZhishuLesson,
+    },
+    hanshu: {
+      title: "函数的概念与性质",
+      description: "人教 A 版必修第一册第三章：基本函数的伸缩与平移，定义域、值域、单调性、奇偶性，二次函数在闭区间上的最值。",
+      Component: HanshuLesson,
+    },
+    erci: {
+      title: "一元二次函数、方程和不等式",
+      description: "人教 A 版必修第一册第二章：调 a、b、c 看抛物线、判别式和不等式解集，由解集反求系数。",
+      Component: ErciLesson,
+    },
+    jihe: {
+      title: "集合与常用逻辑用语",
+      description: "人教 A 版必修第一册第一章：韦恩图上的交集、并集、补集，数轴上的区间与充分必要条件，容斥计数。",
+      Component: JiheLesson,
     },
   },
   chem: {

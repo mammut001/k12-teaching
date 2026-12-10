@@ -12,8 +12,8 @@ export type Chapter = {
 export type Book = { id: string; title: string; en?: string; chapters: Chapter[] };
 
 export type Course = {
-  id: "rjb" | "ial" | "chem";
-  subject: "物理" | "化学";
+  id: "rjb" | "ial" | "chem" | "math";
+  subject: "物理" | "化学" | "数学";
   title: string;
   short: string;
   blurb: string;
@@ -184,7 +184,45 @@ export const CHEM: Course = {
   ],
 };
 
-export const COURSES = [RJB, IAL, CHEM] as const;
+export const MATH: Course = {
+  id: "math",
+  subject: "数学",
+  title: "高中数学（人教 A 版 2019）",
+  short: "数学",
+  blurb: "必修两册加选择性必修三册，覆盖高一到高三。函数、图形和概率都能拖动、调节，看着它变，再做只给提示的练习。",
+  books: [
+    rjbBook("sx-bx1", "必修第一册", 0, [
+      ["集合与常用逻辑用语", "韦恩图与数轴上的集合运算", "jihe"],
+      ["一元二次函数、方程和不等式", "抛物线、判别式与不等式解集", "erci"],
+      ["函数的概念与性质", "函数图像变换、单调性与奇偶性", "hanshu"],
+      ["指数函数与对数函数", "指数与对数图像、二分法", "zhishu"],
+      ["三角函数", "单位圆与 y = A sin(ωx + φ)", "sanjiao"],
+    ]),
+    rjbBook("sx-bx2", "必修第二册", 5, [
+      ["平面向量及其应用", "拖动向量：加减、数量积与投影"],
+      ["复数", "复平面上的乘法：伸缩与旋转"],
+      ["立体几何初步", "可旋转的几何体与表面积、体积"],
+      ["统计", "频率分布直方图与百分位数"],
+      ["概率", "掷骰子：频率与概率"],
+    ]),
+    rjbBook("sx-xb1", "选择性必修第一册", 0, [
+      ["空间向量与立体几何", "正方体中的坐标、夹角与距离"],
+      ["直线和圆的方程", "拖动直线与圆：位置关系和弦长"],
+      ["圆锥曲线的方程", "椭圆、双曲线、抛物线的定义"],
+    ]),
+    rjbBook("sx-xb2", "选择性必修第二册", 3, [
+      ["数列", "等差与等比数列的项和前 n 项和"],
+      ["一元函数的导数及其应用", "割线变切线、单调性与极值"],
+    ]),
+    rjbBook("sx-xb3", "选择性必修第三册", 5, [
+      ["计数原理", "排列组合与杨辉三角"],
+      ["随机变量及其分布", "二项分布、超几何分布与正态分布"],
+      ["成对数据的统计分析", "散点图、回归直线与独立性检验"],
+    ]),
+  ],
+};
+
+export const COURSES = [RJB, IAL, CHEM, MATH] as const;
 
 export function getCourse(id: string): Course | undefined {
   return COURSES.find((c) => c.id === id);

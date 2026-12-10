@@ -24,6 +24,9 @@ export function SiteHeader() {
           <Link href="/chem" className="rounded-md px-2.5 py-2 hover:bg-muted sm:px-3">
             化学
           </Link>
+          <Link href="/math" className="rounded-md px-2.5 py-2 hover:bg-muted sm:px-3">
+            数学
+          </Link>
           <ThemeToggle />
         </nav>
       </div>
@@ -35,7 +38,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t px-[max(5vw,16px)]">
       <div className="mx-auto max-w-[1240px] py-8 text-sm text-muted-foreground">
-        讲解、图示和练习题均为原创。章节顺序参照人教版（2019）高中物理、高中化学教材和 Pearson Edexcel IAL Physics Student Book 1。
+        讲解、图示和练习题均为原创。章节顺序参照人教版（2019）高中物理、高中化学教材，人教 A 版（2019）高中数学教材和 Pearson Edexcel IAL Physics Student Book 1。
       </div>
     </footer>
   );

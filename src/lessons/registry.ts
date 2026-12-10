@@ -122,6 +122,7 @@ import GuangheLesson from "./bio/guanghe";
 import FenlieLesson from "./bio/fenlie";
 import ZajiaoLesson from "./bio/zajiao";
 import JianshuLesson from "./bio/jianshu";
+import FuzhiLesson from "./bio/fuzhi";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -705,6 +706,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    fuzhi: {
+      title: "DNA 半保留复制与密度梯度离心",
+      description: "按半保留、全保留、分散三种假设预测 ¹⁵N/¹⁴N 离心条带，与实验结果对比；DNA 结构与复制所需原料计算。",
+      Component: FuzhiLesson,
+    },
     jianshu: {
       title: "减数分裂与伴性遗传",
       description: "带基因标记的减数分裂：联会、四分体、交叉互换，同源染色体分离与非同源染色体自由组合；精子与卵细胞的形成；红绿色盲概率。",

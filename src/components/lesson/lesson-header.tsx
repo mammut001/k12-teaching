@@ -27,7 +27,9 @@ export function LessonHeader({
           </h1>
         </div>
         <p className="m-0 text-sm text-muted-foreground sm:text-right">{where}</p>
-        <p className="mt-1.5 basis-full max-w-[46em] text-muted-foreground">{lede}</p>
+        <div className="basis-full">
+          <p className="mt-1.5 max-w-[46em] text-muted-foreground">{lede}</p>
+        </div>
       </div>
     </header>
   );

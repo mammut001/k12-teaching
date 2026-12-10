@@ -1,5 +1,7 @@
 /** A small block sliding along a track y(x) (metres) under gravity, optionally with friction. */
 export const g = 10;
+/** g used for each course: 人教版 takes 10, Edexcel IAL takes 9.81. */
+export const gOf = (lang: "zh" | "ial") => (lang === "ial" ? 9.81 : 10);
 export const XMAX = 10;
 
 export type Track = { id: string; zh: string; en: string; y: (x: number) => number };
@@ -18,7 +20,7 @@ export const slope = (tr: Track, x: number) => (tr.y(x + 1e-4) - tr.y(x - 1e-4))
 export type EState = { x: number; dir: 1 | -1; v: number; Q: number; stopped: boolean };
 
 /** Advance by dt using energy bookkeeping; friction does μ m g cosθ of work per metre of track. */
-export function step(tr: Track, s: EState, E0: number, m: number, mu: number, dt: number): EState {
+export function step(tr: Track, s: EState, E0: number, m: number, mu: number, dt: number, g = 10): EState {
   if (s.stopped) return s;
   let { x, dir, Q } = s;
   const sub = 20,

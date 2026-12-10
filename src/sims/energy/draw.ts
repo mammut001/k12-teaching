@@ -1,11 +1,12 @@
 import type { Palette } from "@/components/lesson/palette";
 import { FF, makePen } from "@/components/lesson/use-canvas";
 
-import { g, XMAX, type EState, type Track } from "./model";
+import { gOf, XMAX, type EState, type Track } from "./model";
 
 export type ELang = "zh" | "ial";
 
 export function drawEnergy(ctx: CanvasRenderingContext2D, W: number, H: number, C: Palette, tr: Track, s: EState, E0: number, m: number, lang: ELang) {
+  const g = gOf(lang);
   const { txt, dot } = makePen(ctx, C);
   const zh = lang === "zh";
   ctx.fillStyle = C.bg;

@@ -38,6 +38,16 @@ import Ial1A5Lesson from "./ial/1a-5";
 import Ial1A6Lesson from "./ial/1a-6";
 import Ial1A7Lesson from "./ial/1a-7";
 import Ial1A8Lesson from "./ial/1a-8";
+import Ial1B1Lesson from "./ial/1b-1";
+import Ial1B2Lesson from "./ial/1b-2";
+import Ial1C1Lesson from "./ial/1c-1";
+import Ial1C2Lesson from "./ial/1c-2";
+import Ial3ALesson from "./ial/3a";
+import Ial3B1Lesson from "./ial/3b-1";
+import Ial3B2Lesson from "./ial/3b-2";
+import Ial3B3Lesson from "./ial/3b-3";
+import Ial3B4Lesson from "./ial/3b-4";
+import Ial3CLesson from "./ial/3c";
 import Ial4A1Lesson from "./ial/4a-1";
 import Ial4A2Lesson from "./ial/4a-2";
 import Ial4A3Lesson from "./ial/4a-3";
@@ -50,7 +60,11 @@ import DianlinLesson from "./rjb/dianlu";
 import DiannengLesson from "./rjb/dianneng";
 import DianshiLesson from "./rjb/dianshi";
 import JingdianLesson from "./rjb/jingdian";
+import DongliangLesson from "./rjb/dongliang";
+import GuangLesson from "./rjb/guang";
+import JixieboLesson from "./rjb/jixiebo";
 import JixienengLesson from "./rjb/jixieneng";
+import ZhendongLesson from "./rjb/zhendong";
 import LiLesson from "./rjb/li";
 import NiudunLesson from "./rjb/niudun";
 import PingpaoLesson from "./rjb/pingpao";
@@ -127,6 +141,26 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       description: "人教版必修第三册第十三章：磁铁插入、拔出线圈，看电流计偏转；磁通量与电磁波练习。",
       Component: CichangLesson,
     },
+    dongliang: {
+      title: "动量守恒定律",
+      description: "人教版选择性必修第一册第一章：气垫导轨碰撞实验台，弹性与非弹性碰撞、反冲、缓冲器的 F–t 图与动量定理。",
+      Component: DongliangLesson,
+    },
+    zhendong: {
+      title: "机械振动",
+      description: "人教版选择性必修第一册第二章：弹簧振子与位移–时间图像同步，单摆周期，受迫振动与共振曲线。",
+      Component: ZhendongLesson,
+    },
+    jixiebo: {
+      title: "机械波",
+      description: "人教版选择性必修第一册第三章：波形图与振动图联动，横波纵波，水波槽里的干涉与衍射。",
+      Component: JixieboLesson,
+    },
+    guang: {
+      title: "光",
+      description: "人教版选择性必修第一册第四章：折射与全反射、光导纤维、双缝干涉条纹、偏振片。",
+      Component: GuangLesson,
+    },
   },
   ial: {
     "1a-1": {
@@ -168,6 +202,56 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "1A.8 抛体运动",
       description: "Edexcel IAL Physics 1A.8 Projectiles：斜抛发射器，速度分解、最大高度与射程、互补角，英文练习。",
       Component: Ial1A8Lesson,
+    },
+    "1b-1": {
+      title: "1B.1 重力势能与动能",
+      description: "Edexcel IAL Physics 1B.1 GPE and KE：轨道滑块与能量条，能量守恒，摩擦生热，英文练习。",
+      Component: Ial1B1Lesson,
+    },
+    "1b-2": {
+      title: "1B.2 功与功率",
+      description: "Edexcel IAL Physics 1B.2 Work and power：斜拉箱子的功 W = Fs cosθ，电动机提升重物 P = mgv，效率。",
+      Component: Ial1B2Lesson,
+    },
+    "1c-1": {
+      title: "1C.1 动量",
+      description: "Edexcel IAL Physics 1C.1 Momentum：小车撞弹簧缓冲器，F–t 图的面积是冲量，F = Δp/Δt。",
+      Component: Ial1C1Lesson,
+    },
+    "1c-2": {
+      title: "1C.2 动量守恒",
+      description: "Edexcel IAL Physics 1C.2 Conservation of linear momentum：气垫导轨碰撞与爆炸，动量和动能柱状图。",
+      Component: Ial1C2Lesson,
+    },
+    "3a": {
+      title: "3A 波的基础与类型",
+      description: "Edexcel IAL Physics 3A Basic waves：横波与纵波，v = fλ，质点的振动图像。",
+      Component: Ial3ALesson,
+    },
+    "3b-1": {
+      title: "3B.1 相位与叠加",
+      description: "Edexcel IAL Physics 3B.1 Phase and superposition：拖动相位差看合成波，脉冲相遇。",
+      Component: Ial3B1Lesson,
+    },
+    "3b-2": {
+      title: "3B.2 驻波",
+      description: "Edexcel IAL Physics 3B.2 Stationary waves：弦上的谐波，波节与波腹，fₙ = nv/2L。",
+      Component: Ial3B2Lesson,
+    },
+    "3b-3": {
+      title: "3B.3 衍射",
+      description: "Edexcel IAL Physics 3B.3 Diffraction：水波槽单缝衍射，衍射光栅 d sinθ = nλ。",
+      Component: Ial3B3Lesson,
+    },
+    "3b-4": {
+      title: "3B.4 干涉",
+      description: "Edexcel IAL Physics 3B.4 Interference：两个相干波源，路程差与加强减弱，双缝条纹。",
+      Component: Ial3B4Lesson,
+    },
+    "3c": {
+      title: "3C 折射、全反射与偏振",
+      description: "Edexcel IAL Physics 3C：斯涅尔定律、临界角与全反射、光纤、偏振片。",
+      Component: Ial3CLesson,
     },
     "4a-1": {
       title: "4A.1 电流",

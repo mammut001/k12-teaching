@@ -7,12 +7,13 @@ import { useCanvas } from "@/components/lesson/use-canvas";
 import { Button } from "@/components/ui/button";
 
 import { drawEnergy, type ELang } from "./draw";
-import { g, step, TRACKS, type EState } from "./model";
+import { gOf, step, TRACKS, type EState } from "./model";
 
 export type EnergyHandle = { go: (o: { track?: string; x0?: number; mu?: number; m?: number }) => void };
 
 export function EnergySim({ ref, lang = "zh" }: { ref?: React.Ref<EnergyHandle>; lang?: ELang }) {
   const zh = lang === "zh";
+  const g = gOf(lang);
   const [tid, setTid] = React.useState("bowl");
   const [x0, setX0] = React.useState(0.6);
   const [mu, setMu] = React.useState(0);
@@ -22,10 +23,10 @@ export function EnergySim({ ref, lang = "zh" }: { ref?: React.Ref<EnergyHandle>;
   const E0 = m * g * tr.y(x0);
   const [s, setS] = React.useState<EState>({ x: x0, dir: 1, v: 0, Q: 0, stopped: false });
   const rootRef = React.useRef<HTMLDivElement>(null);
-  const live = React.useRef({ tr, E0, m, mu });
+  const live = React.useRef({ tr, E0, m, mu, g });
   React.useEffect(() => {
-    live.current = { tr, E0, m, mu };
-  }, [tr, E0, m, mu]);
+    live.current = { tr, E0, m, mu, g };
+  }, [tr, E0, m, mu, g]);
 
   const reset = React.useCallback((nx: number) => {
     setS({ x: nx, dir: 1, v: 0, Q: 0, stopped: false });
@@ -39,7 +40,7 @@ export function EnergySim({ ref, lang = "zh" }: { ref?: React.Ref<EnergyHandle>;
       const d = Math.min(0.04, (now - last) / 1000);
       last = now;
       const L = live.current;
-      setS((prev) => step(L.tr, prev, L.E0, L.m, L.mu, d));
+      setS((prev) => step(L.tr, prev, L.E0, L.m, L.mu, d, L.g));
       raf = requestAnimationFrame(tick);
     };
     raf = requestAnimationFrame(tick);
@@ -76,7 +77,7 @@ export function EnergySim({ ref, lang = "zh" }: { ref?: React.Ref<EnergyHandle>;
         <p className="mt-2 text-[13px] text-muted-foreground">
           {zh
             ? "g 取 10 m/s²，以轨道最低处为零势能面。没有摩擦时只有重力做功，机械能守恒；有摩擦时，减少的机械能全部变成内能，总能量不变。"
-            : "g = 10 m s⁻²; GPE is measured from the lowest point of the track. With no friction, KE + GPE stays constant. With friction, the energy lost becomes thermal energy and the total stays the same."}
+            : "g = 9.81 m s⁻²; GPE is measured from the lowest point of the track. With no friction, KE + GPE stays constant. With friction, the energy lost becomes thermal energy and the total stays the same."}
         </p>
       </div>
       <div className="grid content-start gap-3">

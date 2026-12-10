@@ -59,10 +59,10 @@ export const RJB: Course = {
       ["电磁感应与电磁波初步", "磁铁插拔线圈", "cichang"],
     ]),
     rjbBook("xb1", "选择性必修第一册", 0, [
-      ["动量守恒定律", "碰撞实验台"],
-      ["机械振动", "弹簧振子与单摆"],
-      ["机械波", "波形图与振动图联动"],
-      ["光", "折射与全反射"],
+      ["动量守恒定律", "气垫导轨碰撞实验台", "dongliang"],
+      ["机械振动", "弹簧振子、单摆与共振", "zhendong"],
+      ["机械波", "波形图与振动图联动、水波槽", "jixiebo"],
+      ["光", "折射、全反射、双缝与偏振", "guang"],
     ]),
     rjbBook("xb2", "选择性必修第二册", 0, [
       ["安培力与洛伦兹力", "磁场中的粒子轨迹"],
@@ -109,10 +109,10 @@ export const IAL: Course = {
       ["1A.8", "Projectiles", "抛体运动", "斜抛发射器", "1a-8"],
     ]),
     ialBook("1bc", "1B 能量 · 1C 动量", "Energy · Momentum", [
-      ["1B.1", "Gravitational potential and kinetic energies", "重力势能与动能", "滑道上的能量条"],
-      ["1B.2", "Work and power", "功与功率", "拉箱子做功"],
-      ["1C.1", "Momentum", "动量", "动量矢量"],
-      ["1C.2", "Conservation of linear momentum", "动量守恒", "气垫导轨碰撞"],
+      ["1B.1", "Gravitational potential and kinetic energies", "重力势能与动能", "滑道上的能量条", "1b-1"],
+      ["1B.2", "Work and power", "功与功率", "拉箱子做功", "1b-2"],
+      ["1C.1", "Momentum", "动量", "动量矢量", "1c-1"],
+      ["1C.2", "Conservation of linear momentum", "动量守恒", "气垫导轨碰撞", "1c-2"],
     ]),
     ialBook("2", "2 材料", "Materials", [
       ["2A.1", "Fluids, density and upthrust", "流体、密度与浮力", "沉浮实验"],
@@ -124,12 +124,12 @@ export const IAL: Course = {
       ["2B.3", "Stress–strain graphs", "应力–应变图", "不同材料的曲线对比"],
     ]),
     ialBook("3", "3 波与光的粒子性", "Waves and the particle nature of light", [
-      ["3A", "Basic waves · Wave types", "波的基础与类型", "横波与纵波"],
-      ["3B.1", "Wave phase and superposition", "相位与叠加", "两列波叠加"],
-      ["3B.2", "Stationary waves", "驻波", "弦上的驻波"],
-      ["3B.3", "Diffraction", "衍射", "缝宽与衍射"],
-      ["3B.4", "Wave interference", "干涉", "双缝干涉"],
-      ["3C", "Refraction · TIR · Polarisation", "折射、全反射与偏振", "光线追踪台"],
+      ["3A", "Basic waves · Wave types", "波的基础与类型", "横波与纵波", "3a"],
+      ["3B.1", "Wave phase and superposition", "相位与叠加", "两列波叠加", "3b-1"],
+      ["3B.2", "Stationary waves", "驻波", "弦上的驻波", "3b-2"],
+      ["3B.3", "Diffraction", "衍射", "缝宽与衍射", "3b-3"],
+      ["3B.4", "Wave interference", "干涉", "双缝干涉", "3b-4"],
+      ["3C", "Refraction · TIR · Polarisation", "折射、全反射与偏振", "光线追踪台", "3c"],
       ["3D", "Quantum physics", "量子物理", "光电效应与能级"],
     ]),
     ialBook("4", "4 电路", "Electric circuits", [

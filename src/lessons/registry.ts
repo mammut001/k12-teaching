@@ -116,6 +116,7 @@ import GkGanying from "./rjb/gk-ganying";
 import GkQiti from "./rjb/gk-qiti";
 import XianweijingLesson from "./bio/xianweijing";
 import JianceLesson from "./bio/jiance";
+import XibaoLesson from "./bio/xibao";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -699,6 +700,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    xibao: {
+      title: "细胞的基本结构",
+      description: "人教版必修 1 第三章：可点击的植物细胞和动物细胞，看每个结构的膜层数、分布和功能，按双层膜、单层膜、无膜、含 DNA、产生 ATP、碱基互补配对分类高亮；物质穿过生物膜层数的计算。",
+      Component: XibaoLesson,
+    },
     jiance: {
       title: "检测生物组织中的糖类、脂肪和蛋白质",
       description: "人教版必修 1 第二章：用斐林试剂、双缩脲试剂、苏丹Ⅲ染液和碘液检测梨匀浆、豆浆、花生和马铃薯，看加热与加入顺序对结果的影响；蛋白质的肽键、相对分子质量和 O、N 原子数计算。",

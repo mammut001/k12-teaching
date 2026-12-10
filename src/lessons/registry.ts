@@ -119,6 +119,7 @@ import JianceLesson from "./bio/jiance";
 import XibaoLesson from "./bio/xibao";
 import ZhibiLesson from "./bio/zhibi";
 import GuangheLesson from "./bio/guanghe";
+import FenlieLesson from "./bio/fenlie";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -702,6 +703,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    fenlie: {
+      title: "有丝分裂：染色体与核 DNA 数目变化",
+      description: "播放一个细胞周期，看染色体、染色单体与核 DNA 数目怎样变化；对比动物与高等植物细胞，估算分裂期时长。",
+      Component: FenlieLesson,
+    },
     guanghe: {
       title: "光照强度、CO₂ 与光合速率",
       description: "人教版必修 1 第五章：拖动光照强度、CO₂ 浓度和温度，看净光合速率曲线、光补偿点和光饱和点的移动，叶肉细胞中线粒体与叶绿体的气体交换；酶、ATP、细胞呼吸；总光合与一昼夜积累量计算。",

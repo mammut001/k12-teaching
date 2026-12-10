@@ -14,6 +14,11 @@ import DjLesson from "./chem/dianjie";
 import DzpbLesson from "./chem/dianzipaibu";
 import VseprLesson from "./chem/vsepr";
 import JbLesson from "./chem/jingbao";
+import TfygLesson from "./chem/tongfenyigou";
+import TingLesson from "./chem/ting";
+import GntLesson from "./chem/guannengtuan";
+import ShengwuLesson from "./chem/shengwu";
+import GaofenziLesson from "./chem/gaofenzi";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -119,6 +124,31 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   chem: {
+    gaofenzi: {
+      title: "加聚与缩聚",
+      description: "选单体看加成聚合和缩合聚合的过程，数脱去的水；聚合度、链节与质量守恒计算。",
+      Component: GaofenziLesson,
+    },
+    shengwu: {
+      title: "氨基酸的脱水缩合",
+      description: "动手连一条肽链，看肽键数、脱水数、相对分子质量和游离氨基、羧基的变化；糖类、蛋白质、核酸要点与蛋白质计算。",
+      Component: ShengwuLesson,
+    },
+    guannengtuan: {
+      title: "官能团的转化与鉴别",
+      description: "以乙醇为中心的卤代烃、醇、醛、羧酸、酯转化关系图，以及用银氨溶液、新制 Cu(OH)₂、FeCl₃ 等试剂鉴别有机物。",
+      Component: GntLesson,
+    },
+    ting: {
+      title: "烃的性质对比实验",
+      description: "甲烷、乙烯、乙炔、苯、甲苯与溴水、酸性 KMnO₄、氯气等试剂的反应对比，由加成的量推断分子式。",
+      Component: TingLesson,
+    },
+    tongfenyigou: {
+      title: "同分异构体与等效氢",
+      description: "人教版选择性必修 3 第一章：C₄–C₆ 烷烃的碳骨架，等效氢着色和核磁共振氢谱示意，一氯代物数目；由元素分析和质谱求分子式。",
+      Component: TfygLesson,
+    },
     jingbao: {
       title: "晶胞与均摊法",
       description: "人教版选择性必修 2 第三章：旋转简单立方、体心立方、面心立方、NaCl、CsCl、金刚石晶胞，标出均摊份额，计算配位数和密度。",

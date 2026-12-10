@@ -125,6 +125,11 @@ import GeoZhengtiLesson from "./geo/zhengti";
 import GeoDimaoLesson from "./geo/dimao";
 import GeoZhibeiLesson from "./geo/zhibei";
 import GeoZaihaiLesson from "./geo/zaihai";
+import GeoRenkouLesson from "./geo/renkou";
+import GeoChengzhenLesson from "./geo/chengzhen";
+import GeoQuweiLesson from "./geo/quwei";
+import GeoJiaotongLesson from "./geo/jiaotong";
+import GeoHuanjingLesson from "./geo/huanjing";
 import XianweijingLesson from "./bio/xianweijing";
 import JianceLesson from "./bio/jiance";
 import XibaoLesson from "./bio/xibao";
@@ -944,6 +949,31 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "自然灾害：台风、地震与滑坡泥石流",
       description: "人教版必修第一册第六章：台风过境时路径左右两侧的风向变化；地震预警时间与盲区；坡度、降雨、植被和松散物质决定的滑坡泥石流风险；RS、GNSS、GIS 在防灾减灾中的应用。",
       Component: GeoZaihaiLesson,
+    },
+    renkou: {
+      title: "人口：增长模式、年龄结构与人口容量",
+      description: "人教版必修第二册第一章：出生率、死亡率随社会经济发展的变化与人口增长模式；随发展阶段变化的人口金字塔；耕地、单产、消费水平与对外开放决定的人口容量；人口分布与迁移。",
+      Component: GeoRenkouLesson,
+    },
+    chengzhen: {
+      title: "乡村和城镇：城市功能区与城镇化",
+      description: "人教版必修第二册第二章：商业、住宅、工业的地租曲线与城市圈层结构，交通改善后城市扩展；城镇化的 S 形进程与逆城镇化；功能区边界计算。",
+      Component: GeoChengzhenLesson,
+    },
+    quwei: {
+      title: "产业区位因素：工厂、农场、商店为什么开在那里",
+      description: "人教版必修第二册第三章：原料地、燃料地、市场之间的运费最低点与工业导向类型；长绒棉、鲜切花、制糖、服装、集成电路、电解铝的主导区位因素；原料地与市场运费比较。",
+      Component: GeoQuweiLesson,
+    },
+    jiaotong: {
+      title: "交通运输布局与区域发展：怎么运、运到哪、城镇怎么变",
+      description: "人教版必修第二册第四章：公路、铁路、水运运费随距离变化的交叉点；河运、铁路、高铁时代的城镇兴衰；运输方式的特点与选择。",
+      Component: GeoJiaotongLesson,
+    },
+    huanjing: {
+      title: "环境与发展：环境问题与可持续发展",
+      description: "人教版必修第二册第五章：排污口下游的稀释与自净，丰水期与枯水期的差别和废水处理率；线性经济与循环经济的资源和废物流；可持续发展原则；混合浓度与去除率计算。",
+      Component: GeoHuanjingLesson,
     },
   },
 };

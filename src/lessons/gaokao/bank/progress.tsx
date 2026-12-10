@@ -59,19 +59,70 @@ export function MyProgress({ banks, papers }: { banks: Bank[]; papers: Paper[] }
     }),
   ];
 
+  // 薄弱考点：题库作答记录 + 已交卷的模拟卷，按考点算得分率
+  const BANK_OF: Record<string, string> = Object.fromEntries(banks.map((b) => [b.subject, b.id]));
+  const stat = new Map<string, { subject: string; topic: string; got: number; full: number }>();
+  const addStat = (subject: string, topic: string, got: number, full: number) => {
+    const k = `${subject}|${topic}`;
+    const v = stat.get(k) ?? { subject, topic, got: 0, full: 0 };
+    v.got += got;
+    v.full += full;
+    stat.set(k, v);
+  };
+  banks.forEach((b, i) => {
+    for (const q of b.qs) {
+      const m = marks[i][q.id];
+      if (m) addStat(b.subject, q.topic, m === "ok" ? 1 : m === "half" ? 0.5 : 0, 1);
+    }
+  });
+  papers.forEach((p, i) => {
+    const st = exams[i];
+    if (st.end === null) return;
+    for (const q of p.sections.flatMap((x) => x.qs)) {
+      if (q.type === "解答" && !st.ticks[q.id]) continue;
+      const full = objPoints(q, p.scheme);
+      const got = q.type === "解答" ? selfScore(q, st.ticks[q.id]) : autoScore(q, st.a[q.id], p);
+      addStat(p.subject, q.topic, got / full, 1);
+    }
+  });
+  const weak = [...stat.values()]
+    .filter((v) => v.full >= 2 && v.got / v.full < 0.7)
+    .sort((a, b) => a.got / a.full - b.got / b.full)
+    .slice(0, 8);
+
   return (
-    <div className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
-      {rows.map((r) => (
-        <Link key={r.key} href={r.href} className="-mx-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-md px-2 py-2 hover:bg-muted">
-          <span className="min-w-0">
-            <b className="font-semibold">{r.title}</b>
-            <span className="block text-sm text-muted-foreground">{r.status}</span>
-          </span>
-          <span className="h-2 w-20 overflow-hidden rounded-full bg-muted" aria-hidden>
-            <span className="block h-full rounded-full bg-prussian" style={{ width: `${Math.round(r.frac * 100)}%` }} />
-          </span>
-        </Link>
-      ))}
+    <div>
+      {weak.length > 0 && (
+        <div className="mb-4 rounded-xl border border-carmine/50 p-4">
+          <b>薄弱考点</b>
+          <span className="ml-2 text-sm text-muted-foreground">按你在题库和模拟卷里的得分率，从低到高</span>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {weak.map((w) => (
+              <Link
+                key={w.subject + w.topic}
+                href={BANK_OF[w.subject] ? `/gaokao/tiku/${BANK_OF[w.subject]}#topic=${encodeURIComponent(w.topic)}` : "/gaokao"}
+                className="rounded-full border px-3 py-1.5 text-sm hover:bg-muted"
+              >
+                {w.subject} · {w.topic}
+                <span className="ml-1.5 tabular-nums text-carmine">{Math.round((w.got / w.full) * 100)}%</span>
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
+        {rows.map((r) => (
+          <Link key={r.key} href={r.href} className="-mx-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-md px-2 py-2 hover:bg-muted">
+            <span className="min-w-0">
+              <b className="font-semibold">{r.title}</b>
+              <span className="block text-sm text-muted-foreground">{r.status}</span>
+            </span>
+            <span className="h-2 w-20 overflow-hidden rounded-full bg-muted" aria-hidden>
+              <span className="block h-full rounded-full bg-prussian" style={{ width: `${Math.round(r.frac * 100)}%` }} />
+            </span>
+          </Link>
+        ))}
+      </div>
     </div>
   );
 }

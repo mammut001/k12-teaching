@@ -1,0 +1,74 @@
+/* Chemistry section tokens. Everything is scoped under .chem so nothing leaks into
+   the physics pages. Neutrals come from the site's shadcn tokens (background,
+   foreground, muted, border); only the accent colours below are chemistry's own. */
+.chem {
+  --c-red: #c1121f;
+  --c-blue: #0b4f8a;
+  --c-deep: #0b4f8a;
+  --c-ok: #18703f;
+  --c-gas: #a5481a;
+  --c-cold: #3b82c4;
+  --c-hot: #e0702a;
+  --c-btn: #c1121f;
+  font-family: var(--font-zh, -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif);
+  font-size: 16px;
+  line-height: 1.65;
+  overflow-x: clip;
+}
+.dark .chem {
+  --c-red: #ff5f66;
+  --c-blue: #6aaef0;
+  --c-deep: #0c2a47;
+  --c-ok: #52c98a;
+  --c-gas: #d9773f;
+  --c-cold: #5aa0e0;
+  --c-hot: #f08a4a;
+  --c-btn: #c42a33;
+}
+.chem h1,
+.chem h2,
+.chem h3 {
+  font-family: var(--font-serif-zh, "Noto Serif SC", "Songti SC", "STSong", serif);
+  line-height: 1.15;
+  margin: 0;
+  text-wrap: balance;
+}
+.chem h2 {
+  font-size: clamp(26px, 3.4vw, 36px);
+}
+/* physical quantities in italic serif, as in the textbook */
+.chem i.q {
+  font-family: "Times New Roman", Times, serif;
+  font-style: italic;
+}
+.chem .band {
+  padding-block: clamp(28px, 4vw, 56px);
+  padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px));
+  padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px));
+}
+.chem .wrap {
+  max-width: 1240px;
+  margin: 0 auto;
+}
+.chem input[type="range"] {
+  width: 100%;
+  height: 32px;
+  margin: 0;
+  accent-color: var(--c-red);
+}
+.chem :focus-visible {
+  outline: 3px solid var(--c-blue);
+  outline-offset: 2px;
+}
+.chem .num {
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+@media (prefers-reduced-motion: reduce) {
+  .chem *,
+  .chem *::before,
+  .chem *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

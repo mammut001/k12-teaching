@@ -121,6 +121,8 @@ import GeoYundongLesson from "./geo/yundong";
 import GeoFengdaiLesson from "./geo/fengdai";
 import GeoDixingLesson from "./geo/dixing";
 import GeoYangliuLesson from "./geo/yangliu";
+import GeoZhengtiLesson from "./geo/zhengti";
+import GeoDimaoLesson from "./geo/dimao";
 import XianweijingLesson from "./bio/xianweijing";
 import JianceLesson from "./bio/jiance";
 import XibaoLesson from "./bio/xibao";
@@ -890,6 +892,16 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "水的运动：洋流与海—气相互作用",
       description: "人教版选择性必修 1 第四章：理想大洋环流模式，选海岸和纬度看寒流、暖流及其对气候和渔场的影响；北印度洋季风洋流夏顺冬逆；厄尔尼诺与拉尼娜的赤道太平洋剖面；顺流与逆流航行时间计算。",
       Component: GeoYangliuLesson,
+    },
+    zhengti: {
+      title: "自然环境的整体性与差异性：自然带与垂直带谱",
+      description: "人教版选择性必修 1 第五章：换山麓温度带和山峰高度看垂直带谱与南北坡雪线；在理想大陆上走动，区分热量主导的纬度地带性和水分主导的干湿度地带性；林带上限与雪线海拔计算。",
+      Component: GeoZhengtiLesson,
+    },
+    dimao: {
+      title: "地貌：等高线地形图与常见地貌",
+      description: "人教版必修第一册第四章：拖动剖面线把等高线地形图变成地形剖面，认山峰、鞍部、山脊、山谷；喀斯特溶洞与石钟乳、石笋的形成；不同风向下的新月形沙丘；陡崖相对高度计算。",
+      Component: GeoDimaoLesson,
     },
   },
 };

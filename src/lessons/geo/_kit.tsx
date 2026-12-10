@@ -10,6 +10,15 @@ export * from "../chem/_kit";
 export const rad = (d: number) => (d * Math.PI) / 180;
 export const deg = (r: number) => (r * 180) / Math.PI;
 
+/** Text without the light halo that makePen's txt() adds: for labels on dark fills. */
+export function plainText(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, col: string, al: CanvasTextAlign, font: string) {
+  ctx.font = font;
+  ctx.textAlign = al;
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = col;
+  ctx.fillText(s, x, y);
+}
+
 export type Choice = {
   q: React.ReactNode;
   options: string[];

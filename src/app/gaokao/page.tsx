@@ -34,7 +34,7 @@ const STEPS = [
   {
     n: "4",
     t: "模拟卷",
-    d: "整卷限时作答，交卷后自动判分，按考点算得分率，失分的考点直接链接回该补的课。",
+    d: "整卷限时作答，交卷后自动判分，按考点算得分率，失分的考点直接链接回该补的课。每套卷另有命题细目表和逐题讲评。",
     href: "#moni",
   },
 ];
@@ -87,33 +87,43 @@ export default function GaokaoHub() {
 
       <Band ruled id="moni" className="scroll-mt-14">
         <BandTitle title="模拟卷" sub="按新高考卷的题型、题量和分值命制，题目全部原创。可以中途离开，计时不停，回来接着做。" />
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
-          {papers.map((p) => {
-            const n = p.sections.reduce((s, x) => s + x.qs.length, 0);
-            const total = p.sections.reduce(
-              (s, x) => s + x.qs.reduce((t, q) => t + (q.type === "单选" ? p.scheme.single : q.type === "多选" ? p.scheme.multi : q.type === "填空" ? p.scheme.blank : (q.parts ?? []).reduce((u, r) => u + r.pts, 0)), 0),
-              0,
-            );
-            return (
-              <div key={p.id} className="flex flex-col rounded-xl border p-5 sm:p-6">
-                <span className="text-sm font-medium text-muted-foreground">{p.subject}</span>
-                <h3 className="text-2xl font-bold">{p.title}</h3>
-                <p className="mt-1 font-semibold tabular-nums">
-                  {total} 分 · {p.minutes} 分钟 · {n} 题
-                </p>
-                <p className="mt-2 text-[15px] text-muted-foreground">{p.format}</p>
-                <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <Button asChild variant="fire">
-                    <Link href={`/gaokao/moni/${p.id}`}>进入考场</Link>
-                  </Button>
-                  <Button asChild variant="ghost">
-                    <Link href={`/gaokao/moni/${p.id}/jiangping`}>讲评</Link>
-                  </Button>
-                </div>
+        {[...new Set(papers.map((p) => p.subject))].map((subject) => {
+          const list = papers.filter((p) => p.subject === subject);
+          return (
+            <div key={subject} className="mt-6">
+              <h3 className="text-lg font-semibold">
+                {subject} <span className="font-normal text-muted-foreground">· {list.length} 套</span>
+              </h3>
+              <div className="mt-3 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                {list.map((p) => {
+                  const qs = p.sections.flatMap((x) => x.qs);
+                  const total = qs.reduce((t, q) => t + (q.type === "单选" ? p.scheme.single : q.type === "多选" ? p.scheme.multi : q.type === "填空" ? p.scheme.blank : (q.parts ?? []).reduce((u, r) => u + r.pts, 0)), 0);
+                  const focus = (/本卷[^。]*。/.exec(p.format)?.[0] ?? `${p.format.split("。")[0]}。`).replace(/^本卷/, "");
+                  return (
+                    <div key={p.id} className="flex flex-col rounded-xl border p-5">
+                      <h4 className="text-xl font-bold">{p.title}</h4>
+                      <p className="mt-0.5 text-sm font-semibold tabular-nums">
+                        {total} 分 · {p.minutes} 分钟 · {qs.length} 题
+                      </p>
+                      <p className="mt-2 text-[15px] text-muted-foreground">{focus}</p>
+                      <div className="mt-auto flex flex-wrap items-center gap-2 pt-4">
+                        <Button asChild variant="fire" size="sm">
+                          <Link href={`/gaokao/moni/${p.id}`}>进入考场</Link>
+                        </Button>
+                        <Button asChild variant="ghost" size="sm">
+                          <Link href={`/gaokao/moni/${p.id}/jiangping`}>讲评</Link>
+                        </Button>
+                        <Button asChild variant="ghost" size="sm">
+                          <Link href={`/gaokao/moni/${p.id}/print`}>打印</Link>
+                        </Button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
-            );
-          })}
-        </div>
+            </div>
+          );
+        })}
       </Band>
 
       <Band ruled id="tiku" className="scroll-mt-14">

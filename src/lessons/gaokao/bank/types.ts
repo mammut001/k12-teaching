@@ -105,6 +105,10 @@ export function parseExpr(raw: string): number {
       i++;
       return Math.PI;
     }
+    if (c === "e") {
+      i++;
+      return Math.E;
+    }
     return num();
   };
   const power = (): number => {
@@ -137,7 +141,7 @@ export function parseExpr(raw: string): number {
       } else if (c === "/") {
         i++;
         v /= unary();
-      } else if (c === "√" || c === "π" || c === "(" || (c !== undefined && /\d/.test(c))) v *= power();
+      } else if (c === "√" || c === "π" || c === "e" || c === "(" || (c !== undefined && /\d/.test(c))) v *= power();
       else return v;
     }
   };

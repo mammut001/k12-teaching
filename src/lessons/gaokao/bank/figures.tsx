@@ -166,11 +166,76 @@ function Prism() {
       <path d={`M${A1} L${D}`} stroke="var(--red)" strokeWidth={1.4} strokeDasharray="5 4" fill="none" />
       <Pt x={A[0]} y={A[1]} t="A" dx={-10} dy={14} />
       <Pt x={B[0]} y={B[1]} t="B" dx={8} dy={16} />
-      <Pt x={C[0]} y={C[1]} t="C" dx={-4} dy={-8} />
-      <Pt x={D[0]} y={D[1]} t="D" dx={10} dy={-4} />
+      <Pt x={C[0]} y={C[1]} t="C" dx={14} dy={-2} />
+      <Pt x={D[0]} y={D[1]} t="D" dx={10} dy={-8} />
       <Pt x={A1[0]} y={A1[1]} t="A₁" dx={-14} dy={4} />
       <Pt x={B1[0]} y={B1[1]} t="B₁" dx={14} dy={4} />
       <Pt x={C1[0]} y={C1[1]} t="C₁" dy={-8} />
+    </svg>
+  );
+}
+
+/** 四棱锥 P-ABCD，底面正方形，PA ⊥ 底面，E 在棱 PC 上 */
+function Pabcd2() {
+  const A = [60, 215],
+    B = [200, 215],
+    C = [255, 165],
+    D = [115, 165],
+    P = [60, 45];
+  const E = [P[0] + (C[0] - P[0]) * 0.5, P[1] + (C[1] - P[1]) * 0.5];
+  return (
+    <svg viewBox="0 0 300 250" className="h-auto w-full" role="img" aria-label="四棱锥 P-ABCD 示意图，PA 垂直于底面">
+      <path d={`M${P} L${A} L${B} L${C} Z M${P} L${B}`} {...ink} />
+      <path d={`M${A} L${D} L${C} M${P} L${D} M${B} L${D}`} {...hid} />
+      <path d={`M${B} L${E}`} stroke="var(--red)" strokeWidth={1.4} strokeDasharray="5 4" fill="none" />
+      <Pt x={P[0]} y={P[1]} t="P" dy={-8} />
+      <Pt x={A[0]} y={A[1]} t="A" dx={-10} dy={14} />
+      <Pt x={B[0]} y={B[1]} t="B" dx={6} dy={18} />
+      <Pt x={C[0]} y={C[1]} t="C" dx={12} dy={4} />
+      <Pt x={D[0]} y={D[1]} t="D" dx={9} dy={-8} />
+      <Pt x={E[0]} y={E[1]} t="E" dx={10} dy={-6} />
+    </svg>
+  );
+}
+
+/** 抛物线 x² = 4y，过焦点的弦 AB 与两条切线交于 P */
+function Parab() {
+  const s = 26,
+    cx = 150,
+    cy = 175;
+  const X = (x: number) => cx + x * s,
+    Y = (y: number) => cy - y * s;
+  const curve = Array.from({ length: 61 }, (_, i) => {
+    const x = -5.2 + (10.4 * i) / 60;
+    return `${i ? "L" : "M"}${X(x).toFixed(1)} ${Y((x * x) / 4).toFixed(1)}`;
+  }).join(" ");
+  const k = 0.5;
+  const x1 = 2 * k - 2 * Math.sqrt(k * k + 1),
+    x2 = 2 * k + 2 * Math.sqrt(k * k + 1);
+  const A = [x1, (x1 * x1) / 4],
+    B = [x2, (x2 * x2) / 4],
+    P = [2 * k, -1];
+  return (
+    <svg viewBox="0 0 300 230" className="h-auto w-full" role="img" aria-label="抛物线、过焦点的弦 AB 和两条切线">
+      <defs>
+        <clipPath id="parab-clip">
+          <rect x="0" y="0" width="300" height="230" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#parab-clip)">
+        <path d={`M0 ${cy}H300 M${cx} 225V5`} stroke="var(--line)" strokeWidth={1.2} />
+        <path d={`M0 ${Y(-1)}H300`} stroke="var(--line)" strokeDasharray="4 4" />
+        <path d={curve} {...ink} />
+        <path d={`M${X(A[0])} ${Y(A[1])} L${X(B[0])} ${Y(B[1])}`} stroke="var(--red)" strokeWidth={1.8} />
+        <path d={`M${X(A[0])} ${Y(A[1])} L${X(P[0])} ${Y(P[1])} L${X(B[0])} ${Y(B[1])}`} stroke="var(--blue)" strokeWidth={1.4} fill="none" />
+      </g>
+      <Pt x={X(0)} y={Y(1)} t="F" dx={-10} dy={-4} />
+      <Pt x={X(A[0])} y={Y(A[1])} t="A" dx={-10} dy={-6} />
+      <Pt x={X(B[0])} y={Y(B[1])} t="B" dx={12} dy={4} />
+      <Pt x={X(P[0])} y={Y(P[1])} t="P" dx={4} dy={18} />
+      <text x={286} y={Y(-1) - 6} {...lab} fontSize={13} textAnchor="end">
+        y = −1
+      </text>
     </svg>
   );
 }
@@ -181,4 +246,6 @@ export const FIGS: Record<string, () => React.ReactElement> = {
   ellipse: Ellipse,
   hyper: Hyper,
   prism: Prism,
+  pabcd2: Pabcd2,
+  parab: Parab,
 };

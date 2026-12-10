@@ -182,11 +182,14 @@ export function PaperReview({ paper, zhenti = [] }: { paper: Paper; zhenti?: { l
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
         <h2 className="text-2xl font-bold">逐题讲评</h2>
-        <Button variant="outline" size="sm" className="h-9" onClick={() => setOpen(Object.fromEntries(all.map((q) => [q.id, !allOpen])))}>
+        <Button variant="outline" size="sm" className="h-9 print:hidden" onClick={() => setOpen(Object.fromEntries(all.map((q) => [q.id, !allOpen])))}>
           {allOpen ? "全部收起" : "全部展开"}
         </Button>
+        <Button variant="ghost" size="sm" className="h-9 print:hidden" onClick={() => window.print()}>
+          打印讲评（含全部讲解）
+        </Button>
       </div>
-      <p className="mt-1 text-[15px] text-muted-foreground">讲解默认收起：可以先自己做，再展开对答案。</p>
+      <p className="mt-1 text-[15px] text-muted-foreground print:hidden">讲解默认收起：可以先自己做，再展开对答案。</p>
 
       {paper.sections.map((s) => (
         <section key={s.title} className="mt-6">
@@ -201,7 +204,7 @@ export function PaperReview({ paper, zhenti = [] }: { paper: Paper; zhenti?: { l
                   <Stem q={q} />
                   {(q.type === "单选" || q.type === "多选") && <Options q={q} chosen={[]} onToggle={() => {}} reveal={isOpen} disabled />}
                   {q.type === "解答" && !isOpen && (
-                    <ol className="mt-3 grid gap-1.5 text-[16px]">
+                    <ol className="mt-3 grid gap-1.5 text-[16px] print:hidden">
                       {q.parts?.map((p, i) => (
                         <li key={i}>
                           <Tex>{p.q}</Tex>
@@ -210,10 +213,17 @@ export function PaperReview({ paper, zhenti = [] }: { paper: Paper; zhenti?: { l
                       ))}
                     </ol>
                   )}
-                  <Button variant="outline" size="sm" className="mt-3" onClick={() => setOpen((o) => ({ ...o, [q.id]: !isOpen }))}>
+                  <Button variant="outline" size="sm" className="mt-3 print:hidden" onClick={() => setOpen((o) => ({ ...o, [q.id]: !isOpen }))}>
                     {isOpen ? "收起讲解" : "看答案和讲解"}
                   </Button>
-                  {isOpen && <Explain q={q} />}
+                  {isOpen ? (
+                    <Explain q={q} />
+                  ) : (
+                    // printed handouts always carry the full solution
+                    <div className="hidden print:block">
+                      <Explain q={q} />
+                    </div>
+                  )}
                 </article>
               );
             })}

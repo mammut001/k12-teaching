@@ -139,6 +139,7 @@ import ShengzhangsuLesson from "./bio/shengzhangsu";
 import ZhongqunLesson from "./bio/zhongqun";
 import QunluoLesson from "./bio/qunluo";
 import NengliangLesson from "./bio/nengliang";
+import FujiLesson from "./bio/fuji";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -722,6 +723,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    fuji: {
+      title: "生物富集与生态足迹",
+      description: "调节湖水中有害物质浓度和富集倍数，看沿食物链逐级积累；按饮食、出行、用能、消费估算生态足迹与“需要几个地球”；生物多样性保护与生态工程；富集计算。",
+      Component: FujiLesson,
+    },
     nengliang: {
       title: "能量流动与能量金字塔",
       description: "调节生产者固定的能量和传递效率，看各营养级的同化量与去向、粪便能量归属；能量、数量、生物量三种金字塔；至少与最多消耗生产者的计算。",

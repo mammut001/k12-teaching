@@ -181,6 +181,16 @@ export const CHEM: Course = {
       ["生物大分子", "动手连肽链：脱水缩合", "shengwu"],
       ["合成高分子", "加聚与缩聚动画", "gaofenzi"],
     ]),
+    {
+      id: "hx-gk",
+      title: "高考大题专题",
+      chapters: [
+        { no: "专题一", title: "化学反应原理综合", interactive: "三段式自动填表：平衡常数、转化率与压强", slug: "gk-yuanli" },
+        { no: "专题二", title: "化工工艺流程", interactive: "lg c–pH 图：调 pH 分步沉淀", slug: "gk-liucheng" },
+        { no: "专题三", title: "化学实验与滴定", interactive: "KMnO₄ 滴定与误差分析", slug: "gk-shiyan" },
+        { no: "专题四", title: "有机合成与推断", interactive: "苯环同分异构体枚举与核磁氢谱", slug: "gk-youji" },
+      ],
+    },
   ],
 };
 

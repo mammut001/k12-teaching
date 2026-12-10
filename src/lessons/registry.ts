@@ -43,6 +43,10 @@ import GkLiti from "./math/gk-liti";
 import GkGailv from "./math/gk-gailv";
 import GkYuanzhui from "./math/gk-yuanzhui";
 import GkDaoshu from "./math/gk-daoshu";
+import GkYuanli from "./chem/gk-yuanli";
+import GkLiucheng from "./chem/gk-liucheng";
+import GkShiyan from "./chem/gk-shiyan";
+import GkYouji from "./chem/gk-youji";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -534,6 +538,26 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   chem: {
+    "gk-youji": {
+      title: "化学高考专题四：有机合成与推断",
+      description: "有机合成推断大题：把性质条件翻译成基团、枚举苯环上的同分异构体、用核磁氢谱确定结构；同分异构体枚举器、按得分点批改与原创练习。",
+      Component: GkYouji,
+    },
+    "gk-shiyan": {
+      title: "化学高考专题三：实验与滴定",
+      description: "定量实验大题：配溶液取样、KMnO₄ 氧化还原滴定、得失电子守恒找关系式、终点现象与误差分析；亲手滴定的模拟、按得分点批改与原创练习。",
+      Component: GkShiyan,
+    },
+    "gk-liucheng": {
+      title: "化学高考专题二：化工工艺流程",
+      description: "化工流程大题：读懂流程每一步的目的，用 Ksp 计算调 pH 除杂的范围，元素守恒算产率；lg c–pH 沉淀图、按得分点批改与原创练习。",
+      Component: GkLiucheng,
+    },
+    "gk-yuanli": {
+      title: "化学高考专题一：反应原理综合",
+      description: "化学反应原理大题：三段式、平衡常数、速率、压强比与 Q–K 判断，三段式自动填表，按得分点批改与原创练习。",
+      Component: GkYuanli,
+    },
     gaofenzi: {
       title: "加聚与缩聚",
       description: "选单体看加成聚合和缩合聚合的过程，数脱去的水；聚合度、链节与质量守恒计算。",

@@ -18,6 +18,12 @@ const basis = (q: Question) =>
 
 const LEVEL_BAR: Record<1 | 2 | 3, string> = { 1: "bg-ok", 2: "bg-prussian", 3: "bg-carmine" };
 
+function subscribeHash(cb: () => void) {
+  window.addEventListener("hashchange", cb);
+  return () => window.removeEventListener("hashchange", cb);
+}
+const readHash = () => window.location.hash.slice(1);
+
 /** 整卷讲评: the paper's blueprint (双向细目表), its difficulty and topic spread, then every question
  *  with its answer and worked solution. Solutions start folded so the page can also be used to self-test. */
 export function PaperReview({ paper }: { paper: Paper }) {
@@ -26,7 +32,10 @@ export function PaperReview({ paper }: { paper: Paper }) {
   const pts = (q: Question) => objPoints(q, paper.scheme);
   const full = all.reduce((s, q) => s + pts(q), 0);
   const [open, setOpen] = React.useState<Record<string, boolean>>({});
-  const allOpen = all.every((q) => open[q.id]);
+  // arriving from a link like “…/jiangping#r-mp5-16” opens that question's solution
+  const hash = React.useSyncExternalStore(subscribeHash, readHash, () => "");
+  const isOpenQ = (q: Question) => open[q.id] ?? hash === `r-${q.id}`;
+  const allOpen = all.every((q) => isOpenQ(q));
 
   const byLevel = ([1, 2, 3] as const).map((l) => ({ l, n: all.filter((q) => q.level === l).length, p: all.filter((q) => q.level === l).reduce((s, q) => s + pts(q), 0) }));
   const byType = (["单选", "多选", "填空", "解答"] as const)
@@ -138,7 +147,7 @@ export function PaperReview({ paper }: { paper: Paper }) {
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
         <h2 className="text-2xl font-bold">逐题讲评</h2>
-        <Button variant="outline" size="sm" className="h-9" onClick={() => setOpen(allOpen ? {} : Object.fromEntries(all.map((q) => [q.id, true])))}>
+        <Button variant="outline" size="sm" className="h-9" onClick={() => setOpen(Object.fromEntries(all.map((q) => [q.id, !allOpen])))}>
           {allOpen ? "全部收起" : "全部展开"}
         </Button>
       </div>
@@ -149,7 +158,7 @@ export function PaperReview({ paper }: { paper: Paper }) {
           <h3 className="text-xl font-bold">{s.title}</h3>
           <div className="mt-3 grid gap-4">
             {s.qs.map((q) => {
-              const isOpen = !!open[q.id];
+              const isOpen = isOpenQ(q);
               return (
                 <article key={q.id} id={`r-${q.id}`} className="scroll-mt-20 rounded-xl border p-4 sm:p-5">
                   <Meta q={q} no={`${no(q)}.`} pts={pts(q)} />

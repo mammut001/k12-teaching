@@ -53,3 +53,25 @@ export const typeCount = (qs: Question[]) => {
   for (const q of qs) c[q.type] = (c[q.type] ?? 0) + 1;
   return (["单选", "多选", "填空", "解答"] as const).filter((t) => c[t]).map((t) => `${t} ${c[t]}`).join(" · ");
 };
+
+export type Rel = { href: string; label: string };
+
+/** For each question, up to `max` mock-paper questions on the same topic (one per paper first),
+ *  linking to that paper's 讲评 page. Computed on the server so the client bundle stays small. */
+export function relatedInPapers(qs: Question[], max = 3): Record<string, Rel[]> {
+  const out: Record<string, Rel[]> = {};
+  const papers = Object.values(PAPERS);
+  for (const q of qs) {
+    const hits: Rel[][] = papers.map((p) => {
+      const all = p.sections.flatMap((x) => x.qs);
+      return all
+        .filter((pq) => pq.subject === q.subject && pq.topic === q.topic && pq.id !== q.id)
+        .map((pq) => ({ href: `/gaokao/moni/${p.id}/jiangping#r-${pq.id}`, label: `${p.title}第 ${all.indexOf(pq) + 1} 题` }));
+    });
+    const picked: Rel[] = [];
+    for (let round = 0; picked.length < max && hits.some((h) => h.length > round); round++)
+      for (const h of hits) if (h[round] && picked.length < max) picked.push(h[round]);
+    if (picked.length) out[q.id] = picked;
+  }
+  return out;
+}

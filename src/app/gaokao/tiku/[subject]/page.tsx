@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Band } from "@/components/lesson/band";
 import { LessonHeader } from "@/components/lesson/lesson-header";
-import { BANKS, typeCount } from "@/lessons/gaokao/bank";
+import { BANKS, relatedInPapers, typeCount } from "@/lessons/gaokao/bank";
 import { QuestionBank } from "@/lessons/gaokao/bank/practice";
 
 export function generateStaticParams() {
@@ -44,7 +44,7 @@ export default async function BankPage({ params }: PageProps<"/gaokao/tiku/[subj
         back={{ href: "/gaokao", label: "高考专区" }}
       />
       <Band className="pt-0">
-        <QuestionBank bankId={b.id} questions={b.qs} />
+        <QuestionBank bankId={b.id} questions={b.qs} related={relatedInPapers(b.qs)} />
       </Band>
     </>
   );

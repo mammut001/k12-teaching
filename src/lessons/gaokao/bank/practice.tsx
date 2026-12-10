@@ -1,10 +1,12 @@
 "use client";
 
+import Link from "next/link";
 import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+import type { Rel } from "./index";
 import { bankKey } from "./score";
 import { useStored } from "./store";
 import { Tex } from "./tex";
@@ -23,7 +25,19 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
 }
 
 /** One practice card: answer, check, then the 讲解. Progress is reported through `onMark`. */
-export function PracticeCard({ q, no, mark, onMark }: { q: Question; no: number | string; mark?: Mark; onMark: (m: Mark | null) => void }) {
+export function PracticeCard({
+  q,
+  no,
+  mark,
+  onMark,
+  related,
+}: {
+  q: Question;
+  no: number | string;
+  mark?: Mark;
+  onMark: (m: Mark | null) => void;
+  related?: Rel[];
+}) {
   const [chosen, setChosen] = React.useState<number[]>([]);
   const [text, setText] = React.useState("");
   const [partText, setPartText] = React.useState<string[]>(() => (q.parts ?? []).map(() => ""));
@@ -168,6 +182,16 @@ export function PracticeCard({ q, no, mark, onMark }: { q: Question; no: number 
       )}
 
       {show && <Explain q={q} />}
+      {show && related && related.length > 0 && (
+        <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-sm">
+          <span className="text-muted-foreground">模拟卷里同考点的题：</span>
+          {related.map((r) => (
+            <Link key={r.href} href={r.href} className="text-prussian underline">
+              {r.label}
+            </Link>
+          ))}
+        </p>
+      )}
 
       {show && q.type === "解答" && (
         <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
@@ -201,7 +225,7 @@ function readHashTopic() {
   }
 }
 
-export function QuestionBank({ bankId, questions }: { bankId: string; questions: Question[] }) {
+export function QuestionBank({ bankId, questions, related }: { bankId: string; questions: Question[]; related?: Record<string, Rel[]> }) {
   const [type, setType] = React.useState<QType | "全部">("全部");
   // “#topic=数列” in the address (links from the exam report) preselects a topic
   const hashTopic = React.useSyncExternalStore(subscribeHash, readHashTopic, () => "");
@@ -273,6 +297,7 @@ export function QuestionBank({ bankId, questions }: { bankId: string; questions:
             q={q}
             no={questions.indexOf(q) + 1}
             mark={marks[q.id]}
+            related={related?.[q.id]}
             onMark={(m) =>
               setMarks((all) => {
                 const next = { ...all };

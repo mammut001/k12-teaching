@@ -67,7 +67,7 @@ src/
 - `tex.tsx`：题目文本里 `$…$`、`$$…$$` 用 KaTeX 排版，化学式写 `$\ce{…}$`（mhchem），`____` 显示为填空横线。数据文件用 ``String.raw`…` `` 写，反斜杠不用转义。
 - `figures.tsx`：“如图”的示意图（SVG），题目里写 `fig: "<key>"`。
 - `practice.tsx` 题库页，`exam.tsx` 模拟卷，`review.tsx` 错题本，`score.ts` 判分，`store.ts` 本地记录（localStorage，读写都有 try/catch）。
-- `math.ts`、`chem.ts` 是题库，`math-paper-*.ts`、`chem-paper-*.ts` 是模拟卷，都在 `index.ts` 的 `BANKS`、`PAPERS` 里注册；注册后总览页和静态路由自动出现。
+- `math.ts`、`chem.ts`、`physics.ts` 是题库，`math-paper-*.ts`、`chem-paper-*.ts`、`physics-paper-*.ts` 是模拟卷，都在 `index.ts` 的 `BANKS`、`PAPERS` 里注册；注册后总览页和静态路由自动出现。物理题的示意图在 `physics-figures.tsx`，并入 `FIGS`。
 
 页面之间的互相链接都是自动算出来的，不用手写：
 

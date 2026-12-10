@@ -12,6 +12,8 @@ import { MATH_PAPER_3 } from "./math-paper-3";
 import { MATH_PAPER_4 } from "./math-paper-4";
 import { MATH_PAPER_5 } from "./math-paper-5";
 import { MATH_PAPER_6 } from "./math-paper-6";
+import { PHYSICS_BANK } from "./physics";
+import { PHYSICS_PAPER_1 } from "./physics-paper-1";
 import type { Paper, Question, Subject } from "./types";
 
 const ORDER = { 单选: 0, 多选: 1, 填空: 2, 解答: 3 } as const;
@@ -35,6 +37,13 @@ export const BANKS: Record<string, Bank> = {
     lede: "按新高考化学卷的常考角度编写的原创题：选择题逐项讲清对错理由，非选择题（反应原理、工艺流程、实验、有机）给出分步评分标准；每道题都链接回对应的课和高考专题。",
     qs: byType(CHEM_BANK),
   },
+  physics: {
+    id: "physics",
+    subject: "物理",
+    title: "物理题库",
+    lede: "按新高考物理卷和理综全国卷的常考角度编写的原创题：选择题逐项讲清对错理由，填空当场判分，实验题和计算题给出分步评分标准；每道题都链接回对应的课或高考专题。g 一律取 10 m/s²。",
+    qs: byType(PHYSICS_BANK),
+  },
 };
 
 export const PAPERS: Record<string, Paper> = {
@@ -50,6 +59,7 @@ export const PAPERS: Record<string, Paper> = {
   [CHEM_PAPER_4.id]: CHEM_PAPER_4,
   [CHEM_PAPER_5.id]: CHEM_PAPER_5,
   [CHEM_PAPER_6.id]: CHEM_PAPER_6,
+  [PHYSICS_PAPER_1.id]: PHYSICS_PAPER_1,
 };
 
 export const typeCount = (qs: Question[]) => {

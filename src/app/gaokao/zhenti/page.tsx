@@ -10,7 +10,7 @@ import { Tag } from "@/lessons/gaokao/kit";
 
 export const metadata: Metadata = {
   title: "真题拆解与仿题",
-  description: "把 2024–2026 年高考数学和化学的重点题拆开：考了什么、说明了什么，再照着题型写原创仿题。",
+  description: "把 2024–2026 年高考数学、物理和化学的重点题拆开：考了什么、说明了什么，再照着题型写原创仿题。",
 };
 
 /** “题库 22：xxx” labels are written by hand; show the question's real number in its bank instead. */
@@ -41,7 +41,7 @@ export default function ZhentiPage() {
           <>
             高考专区
             <br />
-            2024–2026 · 数学 化学
+            2024–2026 · 数学 物理 化学
           </>
         }
         lede="先学真题，再自己出题。每道真题只写出处、考点和设问结构（用我们自己的话转述，不转载原题），然后列出本站照着这个题型写的原创仿题，点进去就能做、看讲解。"

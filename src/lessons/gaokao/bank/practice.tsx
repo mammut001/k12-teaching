@@ -29,6 +29,9 @@ export function PracticeCard({ q, no, mark, onMark }: { q: Question; no: number 
   const [partText, setPartText] = React.useState<string[]>(() => (q.parts ?? []).map(() => ""));
   const [checked, setChecked] = React.useState(false);
   const [show, setShow] = React.useState(false);
+  const [hints, setHints] = React.useState(0);
+  // 解答题的逐步提示：把各问的得分步骤排成一列，一次只露出一步
+  const steps = React.useMemo(() => (q.parts ?? []).flatMap((p, i) => p.steps.map((st, j) => ({ part: i, n: j + 1, text: st.text }))), [q]);
 
   const toggle = (i: number) => {
     if (checked) return;
@@ -54,6 +57,7 @@ export function PracticeCard({ q, no, mark, onMark }: { q: Question; no: number 
     else if (q.type === "填空") onMark(checkNum(text, q.ans ?? NaN, q.tol, q.ansText) ? "ok" : "bad");
   };
   const reset = () => {
+    setHints(0);
     setChosen([]);
     setText("");
     setPartText((q.parts ?? []).map(() => ""));
@@ -126,9 +130,16 @@ export function PracticeCard({ q, no, mark, onMark }: { q: Question; no: number 
             提交
           </Button>
         ) : (
-          <Button variant="fire" size="sm" onClick={() => setShow((s) => !s)}>
-            {show ? "收起评分标准" : "对照评分标准"}
-          </Button>
+          <>
+            {!show && hints < steps.length && (
+              <Button variant="outline" size="sm" onClick={() => setHints((h) => h + 1)}>
+                {hints === 0 ? "卡住了？给一步提示" : `再给一步（${hints}/${steps.length}）`}
+              </Button>
+            )}
+            <Button variant="fire" size="sm" onClick={() => setShow((s) => !s)}>
+              {show ? "收起评分标准" : "对照评分标准"}
+            </Button>
+          </>
         )}
         {q.type !== "解答" && (
           <Button variant="outline" size="sm" onClick={() => setShow((s) => !s)}>
@@ -142,6 +153,19 @@ export function PracticeCard({ q, no, mark, onMark }: { q: Question; no: number 
         )}
         {verdict && <span className={cn("font-semibold", good ? "text-ok" : q.type === "多选" && verdict !== "有错选，0 分" ? "text-prussian" : "text-carmine")}>{verdict}</span>}
       </div>
+
+      {!show && hints > 0 && (
+        <ol className="mt-3 grid gap-1.5 rounded-lg bg-panel p-3.5 text-[15px]">
+          {steps.slice(0, hints).map((st, k) => (
+            <li key={k}>
+              <span className="mr-1.5 font-semibold text-prussian">
+                第（{st.part + 1}）问 · 第 {st.n} 步
+              </span>
+              <Tex>{st.text}</Tex>
+            </li>
+          ))}
+        </ol>
+      )}
 
       {show && <Explain q={q} />}
 

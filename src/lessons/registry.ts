@@ -125,6 +125,7 @@ import JianshuLesson from "./bio/jianshu";
 import FuzhiLesson from "./bio/fuzhi";
 import BiaodaLesson from "./bio/biaoda";
 import TubianLesson from "./bio/tubian";
+import JinhuaLesson from "./bio/jinhua";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -708,6 +709,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    jinhua: {
+      title: "自然选择下基因频率的变化",
+      description: "用教材中的桦尺蛾例子逐年推算基因型频率与基因频率，改变选择强度和环境；进化的证据、自然选择、种群与物种、协同进化。",
+      Component: JinhuaLesson,
+    },
     tubian: {
       title: "基因突变：碱基的替换、增添和缺失",
       description: "在基因上亲手做碱基替换、增添、缺失，看 mRNA 与多肽链的变化：同义、错义、提前终止、移码；镰状细胞贫血；染色体组与单倍体。",

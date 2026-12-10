@@ -71,7 +71,10 @@ import Ial4A4Lesson from "./ial/4a-4";
 import Ial4A5Lesson from "./ial/4a-5";
 import Ial4A6Lesson from "./ial/4a-6";
 import Ial4BLesson from "./ial/4b";
+import AnpeiLesson from "./rjb/anpei";
+import ChuanganqiLesson from "./rjb/chuanganqi";
 import CichangLesson from "./rjb/cichang";
+import DianciLesson from "./rjb/dianci";
 import DianlinLesson from "./rjb/dianlu";
 import DiannengLesson from "./rjb/dianneng";
 import DianshiLesson from "./rjb/dianshi";
@@ -80,11 +83,13 @@ import DongliangLesson from "./rjb/dongliang";
 import FenziLesson from "./rjb/fenzi";
 import GuangLesson from "./rjb/guang";
 import JixieboLesson from "./rjb/jixiebo";
+import JiaobianLesson from "./rjb/jiaobian";
 import JixienengLesson from "./rjb/jixieneng";
 import QitiLesson from "./rjb/qiti";
 import RelixueLesson from "./rjb/relixue";
 import YuanziLesson from "./rjb/yuanzi";
 import YuanziheLesson from "./rjb/yuanzihe";
+import ZhendangLesson from "./rjb/zhendang";
 import ZhendongLesson from "./rjb/zhendong";
 import LiLesson from "./rjb/li";
 import NiudunLesson from "./rjb/niudun";
@@ -181,6 +186,31 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "光",
       description: "人教版选择性必修第一册第四章：折射与全反射、光导纤维、双缝干涉条纹、偏振片。",
       Component: GuangLesson,
+    },
+    anpei: {
+      title: "安培力与洛伦兹力",
+      description: "人教版选择性必修第二册第一章：质子在磁场中走半圆，负离子反向偏转，通电导体棒受安培力，速度选择器。",
+      Component: AnpeiLesson,
+    },
+    dianci: {
+      title: "电磁感应",
+      description: "人教版选择性必修第二册第二章：导体棒在导轨上切割磁感线，匀速、松手减速、恒力拉动的 v–t 图，楞次定律与能量转化。",
+      Component: DianciLesson,
+    },
+    jiaobian: {
+      title: "交变电流",
+      description: "人教版选择性必修第二册第三章：转动线圈的 e–t 图与中性面，变压器匝数比，高压输电减少损耗。",
+      Component: JiaobianLesson,
+    },
+    zhendang: {
+      title: "电磁振荡与电磁波",
+      description: "人教版选择性必修第二册第四章：LC 振荡中电荷量与电流的图像、电场能与磁场能转化，调谐与电磁波波长。",
+      Component: ZhendangLesson,
+    },
+    chuanganqi: {
+      title: "传感器",
+      description: "人教版选择性必修第二册第五章：光敏电阻做光控路灯、热敏电阻做温度报警，调节动作点，金属热电阻。",
+      Component: ChuanganqiLesson,
     },
     fenzi: {
       title: "分子动理论",

@@ -124,6 +124,7 @@ import ZajiaoLesson from "./bio/zajiao";
 import JianshuLesson from "./bio/jianshu";
 import FuzhiLesson from "./bio/fuzhi";
 import BiaodaLesson from "./bio/biaoda";
+import TubianLesson from "./bio/tubian";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -707,6 +708,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    tubian: {
+      title: "基因突变：碱基的替换、增添和缺失",
+      description: "在基因上亲手做碱基替换、增添、缺失，看 mRNA 与多肽链的变化：同义、错义、提前终止、移码；镰状细胞贫血；染色体组与单倍体。",
+      Component: TubianLesson,
+    },
     biaoda: {
       title: "转录与翻译：查密码子表",
       description: "一步步看 RNA 聚合酶合成 mRNA、核糖体与 tRNA 翻译出多肽链，密码子表同步高亮；基因、mRNA 与蛋白质的数量关系。",

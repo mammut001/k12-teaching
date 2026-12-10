@@ -6,20 +6,11 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import { useStored } from "./store";
+import { answered, autoScore, EMPTY, examKey, REVIEW_KEY, selfScore, type Answer, type ExamState } from "./score";
+import { updateStored, useStored } from "./store";
 import { Tex } from "./tex";
-import { checkNum, objPoints, scoreMulti, type Paper, type Question } from "./types";
+import { checkNum, objPoints, type Paper, type Question } from "./types";
 import { Explain, Meta, Options, RefLine, Stem, letters } from "./ui";
-
-type Answer = number[] | string | string[];
-type ExamState = {
-  start: number | null;
-  end: number | null;
-  a: Record<string, Answer>;
-  ticks: Record<string, boolean[][]>;
-  flag: string[];
-};
-const EMPTY: ExamState = { start: null, end: null, a: {}, ticks: {}, flag: [] };
 
 const mmss = (ms: number) => {
   const s = Math.max(0, Math.round(ms / 1000));
@@ -29,28 +20,8 @@ const mmss = (ms: number) => {
   return `${h ? `${h}:` : ""}${String(m).padStart(h ? 2 : 1, "0")}:${String(r).padStart(2, "0")}`;
 };
 
-function answered(q: Question, a: Answer | undefined) {
-  if (a === undefined) return false;
-  if (q.type === "解答") return (a as string[]).some((x) => x.trim());
-  return Array.isArray(a) ? a.length > 0 : a.trim() !== "";
-}
-
-/** Auto score of a choice / fill-in question. */
-function autoScore(q: Question, a: Answer | undefined, paper: Paper) {
-  const full = objPoints(q, paper.scheme);
-  if (a === undefined) return 0;
-  if (q.type === "单选") return (a as number[])[0] === q.answer?.[0] ? full : 0;
-  if (q.type === "多选") return scoreMulti(a as number[], q.answer ?? [], full);
-  if (q.type === "填空") return checkNum(a as string, q.ans ?? NaN, q.tol, q.ansText) ? full : 0;
-  return 0;
-}
-
-function selfScore(q: Question, ticks: boolean[][] | undefined) {
-  return (q.parts ?? []).reduce((s, p, i) => s + p.steps.reduce((t, st, j) => t + (ticks?.[i]?.[j] ? st.pts : 0), 0), 0);
-}
-
 export function MockExam({ paper }: { paper: Paper }) {
-  const [st, setSt, clear] = useStored<ExamState>(`gk-exam-${paper.id}`, EMPTY);
+  const [st, setSt, clear] = useStored<ExamState>(examKey(paper.id), EMPTY);
   const [now, setNow] = React.useState(0);
   const [confirm, setConfirm] = React.useState(false);
   const [sheet, setSheet] = React.useState(false);
@@ -336,8 +307,24 @@ function Report({
             {objQ.some((q) => q.type === "填空") ? "解答题" : "非选择题"} <b className="tabular-nums">{fmt(sub)}</b> / {subFull}（在下面每道题的评分标准里勾出你写到的步骤，分数自动累加）
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
-            <Button variant="outline" size="sm" onClick={restart}>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => {
+                // keep the lost questions in the 错题本 after the paper is reset
+                const lost = all.filter((q) => (q.type !== "解答" || st.ticks[q.id]) && scoreOf(q) < objPoints(q, paper.scheme));
+                updateStored<Record<string, string>>(REVIEW_KEY, {}, (r) => {
+                  const next = { ...r };
+                  for (const q of lost) if (next[q.id] !== "ok") next[q.id] = "bad";
+                  return next;
+                });
+                restart();
+              }}
+            >
               清空，重新考一次
+            </Button>
+            <Button asChild variant="ghost" size="sm">
+              <Link href="/gaokao/cuoti">去错题本重做</Link>
             </Button>
             <Button asChild variant="ghost" size="sm">
               <Link href="/gaokao">回到高考专区</Link>

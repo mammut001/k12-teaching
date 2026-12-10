@@ -76,3 +76,41 @@ export function useStored<T>(key: string, fallback: T) {
   const clear = React.useCallback(() => write(key, null), [key]);
   return [value, set, clear] as const;
 }
+
+/** Several stored JSON values at once (read-only), e.g. every bank's record for the 错题本. */
+export function useStoredMany<T>(keys: string[], fallback: T): T[] {
+  const sig = keys.join("\u0001");
+  const raw = React.useSyncExternalStore(
+    subscribe,
+    () => sig.split("\u0001").map((k) => read(k) ?? "").join("\u0001"),
+    () => "",
+  );
+  return React.useMemo(() => {
+    const vals = raw ? raw.split("\u0001") : [];
+    return sig.split("\u0001").map((_, i) => {
+      const v = vals[i];
+      if (!v) return fallback;
+      try {
+        return JSON.parse(v) as T;
+      } catch {
+        return fallback;
+      }
+    });
+    // fallback is a literal at the call site
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [raw, sig]);
+}
+
+/** Update a stored JSON value outside a component that owns it. */
+export function updateStored<T>(key: string, fallback: T, fn: (prev: T) => T) {
+  let prev = fallback;
+  const cur = read(key);
+  if (cur !== null) {
+    try {
+      prev = JSON.parse(cur) as T;
+    } catch {
+      /* keep fallback */
+    }
+  }
+  write(key, JSON.stringify(fn(prev)));
+}

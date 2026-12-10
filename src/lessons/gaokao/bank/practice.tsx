@@ -5,12 +5,13 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
+import { bankKey } from "./score";
 import { useStored } from "./store";
 import { Tex } from "./tex";
 import { checkNum, parseExpr, scoreMulti, type QType, type Question } from "./types";
 import { Explain, Meta, Options, RefLine, Stem } from "./ui";
 
-type Mark = "ok" | "half" | "bad";
+export type Mark = "ok" | "half" | "bad";
 const TYPES: (QType | "全部")[] = ["全部", "单选", "多选", "填空", "解答"];
 
 function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -22,7 +23,7 @@ function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; chi
 }
 
 /** One practice card: answer, check, then the 讲解. Progress is reported through `onMark`. */
-function Card({ q, no, mark, onMark }: { q: Question; no: number; mark?: Mark; onMark: (m: Mark | null) => void }) {
+export function PracticeCard({ q, no, mark, onMark }: { q: Question; no: number | string; mark?: Mark; onMark: (m: Mark | null) => void }) {
   const [chosen, setChosen] = React.useState<number[]>([]);
   const [text, setText] = React.useState("");
   const [partText, setPartText] = React.useState<string[]>(() => (q.parts ?? []).map(() => ""));
@@ -166,7 +167,7 @@ export function QuestionBank({ bankId, questions }: { bankId: string; questions:
   const [type, setType] = React.useState<QType | "全部">("全部");
   const [topic, setTopic] = React.useState<string>("全部");
   const [onlyWrong, setOnlyWrong] = React.useState(false);
-  const [marks, setMarks, clearMarks] = useStored<Record<string, Mark>>(`gk-bank-${bankId}`, {});
+  const [marks, setMarks, clearMarks] = useStored<Record<string, Mark>>(bankKey(bankId), {});
 
   const topics = React.useMemo(() => ["全部", ...Array.from(new Set(questions.map((q) => q.topic)))], [questions]);
   const list = questions.filter(
@@ -211,7 +212,7 @@ export function QuestionBank({ bankId, questions }: { bankId: string; questions:
       <div className="mt-5 grid gap-4">
         {list.length === 0 && <p className="text-muted-foreground">没有符合条件的题。</p>}
         {list.map((q) => (
-          <Card
+          <PracticeCard
             key={q.id}
             q={q}
             no={questions.indexOf(q) + 1}

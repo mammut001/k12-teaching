@@ -97,7 +97,12 @@ export default function GaokaoHub() {
       </Band>
 
       <Band ruled id="tiku" className="scroll-mt-14">
-        <BandTitle title="题库" sub="原创题，按考点、题型筛选，每题有讲解和易错点。做题记录只存在你自己的浏览器里，可以只看错题。" />
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <BandTitle title="题库" sub="原创题，按考点、题型筛选，每题有讲解和易错点。做错的题和模拟卷里失分的题会自动收进错题本。" />
+          <Button asChild variant="outline">
+            <Link href="/gaokao/cuoti">打开错题本</Link>
+          </Button>
+        </div>
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           {banks.map((b) => {
             const topics = Array.from(new Set(b.qs.map((q) => q.topic)));

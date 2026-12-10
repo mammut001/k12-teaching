@@ -36,8 +36,8 @@ export default async function BankPage({ params }: PageProps<"/gaokao/tiku/[subj
           <>
             {b.lede} 题目全部标了来源：<b>原创</b>题只在题型上参照近年真题，不转载真题原文。做题记录只存在你自己的浏览器里。
             {" "}
-            <Link href="/gaokao" className="text-prussian underline">
-              回到高考专区
+            <Link href="/gaokao/cuoti" className="text-prussian underline">
+              错题本
             </Link>
           </>
         }

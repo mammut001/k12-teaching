@@ -15,12 +15,18 @@ import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
 import Ial1A3Lesson from "./ial/1a-3";
+import Ial1A4Lesson from "./ial/1a-4";
 import Ial1A5Lesson from "./ial/1a-5";
+import Ial1A6Lesson from "./ial/1a-6";
 import Ial1A7Lesson from "./ial/1a-7";
+import Ial1A8Lesson from "./ial/1a-8";
+import JixienengLesson from "./rjb/jixieneng";
 import LiLesson from "./rjb/li";
 import NiudunLesson from "./rjb/niudun";
 import PingpaoLesson from "./rjb/pingpao";
+import WanyouLesson from "./rjb/wanyou";
 import YunbiansuLesson from "./rjb/yunbiansu";
+import YuanzhouLesson from "./rjb/yuanzhou";
 import YundongLesson from "./rjb/yundong";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
@@ -51,6 +57,21 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       description: "人教版必修第二册第五章：拖动初速度和高度发射小球，看频闪点、分运动和速度分解，做先猜后验和分步提示例题。",
       Component: PingpaoLesson,
     },
+    yuanzhou: {
+      title: "圆周运动",
+      description: "人教版必修第二册第六章：转盘上的物块何时被甩出，汽车过拱形桥与凹形桥，向心力分步练习。",
+      Component: YuanzhouLesson,
+    },
+    wanyou: {
+      title: "万有引力与宇宙航行",
+      description: "人教版必修第二册第七章：牛顿大炮与三个宇宙速度，两颗卫星高轨低速长周期，卫星轨道参数练习。",
+      Component: WanyouLesson,
+    },
+    jixieneng: {
+      title: "机械能守恒定律",
+      description: "人教版必修第二册第八章：轨道上滑动的物块与动能、势能、内能条，机械能守恒与动能定理练习。",
+      Component: JixienengLesson,
+    },
   },
   ial: {
     "1a-1": {
@@ -77,6 +98,21 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "1A.7 矢量分解",
       description: "Edexcel IAL Physics 1A.7 Resolving vectors：斜面上分解重量，水平与竖直分量，拉雪橇英文练习。",
       Component: Ial1A7Lesson,
+    },
+    "1a-4": {
+      title: "1A.4 力矩",
+      description: "Edexcel IAL Physics 1A.4 Moments：支点木板上挂重物，顺时针与逆时针力矩，重心，英文练习。",
+      Component: Ial1A4Lesson,
+    },
+    "1a-6": {
+      title: "1A.6 运动学公式",
+      description: "Edexcel IAL Physics 1A.6 Kinematics equations：suvat 与 v–t 图，按缺少的量选公式，自由落体英文练习。",
+      Component: Ial1A6Lesson,
+    },
+    "1a-8": {
+      title: "1A.8 抛体运动",
+      description: "Edexcel IAL Physics 1A.8 Projectiles：斜抛发射器，速度分解、最大高度与射程、互补角，英文练习。",
+      Component: Ial1A8Lesson,
     },
   },
   chem: {

@@ -47,9 +47,9 @@ export const RJB: Course = {
     ]),
     rjbBook("bx2", "必修第二册", 4, [
       ["抛体运动", "平抛发射器", "pingpao"],
-      ["圆周运动", "转盘与向心力"],
-      ["万有引力与宇宙航行", "卫星轨道与变轨"],
-      ["机械能守恒定律", "过山车能量条"],
+      ["圆周运动", "转盘甩出与汽车过桥", "yuanzhou"],
+      ["万有引力与宇宙航行", "牛顿大炮与卫星对比", "wanyou"],
+      ["机械能守恒定律", "轨道滑块与能量条", "jixieneng"],
     ]),
     rjbBook("bx3", "必修第三册", 8, [
       ["静电场及其应用", "电场线与试探电荷"],
@@ -102,11 +102,11 @@ export const IAL: Course = {
       ["1A.1", "Velocity and acceleration", "速度与加速度", "跑道上的路程与位移", "1a-1"],
       ["1A.2", "Motion graphs", "运动图像", "小车与 s–t、v–t 图同步", "1a-2"],
       ["1A.3", "Adding forces", "力的合成", "拖动两个力，看合力", "1a-3"],
-      ["1A.4", "Moments", "力矩", "跷跷板与重心"],
+      ["1A.4", "Moments", "力矩", "支点木板与重心", "1a-4"],
       ["1A.5", "Newton’s laws of motion", "牛顿运动定律", "拉箱子与电梯读数", "1a-5"],
-      ["1A.6", "Kinematics equations", "运动学公式", "suvat 求解器"],
+      ["1A.6", "Kinematics equations", "运动学公式", "suvat 与 v–t 图、选公式", "1a-6"],
       ["1A.7", "Resolving vectors", "矢量分解", "斜面上分解重量", "1a-7"],
-      ["1A.8", "Projectiles", "抛体运动", "斜抛发射器"],
+      ["1A.8", "Projectiles", "抛体运动", "斜抛发射器", "1a-8"],
     ]),
     ialBook("1bc", "1B 能量 · 1C 动量", "Energy · Momentum", [
       ["1B.1", "Gravitational potential and kinetic energies", "重力势能与动能", "滑道上的能量条"],

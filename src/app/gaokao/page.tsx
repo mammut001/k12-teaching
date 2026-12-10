@@ -102,9 +102,14 @@ export default function GaokaoHub() {
                   {total} 分 · {p.minutes} 分钟 · {n} 题
                 </p>
                 <p className="mt-2 text-[15px] text-muted-foreground">{p.format}</p>
-                <Button asChild variant="fire" className="mt-4 self-start">
-                  <Link href={`/gaokao/moni/${p.id}`}>进入考场</Link>
-                </Button>
+                <div className="mt-4 flex flex-wrap items-center gap-2">
+                  <Button asChild variant="fire">
+                    <Link href={`/gaokao/moni/${p.id}`}>进入考场</Link>
+                  </Button>
+                  <Button asChild variant="ghost">
+                    <Link href={`/gaokao/moni/${p.id}/jiangping`}>讲评</Link>
+                  </Button>
+                </div>
               </div>
             );
           })}

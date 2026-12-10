@@ -105,6 +105,11 @@ export function MockExam({ paper }: { paper: Paper }) {
               <Link href={`/gaokao/moni/${paper.id}/print`}>打印纸质版</Link>
             </Button>
           )}
+          {paper.id !== "custom" && (
+            <Button asChild variant="ghost" size="lg">
+              <Link href={`/gaokao/moni/${paper.id}/jiangping`}>看命题细目与讲评（含答案）</Link>
+            </Button>
+          )}
         </div>
       </div>
     );
@@ -337,6 +342,11 @@ function Report({
             >
               清空，重新考一次
             </Button>
+            {paper.id !== "custom" && (
+              <Button asChild variant="ghost" size="sm">
+                <Link href={`/gaokao/moni/${paper.id}/jiangping`}>整卷讲评与命题细目</Link>
+              </Button>
+            )}
             <Button asChild variant="ghost" size="sm">
               <Link href="/gaokao/cuoti">去错题本重做</Link>
             </Button>

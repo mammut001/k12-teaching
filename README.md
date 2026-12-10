@@ -54,6 +54,7 @@ src/
 | `/gaokao/tiku/<id>` | `src/app/gaokao/tiku/[subject]/page.tsx` | 题库：筛选、判分、讲解、做题记录 |
 | `/gaokao/moni/<id>` | `src/app/gaokao/moni/[paper]/page.tsx` | 模拟卷：计时、答题卡、自动判分、按评分标准自评、考点报告 |
 | `/gaokao/moni/<id>/print` | `src/app/gaokao/moni/[paper]/print/page.tsx` | 打印版：试卷 + 另起一页的参考答案与评分标准 |
+| `/gaokao/moni/<id>/jiangping` | `src/app/gaokao/moni/[paper]/jiangping/page.tsx` | 讲评：命题细目表（题型、考点、难度、命题依据）、难度与考点分布、逐题答案和讲解（`bank/review-paper.tsx`） |
 | `/gaokao/cuoti` | `src/app/gaokao/cuoti/page.tsx` | 错题本：题库错题和模拟卷失分题，重做到对为止 |
 | `/gaokao/zujuan` | `src/app/gaokao/zujuan/page.tsx` | 随机组卷：按学科、考点、题量抽题限时小测 |
 | `/gaokao/yicuo` | `src/app/gaokao/yicuo/page.tsx` | 易错点清单：从讲解里自动汇总（讲解中写“易错：……”即可收录） |

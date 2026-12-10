@@ -43,6 +43,9 @@ export default async function PrintPaper({ params }: PageProps<"/gaokao/moni/[pa
         <Link href={`/gaokao/moni/${p.id}`} className="text-sm text-prussian underline">
           回到在线作答
         </Link>
+        <Link href={`/gaokao/moni/${p.id}/jiangping`} className="text-sm text-prussian underline">
+          讲评
+        </Link>
         <span className="text-sm text-muted-foreground">打印时选“无页眉页脚”效果最好；参考答案在试卷后面另起一页。</span>
       </div>
 

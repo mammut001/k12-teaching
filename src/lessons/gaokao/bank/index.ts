@@ -1,6 +1,7 @@
 import { CHEM_BANK } from "./chem";
 import { CHEM_PAPER_1 } from "./chem-paper-1";
 import { CHEM_PAPER_2 } from "./chem-paper-2";
+import { CHEM_PAPER_3 } from "./chem-paper-3";
 import { MATH_BANK } from "./math";
 import { MATH_PAPER_1 } from "./math-paper-1";
 import { MATH_PAPER_2 } from "./math-paper-2";
@@ -36,6 +37,7 @@ export const PAPERS: Record<string, Paper> = {
   [MATH_PAPER_3.id]: MATH_PAPER_3,
   [CHEM_PAPER_1.id]: CHEM_PAPER_1,
   [CHEM_PAPER_2.id]: CHEM_PAPER_2,
+  [CHEM_PAPER_3.id]: CHEM_PAPER_3,
 };
 
 export const typeCount = (qs: Question[]) => {

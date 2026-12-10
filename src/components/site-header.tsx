@@ -12,7 +12,7 @@ export function SiteHeader() {
             <circle cx="19" cy="19" r="3" fill="var(--red)" />
             <path d="M3 3v18h18" fill="none" stroke="currentColor" strokeWidth="1.5" />
           </svg>
-          K12 互动讲义
+          <span className="hidden min-[520px]:inline">K12 互动讲义</span>
         </Link>
         <nav className="ml-auto flex items-center gap-0.5 whitespace-nowrap text-sm sm:gap-1">
           <Link href="/rjb" className="rounded-md px-2.5 py-2 hover:bg-muted sm:px-3">
@@ -27,6 +27,9 @@ export function SiteHeader() {
           <Link href="/math" className="rounded-md px-2.5 py-2 hover:bg-muted sm:px-3">
             数学
           </Link>
+          <Link href="/gaokao" className="rounded-md px-2.5 py-2 font-semibold text-carmine hover:bg-muted sm:px-3">
+            高考
+          </Link>
           <ThemeToggle />
         </nav>
       </div>
@@ -38,7 +41,7 @@ export function SiteFooter() {
   return (
     <footer className="border-t px-[max(5vw,16px)]">
       <div className="mx-auto max-w-[1240px] py-8 text-sm text-muted-foreground">
-        讲解、图示和练习题均为原创。章节顺序参照人教版（2019）高中物理、高中化学教材，人教 A 版（2019）高中数学教材和 Pearson Edexcel IAL Physics Student Book 1。
+        讲解、图示和练习题均为原创。章节顺序参照人教版（2019）高中物理、高中化学教材，人教 A 版（2019）高中数学教材和 Pearson Edexcel IAL Physics Student Book 1。高考题库与模拟卷的题目均为本站原创或改编，只在题型上参照历年真题，并逐题标明。
       </div>
     </footer>
   );

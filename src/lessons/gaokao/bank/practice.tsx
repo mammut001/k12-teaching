@@ -1,0 +1,232 @@
+"use client";
+
+import * as React from "react";
+
+import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+import { useStored } from "./store";
+import { Tex } from "./tex";
+import { close, parseExpr, scoreMulti, type QType, type Question } from "./types";
+import { Explain, Meta, Options, RefLine, Stem } from "./ui";
+
+type Mark = "ok" | "half" | "bad";
+const TYPES: (QType | "全部")[] = ["全部", "单选", "多选", "填空", "解答"];
+
+function Chip({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
+  return (
+    <Button variant="pill" size="sm" className="h-9 px-3" aria-pressed={on} onClick={onClick}>
+      {children}
+    </Button>
+  );
+}
+
+/** One practice card: answer, check, then the 讲解. Progress is reported through `onMark`. */
+function Card({ q, no, mark, onMark }: { q: Question; no: number; mark?: Mark; onMark: (m: Mark | null) => void }) {
+  const [chosen, setChosen] = React.useState<number[]>([]);
+  const [text, setText] = React.useState("");
+  const [partText, setPartText] = React.useState<string[]>(() => (q.parts ?? []).map(() => ""));
+  const [checked, setChecked] = React.useState(false);
+  const [show, setShow] = React.useState(false);
+
+  const toggle = (i: number) => {
+    if (checked) return;
+    setChosen((c) => (q.type === "单选" ? [i] : c.includes(i) ? c.filter((x) => x !== i) : [...c, i]));
+  };
+
+  let verdict: React.ReactNode = null;
+  if (checked && q.type === "单选") verdict = chosen[0] === q.answer?.[0] ? "对了" : "不对";
+  if (checked && q.type === "多选") {
+    const s = scoreMulti(chosen, q.answer ?? [], 6);
+    verdict = s === 6 ? "全对，6 分" : s > 0 ? `选对一部分，得 ${s} 分（漏选）` : "有错选，0 分";
+  }
+  if (checked && q.type === "填空") verdict = close(parseExpr(text), q.ans ?? NaN, q.tol) ? "对了" : `不对（你的输入按 ${Number.isFinite(parseExpr(text)) ? +parseExpr(text).toFixed(4) : "无法识别"} 计算）`;
+  const good = checked && typeof verdict === "string" && (verdict.startsWith("对") || verdict.startsWith("全对"));
+
+  const check = () => {
+    setChecked(true);
+    setShow(true);
+    if (q.type === "多选") {
+      const s = scoreMulti(chosen, q.answer ?? [], 6);
+      onMark(s === 6 ? "ok" : s > 0 ? "half" : "bad");
+    } else if (q.type === "单选") onMark(chosen[0] === q.answer?.[0] ? "ok" : "bad");
+    else if (q.type === "填空") onMark(close(parseExpr(text), q.ans ?? NaN, q.tol) ? "ok" : "bad");
+  };
+  const reset = () => {
+    setChosen([]);
+    setText("");
+    setPartText((q.parts ?? []).map(() => ""));
+    setChecked(false);
+    setShow(false);
+  };
+
+  return (
+    <article id={q.id} className={cn("scroll-mt-20 rounded-xl border p-4 sm:p-5", mark === "ok" && "border-ok/60", mark === "bad" && "border-carmine/60")}>
+      <div className="flex items-start justify-between gap-3">
+        <Meta q={q} no={`${no}.`} />
+        {mark && (
+          <span className={cn("shrink-0 text-sm font-semibold", mark === "ok" ? "text-ok" : mark === "half" ? "text-prussian" : "text-carmine")}>
+            {mark === "ok" ? "✓ 做对过" : mark === "half" ? "◐ 部分对" : "✗ 待订正"}
+          </span>
+        )}
+      </div>
+      <RefLine q={q} />
+      <Stem q={q} />
+
+      {(q.type === "单选" || q.type === "多选") && <Options q={q} chosen={chosen} onToggle={toggle} reveal={checked} disabled={checked} />}
+
+      {q.type === "填空" && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <input
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => e.key === "Enter" && text.trim() && !checked && check()}
+            disabled={checked}
+            placeholder="例如 3/4、2√3、-1/2、π/6"
+            aria-label="填空答案"
+            className="h-11 w-56 rounded-md border bg-background px-3 text-[16px]"
+          />
+        </div>
+      )}
+
+      {q.type === "解答" && (
+        <div className="mt-3 grid gap-2.5">
+          {q.parts?.map((p, i) => (
+            <div key={i} className="text-[16px]">
+              <p>
+                <Tex>{p.q}</Tex>
+                <span className="ml-1 text-sm text-muted-foreground">（{p.pts} 分）</span>
+              </p>
+              {p.ans !== undefined && (
+                <div className="mt-1.5 flex flex-wrap items-center gap-2">
+                  <input
+                    value={partText[i]}
+                    onChange={(e) => setPartText((t) => t.map((x, j) => (j === i ? e.target.value : x)))}
+                    placeholder="最终数值（可选）"
+                    aria-label={`第 ${i + 1} 问最终答案`}
+                    className="h-10 w-44 rounded-md border bg-background px-3"
+                  />
+                  {show && partText[i].trim() && (
+                    <span className={close(parseExpr(partText[i]), p.ans, p.tol) ? "text-ok" : "text-carmine"}>
+                      {close(parseExpr(partText[i]), p.ans, p.tol) ? "结果对了" : "结果不对"}
+                    </span>
+                  )}
+                </div>
+              )}
+            </div>
+          ))}
+          <p className="text-sm text-muted-foreground">解答题先在纸上写完整过程，再对照评分标准给自己打分。</p>
+        </div>
+      )}
+
+      <div className="mt-3 flex flex-wrap items-center gap-2">
+        {q.type !== "解答" ? (
+          <Button variant="fire" size="sm" disabled={checked || (q.type === "填空" ? !text.trim() : chosen.length === 0)} onClick={check}>
+            提交
+          </Button>
+        ) : (
+          <Button variant="fire" size="sm" onClick={() => setShow((s) => !s)}>
+            {show ? "收起评分标准" : "对照评分标准"}
+          </Button>
+        )}
+        {q.type !== "解答" && (
+          <Button variant="outline" size="sm" onClick={() => setShow((s) => !s)}>
+            {show ? "收起讲解" : checked ? "看讲解" : "不会，直接看讲解"}
+          </Button>
+        )}
+        {checked && (
+          <Button variant="ghost" size="sm" onClick={reset}>
+            再做一次
+          </Button>
+        )}
+        {verdict && <span className={cn("font-semibold", good ? "text-ok" : q.type === "多选" && verdict !== "有错选，0 分" ? "text-prussian" : "text-carmine")}>{verdict}</span>}
+      </div>
+
+      {show && <Explain q={q} />}
+
+      {show && q.type === "解答" && (
+        <div className="mt-3 flex flex-wrap items-center gap-2 text-sm">
+          <span>这道题我：</span>
+          <Chip on={mark === "ok"} onClick={() => onMark("ok")}>
+            基本都拿到了
+          </Chip>
+          <Chip on={mark === "half"} onClick={() => onMark("half")}>
+            拿到一部分
+          </Chip>
+          <Chip on={mark === "bad"} onClick={() => onMark("bad")}>
+            没思路
+          </Chip>
+        </div>
+      )}
+    </article>
+  );
+}
+
+export function QuestionBank({ bankId, questions }: { bankId: string; questions: Question[] }) {
+  const [type, setType] = React.useState<QType | "全部">("全部");
+  const [topic, setTopic] = React.useState<string>("全部");
+  const [onlyWrong, setOnlyWrong] = React.useState(false);
+  const [marks, setMarks, clearMarks] = useStored<Record<string, Mark>>(`gk-bank-${bankId}`, {});
+
+  const topics = React.useMemo(() => ["全部", ...Array.from(new Set(questions.map((q) => q.topic)))], [questions]);
+  const list = questions.filter(
+    (q) => (type === "全部" || q.type === type) && (topic === "全部" || q.topic === topic) && (!onlyWrong || marks[q.id] === "bad" || marks[q.id] === "half"),
+  );
+  const done = questions.filter((q) => marks[q.id]).length;
+  const ok = questions.filter((q) => marks[q.id] === "ok").length;
+
+  return (
+    <div>
+      <div className="sticky top-14 z-20 -mx-[max(5vw,16px)] border-b bg-background/95 px-[max(5vw,16px)] py-3 backdrop-blur">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+          <div className="flex flex-wrap gap-1.5" role="group" aria-label="题型">
+            {TYPES.map((t) => (
+              <Chip key={t} on={type === t} onClick={() => setType(t)}>
+                {t}
+              </Chip>
+            ))}
+          </div>
+          <label className="flex items-center gap-2 text-sm">
+            考点
+            <select value={topic} onChange={(e) => setTopic(e.target.value)} className="h-9 rounded-md border bg-background px-2 text-sm">
+              {topics.map((t) => (
+                <option key={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            <input type="checkbox" checked={onlyWrong} onChange={(e) => setOnlyWrong(e.target.checked)} className="size-4" />
+            只看错题
+          </label>
+          <span className="ml-auto text-sm tabular-nums text-muted-foreground">
+            已做 {done} / {questions.length} · 做对 {ok}
+            {done > 0 && (
+              <button type="button" onClick={clearMarks} className="ml-2 cursor-pointer underline">
+                清空记录
+              </button>
+            )}
+          </span>
+        </div>
+      </div>
+      <div className="mt-5 grid gap-4">
+        {list.length === 0 && <p className="text-muted-foreground">没有符合条件的题。</p>}
+        {list.map((q) => (
+          <Card
+            key={q.id}
+            q={q}
+            no={questions.indexOf(q) + 1}
+            mark={marks[q.id]}
+            onMark={(m) =>
+              setMarks((all) => {
+                const next = { ...all };
+                if (m) next[q.id] = m;
+                else delete next[q.id];
+                return next;
+              })
+            }
+          />
+        ))}
+      </div>
+    </div>
+  );
+}

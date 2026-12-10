@@ -128,6 +128,28 @@ export default function Home() {
       </Band>
 
       <Band ruled>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <BandTitle title="高考专区" sub="课本上的一步题，到考场上变成几个知识点拧在一起的综合题。这里有大题专题、原创题库和整卷模拟。" />
+          <Button asChild variant="fire">
+            <Link href="/gaokao">进入高考专区</Link>
+          </Button>
+        </div>
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {[
+            { t: "大题专题", d: "数学 6 类、化学 4 类大题：真题出处、三级台阶、互动图和按得分点批改的例题。", href: "/gaokao#zhuanti", cta: "看专题" },
+            { t: "题库", d: "按新高考题型写的原创题，按考点筛选，当场判分，每题有讲解和易错点。", href: "/gaokao#tiku", cta: "去刷题" },
+            { t: "模拟卷", d: "整卷限时作答，自动判分，按考点给出得分率和该回去补的课。", href: "/gaokao#moni", cta: "去考一场" },
+          ].map((c) => (
+            <Link key={c.t} href={c.href} className="group flex flex-col rounded-xl border p-5 hover:bg-muted">
+              <h3 className="text-xl font-bold">{c.t}</h3>
+              <p className="mt-1.5 flex-1 text-[15px] text-muted-foreground">{c.d}</p>
+              <span className="mt-3 text-sm font-medium text-prussian group-hover:underline">{c.cta} →</span>
+            </Link>
+          ))}
+        </div>
+      </Band>
+
+      <Band ruled>
         <BandTitle title="每一节都有三样东西" />
         <div className="mt-6 grid gap-5 md:grid-cols-3">
           {[

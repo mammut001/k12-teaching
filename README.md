@@ -55,7 +55,7 @@ src/
 | `/gaokao/moni/<id>` | `src/app/gaokao/moni/[paper]/page.tsx` | 模拟卷：计时、答题卡、自动判分、按评分标准自评、考点报告 |
 | `/gaokao/moni/<id>/print` | `src/app/gaokao/moni/[paper]/print/page.tsx` | 打印版：试卷 + 另起一页的参考答案与评分标准 |
 | `/gaokao/moni/<id>/jiangping` | `src/app/gaokao/moni/[paper]/jiangping/page.tsx` | 讲评：命题细目表（题型、考点、难度、命题依据）、难度与考点分布、逐题答案和讲解（`bank/review-paper.tsx`） |
-| `/gaokao/cuoti` | `src/app/gaokao/cuoti/page.tsx` | 错题本：题库错题和模拟卷失分题，重做到对为止 |
+| `/gaokao/cuoti` | `src/app/gaokao/cuoti/page.tsx` | 错题本：题库错题和模拟卷失分题，重做到对为止；可打印（附答案和讲解） |
 | `/gaokao/zujuan` | `src/app/gaokao/zujuan/page.tsx` | 随机组卷：按学科、考点、题量抽题限时小测 |
 | `/gaokao/yicuo` | `src/app/gaokao/yicuo/page.tsx` | 易错点清单：从讲解里自动汇总（讲解中写“易错：……”即可收录） |
 
@@ -68,6 +68,12 @@ src/
 - `figures.tsx`：“如图”的示意图（SVG），题目里写 `fig: "<key>"`。
 - `practice.tsx` 题库页，`exam.tsx` 模拟卷，`review.tsx` 错题本，`score.ts` 判分，`store.ts` 本地记录（localStorage，读写都有 try/catch）。
 - `math.ts`、`chem.ts` 是题库，`math-paper-*.ts`、`chem-paper-*.ts` 是模拟卷，都在 `index.ts` 的 `BANKS`、`PAPERS` 里注册；注册后总览页和静态路由自动出现。
+
+页面之间的互相链接都是自动算出来的，不用手写：
+
+- 讲评页支持 `…/jiangping#r-<题目 id>` 直达并自动展开那道题；题库每题讲解后列出“模拟卷里同考点的题”（`index.ts` 的 `relatedInPapers`，按 `subject` + `topic` 匹配）。
+- 真题拆解里写 `paper("math-5", "模拟卷五第 15 题：……")`，页面会按“第 N 题”换算成讲评页的题目链接；考场和讲评页顶部列出本卷对照的真题拆解（`zhenti.ts` 的 `zhentiFor`）。
+- 讲解里写“易错：……”的句子会自动进入易错点清单和该卷讲评页的“本卷易错点”。
 
 **加一个题库**：新建 `<学科>.ts` 导出 `Question[]`，在 `BANKS` 里加一项（`id` 就是网址里的 `/gaokao/tiku/<id>`）。**加一张模拟卷**：写一个 `Paper`（`scheme` 里设单选、多选、填空每题分值，解答题分值由各问 `pts` 相加），在 `PAPERS` 里注册。
 

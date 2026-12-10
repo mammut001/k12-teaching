@@ -12,8 +12,8 @@ export type Chapter = {
 export type Book = { id: string; title: string; en?: string; chapters: Chapter[] };
 
 export type Course = {
-  id: "rjb" | "ial" | "chem" | "math" | "bio";
-  subject: "物理" | "化学" | "数学" | "生物";
+  id: "rjb" | "ial" | "chem" | "math" | "bio" | "geo";
+  subject: "物理" | "化学" | "数学" | "生物" | "地理";
   title: string;
   short: string;
   blurb: string;
@@ -312,7 +312,50 @@ export const BIO: Course = {
   ],
 };
 
-export const COURSES = [RJB, IAL, CHEM, MATH, BIO] as const;
+export const GEO: Course = {
+  id: "geo",
+  subject: "地理",
+  title: "高中地理（人教版 2019）",
+  short: "地理",
+  blurb: "必修两册加选择性必修三册。地震波、大气受热、水循环、太阳直射点、气压带风带都做成能拖、能看的模拟：先看现象怎么动，再算正午太阳高度、昼长、地方时这些高考常考的量。",
+  books: [
+    rjbBook("dl-bx1", "必修第一册", 0, [
+      ["宇宙中的地球", "地震波速度与地球内部圈层、震中距估算", "yuzhou"],
+      ["地球上的大气", "气温垂直分布、大气受热过程与热力环流", "daqi"],
+      ["地球上的水", "水循环与城市化后的洪峰、海水温度与盐度", "shui"],
+      ["地貌", "常见地貌类型与等高线判读"],
+      ["植被与土壤", "植被随气候变化、土壤形成因素"],
+      ["自然灾害", "地震预警：纵波与横波的时间差"],
+    ]),
+    rjbBook("dl-bx2", "必修第二册", 0, [
+      ["人口", "人口增长模式与人口迁移"],
+      ["乡村和城镇", "城市功能区与地租曲线"],
+      ["产业区位因素", "农业与工业区位：运费与最优选址"],
+      ["交通运输布局与区域发展", "交通线路选线与区域联系"],
+      ["环境与发展", "环境问题与可持续发展"],
+    ]),
+    rjbBook("dl-xb1", "选择性必修 1 自然地理基础", 0, [
+      ["地球的运动", "太阳直射点、昼夜长短、正午太阳高度与地方时", "yundong"],
+      ["地表形态的塑造", "内外力作用与河流地貌"],
+      ["大气的运动", "气压带风带的季节移动与近地面风向", "fengdai"],
+      ["水的运动", "洋流分布与海气相互作用"],
+      ["自然环境的整体性与差异性", "垂直地带性与雪线高度"],
+    ]),
+    rjbBook("dl-xb2", "选择性必修 2 区域发展", 0, [
+      ["区域与区域发展", "区域发展阶段"],
+      ["资源、环境与区域发展", "资源枯竭型城市转型、生态脆弱区治理"],
+      ["城市、产业与区域发展", "城市辐射与产业转移"],
+      ["区际联系与区域协调发展", "跨区域调水与流域协调发展"],
+    ]),
+    rjbBook("dl-xb3", "选择性必修 3 资源、环境与国家安全", 0, [
+      ["自然环境与人类社会", "资源与环境承载力"],
+      ["资源安全与国家安全", "耕地、海洋空间与能源安全"],
+      ["环境安全与国家安全", "碳排放与碳中和"],
+    ]),
+  ],
+};
+
+export const COURSES = [RJB, IAL, CHEM, MATH, BIO, GEO] as const;
 
 export function getCourse(id: string): Course | undefined {
   return COURSES.find((c) => c.id === id);

@@ -68,7 +68,7 @@ export default function Home() {
           <div>
             <h1 className="text-[clamp(38px,6vw,60px)] font-bold tracking-[-0.01em]">K12 互动讲义</h1>
             <p className="mt-4 max-w-[34em] text-lg text-muted-foreground">
-              高中物理（人教版 2019、Edexcel IAL）、高中化学（人教版 2019）、高中数学（人教 A 版 2019）和高中生物学（人教版 2019），放在同一个网站里。每一节都有一个能拖、能按的模拟，先猜后验的小题，以及只给下一步提示、不直接给答案的练习。
+              高中物理（人教版 2019、Edexcel IAL）、高中化学（人教版 2019）、高中数学（人教 A 版 2019）、高中生物学和高中地理（人教版 2019），放在同一个网站里。每一节都有一个能拖、能按的模拟，先猜后验的小题，以及只给下一步提示、不直接给答案的练习。
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild variant="fire" size="lg">
@@ -84,7 +84,7 @@ export default function Home() {
       </Band>
 
       <Band ruled>
-        <BandTitle title="五套课程，一个网站" sub="物理两套，化学、数学、生物各一套，同一种结构。目录里标“可以学”的章节已经上线，其余在制作中。" />
+        <BandTitle title="六套课程，一个网站" sub="物理两套，化学、数学、生物、地理各一套，同一种结构。目录里标“可以学”的章节已经上线，其余在制作中。" />
         <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {COURSES.map((c) => {
             const ready = readyLessons(c);

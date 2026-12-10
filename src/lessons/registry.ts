@@ -114,6 +114,11 @@ import GkDongliang from "./rjb/gk-dongliang";
 import GkLizi from "./rjb/gk-lizi";
 import GkGanying from "./rjb/gk-ganying";
 import GkQiti from "./rjb/gk-qiti";
+import GeoYuzhouLesson from "./geo/yuzhou";
+import GeoDaqiLesson from "./geo/daqi";
+import GeoShuiLesson from "./geo/shui";
+import GeoYundongLesson from "./geo/yundong";
+import GeoFengdaiLesson from "./geo/fengdai";
 import XianweijingLesson from "./bio/xianweijing";
 import JianceLesson from "./bio/jiance";
 import XibaoLesson from "./bio/xibao";
@@ -786,6 +791,33 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "用显微镜观察细胞",
       description: "人教版必修 1 第一章：换目镜和物镜、移装片、调光圈和准焦螺旋，看放大倍数、视野亮度和细胞数目怎么变；细胞学说、生命系统的结构层次、原核细胞与真核细胞。",
       Component: XianweijingLesson,
+    },
+  },
+  geo: {
+    yuzhou: {
+      title: "宇宙中的地球：地球的圈层结构",
+      description: "人教版必修第一册第一章：地球的宇宙环境、太阳对地球的影响、地球的历史；看纵波、横波穿过地球内部时速度怎样变化，找莫霍界面和古登堡界面；用两种地震波的到达时差推算震中距。",
+      Component: GeoYuzhouLesson,
+    },
+    daqi: {
+      title: "地球上的大气：分层、受热过程与热力环流",
+      description: "人教版必修第一册第二章：大气的垂直分层和各层气温变化，大气的受热过程（晴天与阴天的昼夜温差），热力环流、海陆风和城市热岛；按气温垂直递减率计算山顶气温和对流层厚度。",
+      Component: GeoDaqiLesson,
+    },
+    shui: {
+      title: "地球上的水：水循环与海水的性质",
+      description: "人教版必修第一册第三章：水循环的三种类型和各个环节，城市硬化地面与海绵城市对洪峰的影响，表层海水温度、盐度、密度随纬度的变化；流域水量平衡与径流系数计算。",
+      Component: GeoShuiLesson,
+    },
+    yundong: {
+      title: "地球的运动：昼夜长短与正午太阳高度",
+      description: "人教版选择性必修 1 第一章：拖动日期看太阳直射点的回归运动，侧视光照图、极点上空俯视图和全年昼长、正午太阳高度曲线；地方时与时区；正午太阳高度、地方时和昼长的计算。",
+      Component: GeoYundongLesson,
+    },
+    fengdai: {
+      title: "大气的运动：风、气压带和风带",
+      description: "人教版选择性必修 1 第三章：近地面风与高空风的受力和风向，三圈环流与七个气压带、六个风带的季节移动，气压带风带对热带雨林、草原、沙漠、地中海和温带海洋性气候的影响。",
+      Component: GeoFengdaiLesson,
     },
   },
 };

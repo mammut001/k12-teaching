@@ -119,6 +119,8 @@ import GeoDaqiLesson from "./geo/daqi";
 import GeoShuiLesson from "./geo/shui";
 import GeoYundongLesson from "./geo/yundong";
 import GeoFengdaiLesson from "./geo/fengdai";
+import GeoDixingLesson from "./geo/dixing";
+import GeoYangliuLesson from "./geo/yangliu";
 import XianweijingLesson from "./bio/xianweijing";
 import JianceLesson from "./bio/jiance";
 import XibaoLesson from "./bio/xibao";
@@ -854,6 +856,16 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "大气的运动：风、气压带和风带",
       description: "人教版选择性必修 1 第三章：近地面风与高空风的受力和风向，三圈环流与七个气压带、六个风带的季节移动，气压带风带对热带雨林、草原、沙漠、地中海和温带海洋性气候的影响。",
       Component: GeoFengdaiLesson,
+    },
+    dixing: {
+      title: "地表形态的塑造：内力、外力与河流地貌",
+      description: "人教版选择性必修 1 第二章：把水平岩层挤成背斜和向斜，再长期侵蚀看地形倒置；地垒与地堑；弯曲河道的凹岸侵蚀、凸岸堆积与横剖面；岩石圈物质循环；三角洲每年造陆面积估算。",
+      Component: GeoDixingLesson,
+    },
+    yangliu: {
+      title: "水的运动：洋流与海—气相互作用",
+      description: "人教版选择性必修 1 第四章：理想大洋环流模式，选海岸和纬度看寒流、暖流及其对气候和渔场的影响；北印度洋季风洋流夏顺冬逆；厄尔尼诺与拉尼娜的赤道太平洋剖面；顺流与逆流航行时间计算。",
+      Component: GeoYangliuLesson,
     },
   },
 };

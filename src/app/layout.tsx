@@ -5,8 +5,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: { default: "互动物理讲义", template: "%s · 互动物理讲义" },
-  description: "高中物理（人教版）和 Edexcel IAL Physics 的互动讲义：每节一个能动手的模拟，加先猜后验和分步提示练习。",
+  title: { default: "K12 互动讲义", template: "%s · K12 互动讲义" },
+  description: "高中物理（人教版、Edexcel IAL）和高中化学（人教版）的互动讲义：每节一个能动手的模拟，加先猜后验和分步提示练习。",
 };
 
 export const viewport: Viewport = {

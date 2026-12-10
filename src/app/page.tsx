@@ -66,9 +66,9 @@ export default function Home() {
       <Band>
         <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
           <div>
-            <h1 className="text-[clamp(38px,6vw,60px)] font-bold tracking-[-0.01em]">互动物理讲义</h1>
+            <h1 className="text-[clamp(38px,6vw,60px)] font-bold tracking-[-0.01em]">K12 互动讲义</h1>
             <p className="mt-4 max-w-[34em] text-lg text-muted-foreground">
-              高中物理（人教版 2019）和 Edexcel IAL Physics。每一节都有一个能拖、能按的模拟，先猜后验的小题，以及只给下一步提示、不直接给答案的练习。
+              高中物理（人教版 2019、Edexcel IAL）和高中化学（人教版 2019），放在同一个网站里。每一节都有一个能拖、能按的模拟，先猜后验的小题，以及只给下一步提示、不直接给答案的练习。
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild variant="fire" size="lg">
@@ -84,14 +84,15 @@ export default function Home() {
       </Band>
 
       <Band ruled>
-        <BandTitle title="两套课程" sub="同一种结构，两种教材。目录里标“可以学”的章节已经上线，其余在制作中。" />
-        <div className="mt-6 grid gap-5 md:grid-cols-2">
+        <BandTitle title="三套课程，一个网站" sub="物理两套、化学一套，同一种结构。目录里标“可以学”的章节已经上线，其余在制作中。" />
+        <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
           {COURSES.map((c) => {
             const ready = readyLessons(c);
             const total = chapterCount(c);
             return (
               <Card key={c.id} className="gap-3 p-5 sm:p-6">
-                <CardTitle className="text-2xl font-bold">{c.title}</CardTitle>
+                <span className="text-sm font-medium text-muted-foreground">{c.subject}</span>
+                <CardTitle className="-mt-2 text-2xl font-bold">{c.title}</CardTitle>
                 <CardContent className="text-muted-foreground">{c.blurb}</CardContent>
                 <div>
                   <div className="flex justify-between text-sm">
@@ -104,6 +105,7 @@ export default function Home() {
                     <div className="h-full rounded-full bg-carmine" style={{ width: `${(ready.length / total) * 100}%` }} />
                   </div>
                 </div>
+                {ready.length === 0 && <p className="text-sm text-muted-foreground">第一节正在制作中。</p>}
                 <ul className="grid gap-1">
                   {ready.map(({ book, chapter }) => (
                     <li key={chapter.slug}>

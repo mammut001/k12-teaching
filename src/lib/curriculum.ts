@@ -12,7 +12,8 @@ export type Chapter = {
 export type Book = { id: string; title: string; en?: string; chapters: Chapter[] };
 
 export type Course = {
-  id: "rjb" | "ial";
+  id: "rjb" | "ial" | "chem";
+  subject: "物理" | "化学";
   title: string;
   short: string;
   blurb: string;
@@ -33,6 +34,7 @@ function rjbBook(id: string, title: string, start: number, list: Raw[]): Book {
 
 export const RJB: Course = {
   id: "rjb",
+  subject: "物理",
   title: "高中物理（人教版 2019）",
   short: "人教版",
   blurb: "必修三册加选择性必修三册，每章一个能动手的实验，加先猜后验和分步提示例题。",
@@ -91,6 +93,7 @@ function ialBook(id: string, title: string, en: string, list: RawIal[]): Book {
 
 export const IAL: Course = {
   id: "ial",
+  subject: "物理",
   title: "Edexcel IAL Physics（AS）",
   short: "IAL",
   blurb: "Student Book 1 的四个 Topic。中文讲解配英文术语，练习题用英文，和考试一样。",
@@ -141,7 +144,47 @@ export const IAL: Course = {
   ],
 };
 
-export const COURSES = [RJB, IAL] as const;
+export const CHEM: Course = {
+  id: "chem",
+  subject: "化学",
+  title: "高中化学（人教版 2019）",
+  short: "化学",
+  blurb: "必修两册加选择性必修三册。分子、反应和平衡都做成能拖、能调的模拟，结构和物理课一样。",
+  books: [
+    rjbBook("hx-bx1", "必修第一册", 0, [
+      ["物质及其变化", "离子反应与电荷守恒配平"],
+      ["海水中的重要元素——钠和氯", "物质的量换算器"],
+      ["铁 金属材料", "Fe²⁺ 与 Fe³⁺ 的转化"],
+      ["物质结构 元素周期律", "可点击的元素周期表"],
+    ]),
+    rjbBook("hx-bx2", "必修第二册", 4, [
+      ["化工生产中的重要非金属元素", "硫、氮转化关系图"],
+      ["化学反应与能量", "动手搭原电池"],
+      ["有机化合物", "可旋转的分子模型"],
+      ["化学与可持续发展", "资源利用流程"],
+    ]),
+    rjbBook("hx-xb1", "选择性必修 1 化学反应原理", 0, [
+      ["化学反应的热效应", "能量图与盖斯定律"],
+      ["化学反应速率与化学平衡", "勒夏特列：平衡移动模拟"],
+      ["水溶液中的离子反应与平衡", "酸碱滴定 pH 曲线"],
+      ["化学反应与电能", "电解池与电镀"],
+    ]),
+    rjbBook("hx-xb2", "选择性必修 2 物质结构与性质", 0, [
+      ["原子结构与性质", "电子排布与轨道"],
+      ["分子结构与性质", "VSEPR 分子构型"],
+      ["晶体结构与性质", "晶胞堆积"],
+    ]),
+    rjbBook("hx-xb3", "选择性必修 3 有机化学基础", 0, [
+      ["有机化合物的结构特点与研究方法", "同分异构体搭建"],
+      ["烃", "烷、烯、炔的反应"],
+      ["烃的衍生物", "官能团转化图"],
+      ["生物大分子", "糖类与蛋白质"],
+      ["合成高分子", "加聚与缩聚"],
+    ]),
+  ],
+};
+
+export const COURSES = [RJB, IAL, CHEM] as const;
 
 export function getCourse(id: string): Course | undefined {
   return COURSES.find((c) => c.id === id);

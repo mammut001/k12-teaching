@@ -142,6 +142,7 @@ import ZhongqunLesson from "./bio/zhongqun";
 import QunluoLesson from "./bio/qunluo";
 import NengliangLesson from "./bio/nengliang";
 import FujiLesson from "./bio/fuji";
+import TubanLesson from "./bio/tuban";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -725,6 +726,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    tuban: {
+      title: "稀释涂布平板法计数",
+      description: "梯度稀释后涂布三个平板，数菌落，找 30~300 的一组估算活菌数，看菌落重叠为何使结果偏低；传统发酵、培养基与无菌技术、发酵工程；活菌数计算。",
+      Component: TubanLesson,
+    },
     fuji: {
       title: "生物富集与生态足迹",
       description: "调节湖水中有害物质浓度和富集倍数，看沿食物链逐级积累；按饮食、出行、用能、消费估算生态足迹与“需要几个地球”；生物多样性保护与生态工程；富集计算。",

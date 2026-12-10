@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Band, BandTitle } from "@/components/lesson/band";
 import { LessonHeader } from "@/components/lesson/lesson-header";
 import { Tex } from "@/lessons/gaokao/bank/tex";
+import { BANKS } from "@/lessons/gaokao/bank";
 import { METHOD, ZHENTI } from "@/lessons/gaokao/bank/zhenti";
 import { Tag } from "@/lessons/gaokao/kit";
 
@@ -11,6 +12,16 @@ export const metadata: Metadata = {
   title: "真题拆解与仿题",
   description: "把 2024–2026 年高考数学和化学的重点题拆开：考了什么、说明了什么，再照着题型写原创仿题。",
 };
+
+/** “题库 22：xxx” labels are written by hand; show the question's real number in its bank instead. */
+function linkLabel(href: string, label: string) {
+  const m = /^\/gaokao\/tiku\/([^#]+)#(.+)$/.exec(href);
+  if (!m) return label;
+  const bank = BANKS[m[1]];
+  const i = bank ? bank.qs.findIndex((q) => q.id === m[2]) : -1;
+  const text = label.replace(/^题库(\s*\d+)?：/, "");
+  return i >= 0 ? `${bank.title}第 ${i + 1} 题：${text}` : text;
+}
 
 export default function ZhentiPage() {
   return (
@@ -84,7 +95,7 @@ export default function ZhentiPage() {
                     {it.ours.map((o) => (
                       <li key={o.href + o.label}>
                         <Link href={o.href} className="text-[15px] text-prussian underline">
-                          <Tex>{o.label}</Tex>
+                          <Tex>{linkLabel(o.href, o.label)}</Tex>
                         </Link>
                       </li>
                     ))}

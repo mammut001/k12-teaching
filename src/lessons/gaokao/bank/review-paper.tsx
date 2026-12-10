@@ -16,6 +16,10 @@ const basis = (q: Question) =>
     .replace(/^[^·]*模拟卷[^·]*第\s*\d+\s*题\s*·\s*/, "")
     .replace(/^题型(参照)?[:：]?\s*/, "");
 
+/** Lines the explanations flag as pitfalls (same rule as the 易错点清单 page). */
+const PITFALL = /易错|陷阱|坑|最常|容易错|丢分|混淆/;
+const clip = (e: string) => (e.includes("易错：") ? e.slice(e.indexOf("易错：") + 3) : e);
+
 const LEVEL_BAR: Record<1 | 2 | 3, string> = { 1: "bg-ok", 2: "bg-prussian", 3: "bg-carmine" };
 
 function subscribeHash(cb: () => void) {
@@ -49,6 +53,7 @@ export function PaperReview({ paper }: { paper: Paper }) {
     topics.set(q.topic, t);
   }
   const topicRows = [...topics.entries()].sort((a, b) => b[1].p - a[1].p);
+  const pitfalls = all.flatMap((q) => q.explain.filter((e) => PITFALL.test(e)).map((e) => ({ q, text: clip(e) })));
 
   return (
     <div>
@@ -144,6 +149,25 @@ export function PaperReview({ paper }: { paper: Paper }) {
           </tbody>
         </table>
       </div>
+
+      {pitfalls.length > 0 && (
+        <div className="mt-8 rounded-xl border border-carmine/40 p-4 sm:p-5">
+          <h2 className="text-xl font-bold">本卷易错点</h2>
+          <p className="mt-1 text-[15px] text-muted-foreground">从各题讲解里挑出来的易错提醒，考前对照着过一遍；点题号看整道题。</p>
+          <ul className="mt-3 grid gap-2 text-[15px]">
+            {pitfalls.map((it, i) => (
+              <li key={i} className="flex gap-2">
+                <a href={`#r-${it.q.id}`} className="shrink-0 font-semibold text-carmine tabular-nums underline">
+                  第 {no(it.q)} 题
+                </a>
+                <span className="min-w-0">
+                  <Tex>{it.text}</Tex>
+                </span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
 
       <div className="mt-10 flex flex-wrap items-center gap-3">
         <h2 className="text-2xl font-bold">逐题讲评</h2>

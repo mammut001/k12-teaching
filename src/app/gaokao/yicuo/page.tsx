@@ -35,7 +35,7 @@ function collect() {
   for (const p of Object.values(PAPERS)) {
     const qs = p.sections.flatMap((s) => s.qs);
     qs.forEach((q, i) => {
-      for (const e of q.explain) if (PITFALL.test(e)) add(q.subject, q.topic, { text: clip(e), href: `/gaokao/moni/${p.id}`, from: `${p.title}第 ${i + 1} 题` });
+      for (const e of q.explain) if (PITFALL.test(e)) add(q.subject, q.topic, { text: clip(e), href: `/gaokao/moni/${p.id}/jiangping#r-${q.id}`, from: `${p.title}第 ${i + 1} 题` });
     });
   }
   return bySubject;

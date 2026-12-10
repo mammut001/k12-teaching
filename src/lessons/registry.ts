@@ -130,6 +130,10 @@ import GeoChengzhenLesson from "./geo/chengzhen";
 import GeoQuweiLesson from "./geo/quwei";
 import GeoJiaotongLesson from "./geo/jiaotong";
 import GeoHuanjingLesson from "./geo/huanjing";
+import GeoQuyuLesson from "./geo/quyu";
+import GeoZiyuanLesson from "./geo/ziyuan";
+import GeoChanyeLesson from "./geo/chanye";
+import GeoQujiLesson from "./geo/quji";
 import XianweijingLesson from "./bio/xianweijing";
 import JianceLesson from "./bio/jiance";
 import XibaoLesson from "./bio/xibao";
@@ -974,6 +978,26 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "环境与发展：环境问题与可持续发展",
       description: "人教版必修第二册第五章：排污口下游的稀释与自净，丰水期与枯水期的差别和废水处理率；线性经济与循环经济的资源和废物流；可持续发展原则；混合浓度与去除率计算。",
       Component: GeoHuanjingLesson,
+    },
+    quyu: {
+      title: "区域与区域发展：产业结构怎样随发展而变",
+      description: "人教版选择性必修 2 第一章：区域发展过程中三次产业比重的演变，三角坐标图上的发展轨迹与初期、成长、转型、再生四个阶段；区域的特征；产业结构比重计算。",
+      Component: GeoQuyuLesson,
+    },
+    ziyuan: {
+      title: "资源、环境与区域发展：资源型城市转型与生态脆弱区治理",
+      description: "人教版选择性必修 2 第二章：资源型城市的生命周期与转型时机；草原载畜量、干旱与植被覆盖度、土地沙化；以草定畜计算。",
+      Component: GeoZiyuanLesson,
+    },
+    chanye: {
+      title: "城市、产业与区域发展：大城市的辐射与产业转移",
+      description: "人教版选择性必修 2 第三章：工资差距扩大时劳动密集型与技术密集型产业的转移；公路、高速公路、高铁下中心城市 1 小时交通圈；产业迁移成本账计算。",
+      Component: GeoChanyeLesson,
+    },
+    quji: {
+      title: "区际联系与区域协调发展：调水与流域",
+      description: "人教版选择性必修 2 第四章：跨流域调水、节水与缺水量；流域上游植被、中游梯田淤地坝、干流水库对下游泥沙与洪峰的影响；调水供需计算。",
+      Component: GeoQujiLesson,
     },
   },
 };

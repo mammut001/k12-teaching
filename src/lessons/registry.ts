@@ -137,6 +137,7 @@ import XuetangLesson from "./bio/xuetang";
 import MianyiLesson from "./bio/mianyi";
 import ShengzhangsuLesson from "./bio/shengzhangsu";
 import ZhongqunLesson from "./bio/zhongqun";
+import QunluoLesson from "./bio/qunluo";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -720,6 +721,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    qunluo: {
+      title: "群落的种间关系：捕食、竞争与互利共生",
+      description: "捕食者与被捕食者交替波动、两种草履虫竞争排斥与共存、互利共生的数量曲线，可调作用强度；群落结构、生态位与演替；样方法调查。",
+      Component: QunluoLesson,
+    },
     zhongqun: {
       title: "种群：J 形与 S 形增长、标记重捕法",
       description: "对比 J 形与 S 形增长曲线及增长速率，调节 r 和 K；在池塘中做标记重捕，看估算值的波动与标记物脱落的影响；种群密度与 J 形增长计算。",

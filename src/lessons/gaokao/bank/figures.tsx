@@ -40,6 +40,26 @@ function Pabc() {
   );
 }
 
+/** 三棱锥 P-ABC，O 为 AC 中点（PA = PC，BA = BC） */
+function Pabc3() {
+  const A = [40, 190],
+    C = [260, 190],
+    O = [150, 190],
+    B = [120, 240],
+    P = [150, 50];
+  return (
+    <svg viewBox="0 0 300 260" className="h-auto w-full" role="img" aria-label="三棱锥 P-ABC 示意图，O 为 AC 中点">
+      <path d={`M${P} L${A} L${B} L${C} Z M${P} L${B}`} {...ink} />
+      <path d={`M${A} L${C} M${P} L${O} L${B}`} {...hid} />
+      <Pt x={P[0]} y={P[1]} t="P" dy={-8} />
+      <Pt x={A[0]} y={A[1]} t="A" dx={-12} dy={5} />
+      <Pt x={B[0]} y={B[1]} t="B" dy={20} />
+      <Pt x={C[0]} y={C[1]} t="C" dx={12} dy={5} />
+      <Pt x={O[0]} y={O[1]} t="O" dx={10} dy={-8} />
+    </svg>
+  );
+}
+
 /** 四棱锥 P-ABCD，底面正方形，PD ⊥ 底面，E 为 PC 中点 */
 function Pabcd() {
   const D = [90, 200],
@@ -266,6 +286,7 @@ function Fold() {
 
 export const FIGS: Record<string, () => React.ReactElement> = {
   pabc: Pabc,
+  pabc3: Pabc3,
   pabcd: Pabcd,
   ellipse: Ellipse,
   hyper: Hyper,

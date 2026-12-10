@@ -144,6 +144,7 @@ import NengliangLesson from "./bio/nengliang";
 import FujiLesson from "./bio/fuji";
 import TubanLesson from "./bio/tuban";
 import ZuzhiLesson from "./bio/zuzhi";
+import JiyinLesson from "./bio/jiyin";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -727,6 +728,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    jiyin: {
+      title: "基因工程：限制酶切割与重组质粒",
+      description: "选择限制酶切割质粒和目的基因，判断能否构建重组质粒、是否自身环化与定向连接，用抗生素培养基筛选；工具、操作程序、PCR、蛋白质工程；酶切片段计算。",
+      Component: JiyinLesson,
+    },
     zuzhi: {
       title: "植物组织培养：激素比例决定生根还是生芽",
       description: "调节生长素和细胞分裂素浓度，看外植体脱分化形成愈伤组织、再分化生根或生芽；植物体细胞杂交、动物细胞培养、单克隆抗体与胚胎工程；配制培养基。",

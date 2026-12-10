@@ -78,6 +78,18 @@ export const RJB: Course = {
       ["原子结构和波粒二象性", "光电效应与氢原子能级", "yuanzi"],
       ["原子核", "半衰期与三种射线", "yuanzihe"],
     ]),
+    {
+      id: "wl-gk",
+      title: "高考大题专题",
+      chapters: [
+        { no: "专题一", title: "运动与力（多过程）", interactive: "斜面滑下、水平面减速、推回再冲上斜面：v–t 图逐段画", slug: "gk-li" },
+        { no: "专题二", title: "抛体与圆周", interactive: "半圆轨道：恰好过顶、半路脱轨与平抛落点", slug: "gk-quxian" },
+        { no: "专题三", title: "能量与动量", interactive: "曲面滑下再碰撞：能量条看弹性与完全非弹性", slug: "gk-dongliang" },
+        { no: "专题四", title: "带电粒子在电场和磁场中", interactive: "质谱仪：加速、偏转半周，按比荷分开离子", slug: "gk-lizi" },
+        { no: "专题五", title: "电磁感应中的导体棒", interactive: "恒力拉到最大速度再撤力：q 是 I–t 图的面积", slug: "gk-ganying" },
+        { no: "专题六", title: "热学中的气体", interactive: "加热推活塞、加重物压回：p–V 图上的路径", slug: "gk-qiti" },
+      ],
+    },
   ],
 };
 

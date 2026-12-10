@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Band, BandTitle } from "@/components/lesson/band";
 import { Button } from "@/components/ui/button";
 import { BANKS, PAPERS, typeCount } from "@/lessons/gaokao/bank";
-import { CHEM, MATH } from "@/lib/curriculum";
+import { CHEM, MATH, RJB, type Course } from "@/lib/curriculum";
 
 export const metadata: Metadata = {
   title: "高考专区",
@@ -33,8 +33,9 @@ const STEPS = [
 ];
 
 function topicBooks() {
-  const pick = (course: typeof MATH | typeof CHEM, id: string) => course.books.find((b) => b.id === id)?.chapters.filter((c) => c.slug) ?? [];
+  const pick = (course: Course, id: string) => course.books.find((b) => b.id === id)?.chapters.filter((c) => c.slug) ?? [];
   return [
+    { subject: "物理", course: "rjb", chapters: pick(RJB, "wl-gk") },
     { subject: "数学", course: "math", chapters: pick(MATH, "sx-gk") },
     { subject: "化学", course: "chem", chapters: pick(CHEM, "hx-gk") },
   ];
@@ -113,7 +114,7 @@ export default function GaokaoHub() {
 
       <Band ruled id="zhuanti" className="scroll-mt-14">
         <BandTitle title="大题专题" sub="每类大题一页：真题出处与考点、从课本到高考的三级台阶、互动图、按得分点批改的例题和原创练习。" />
-        <div className="mt-6 grid gap-8 md:grid-cols-2">
+        <div className="mt-6 grid gap-8 md:grid-cols-2 xl:grid-cols-3">
           {topicBooks().map((g) => (
             <div key={g.subject}>
               <h3 className="border-b-2 border-foreground pb-1.5 text-xl font-bold">{g.subject}</h3>

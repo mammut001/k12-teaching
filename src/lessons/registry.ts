@@ -108,6 +108,12 @@ import WanyouLesson from "./rjb/wanyou";
 import YunbiansuLesson from "./rjb/yunbiansu";
 import YuanzhouLesson from "./rjb/yuanzhou";
 import YundongLesson from "./rjb/yundong";
+import GkLi from "./rjb/gk-li";
+import GkQuxian from "./rjb/gk-quxian";
+import GkDongliang from "./rjb/gk-dongliang";
+import GkLizi from "./rjb/gk-lizi";
+import GkGanying from "./rjb/gk-ganying";
+import GkQiti from "./rjb/gk-qiti";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -246,6 +252,36 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "原子核",
       description: "人教版选择性必修第三册第五章：400 个原子核的随机衰变与半衰期，α、β、γ 射线的穿透与磁场偏转，核能。",
       Component: YuanziheLesson,
+    },
+    "gk-li": {
+      title: "高考专题一：运动与力（多过程）",
+      description: "人教版物理高考大题专题：斜面＋水平面多过程计算题。真题出处、从课本例题走上去的四级台阶、v–t 图逐段动画、按得分点批改、原创练习。",
+      Component: GkLi,
+    },
+    "gk-quxian": {
+      title: "高考专题二：抛体与圆周",
+      description: "人教版物理高考大题专题：竖直半圆轨道恰好过最高点再平抛。真题出处、五级台阶、可拖初速度的轨道动画、按得分点批改、原创练习。",
+      Component: GkQuxian,
+    },
+    "gk-dongliang": {
+      title: "高考专题三：能量与动量",
+      description: "人教版物理高考大题专题：曲面下滑、弹性碰撞、粗糙面滑行。真题出处（含 2025 江苏卷第 14 题）、四级台阶、能量条动画、按得分点批改、原创练习。",
+      Component: GkDongliang,
+    },
+    "gk-lizi": {
+      title: "高考专题四：带电粒子在电场和磁场中",
+      description: "人教版物理高考大题专题：质谱仪，电场加速、磁场偏转、由落点求比荷。真题出处、四级台阶、多种离子同时打底片、按得分点批改、原创练习。",
+      Component: GkLizi,
+    },
+    "gk-ganying": {
+      title: "高考专题五：电磁感应中的导体棒",
+      description: "人教版物理高考大题专题：恒力拉导体棒到最大速度再撤力，用动量定理求电荷量和位移、能量守恒求热量。真题出处、四级台阶、v–t 与 I–t 图、按得分点批改。",
+      Component: GkGanying,
+    },
+    "gk-qiti": {
+      title: "高考专题六：热学中的气体",
+      description: "人教版物理高考大题专题：汽缸＋活塞，受力平衡求压强、气体实验定律、热力学第一定律。真题出处、四级台阶、p–V 图动画、按得分点批改、原创练习。",
+      Component: GkQiti,
     },
   },
   ial: {

@@ -85,7 +85,7 @@ export default function ZhentiPage() {
                 </div>
                 <div className="rounded-lg bg-panel p-3.5">
                   <div className="flex items-center gap-2">
-                    <Tag kind="原创" />
+                    <Tag kind={it.ours.some((o) => o.label.includes("改编")) ? "改编" : "原创"} />
                     <b>本站仿题</b>
                   </div>
                   <p className="mt-1.5 text-[15px] text-muted-foreground">

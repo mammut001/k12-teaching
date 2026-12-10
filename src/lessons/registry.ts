@@ -135,6 +135,7 @@ import NeihuanjingLesson from "./bio/neihuanjing";
 import ShenjingLesson from "./bio/shenjing";
 import XuetangLesson from "./bio/xuetang";
 import MianyiLesson from "./bio/mianyi";
+import ShengzhangsuLesson from "./bio/shengzhangsu";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -718,6 +719,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    shengzhangsu: {
+      title: "生长素浓度与根、芽、茎的反应",
+      description: "拖动生长素浓度，对比根、芽、茎的反应；单侧光、横放幼苗、顶端优势三个情景标出各部位浓度；其他植物激素；探索插条生根最适浓度的预实验。",
+      Component: ShengzhangsuLesson,
+    },
     mianyi: {
       title: "初次免疫与二次免疫",
       description: "接种疫苗、感染或注射抗体后再次接触病原体，对比抗体曲线与病原体数量，理解二次免疫、免疫特异性、被动免疫与胸腺的作用；抗体半衰期计算。",

@@ -30,6 +30,9 @@ export function parseNumber(v: string) {
   let s = v.replace(/[−–]/g, "-").replace(/\s/g, "");
   s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, (c) => SUP[c]);
   s = s.replace(/[×xX*]10\^?(-?\d+)/, "e$1");
+  // a plain fraction such as 3/16 (genetics answers)
+  const f = s.match(/^(-?\d*\.?\d+)[/÷](\d*\.?\d+)$/);
+  if (f) return parseFloat(f[1]) / parseFloat(f[2]);
   return parseFloat(s.replace(/[^\d.\-eE]/g, ""));
 }
 

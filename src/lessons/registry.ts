@@ -120,6 +120,7 @@ import XibaoLesson from "./bio/xibao";
 import ZhibiLesson from "./bio/zhibi";
 import GuangheLesson from "./bio/guanghe";
 import FenlieLesson from "./bio/fenlie";
+import ZajiaoLesson from "./bio/zajiao";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -703,6 +704,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    zajiao: {
+      title: "杂交棋盘：分离定律与自由组合定律",
+      description: "选亲本基因型，棋盘列出配子和后代，算出 3∶1、9∶3∶3∶1 与测交比例；做性状分离比的模拟实验；拆分法计算。",
+      Component: ZajiaoLesson,
+    },
     fenlie: {
       title: "有丝分裂：染色体与核 DNA 数目变化",
       description: "播放一个细胞周期，看染色体、染色单体与核 DNA 数目怎样变化；对比动物与高等植物细胞，估算分裂期时长。",

@@ -58,6 +58,16 @@ export function drawCompose(
     seg(pr.x, pr.y, ox, pr.y);
   }
   ctx.setLineDash([]);
+  if (o.comp && mag(R) > 0.2) {
+    if (Math.abs(R.x) > 0.3) {
+      arrow(ox, oy, pr.x, oy, C.red, 2, true);
+      txt(`${lang === "zh" ? "x 方向" : "horizontal"} ${Math.abs(R.x).toFixed(1)} N`, (ox + pr.x) / 2, oy + (R.y >= 0 ? 16 : -16), C.red, "center", "12px " + FF);
+    }
+    if (Math.abs(R.y) > 0.3) {
+      arrow(ox, oy, ox, pr.y, C.red, 2, true);
+      txt(`${lang === "zh" ? "y 方向" : "vertical"} ${Math.abs(R.y).toFixed(1)} N`, ox + (R.x >= 0 ? -8 : 8), (oy + pr.y) / 2, C.red, R.x >= 0 ? "right" : "left", "12px " + FF);
+    }
+  }
   // angle arc between F1 and F2
   if (mag(F1) > 0.5 && mag(F2) > 0.5) {
     const a1 = -Math.atan2(F1.y, F1.x),
@@ -81,15 +91,16 @@ export function drawCompose(
   }
   arrow(ox, oy, p2.x, p2.y, C.blue, 3, true);
   ctx.globalAlpha = 1;
-  if (mag(R) > 0.2) arrow(ox, oy, pr.x, pr.y, C.red, 3.5, true);
+  const single = mag(F2) < 0.05 || mag(F1) < 0.05;
+  if (mag(R) > 0.2 && !single) arrow(ox, oy, pr.x, pr.y, C.red, 3.5, true);
   const lab = (v: Vec, s: string, c: string) => {
     const p = P(v),
       L = Math.max(1e-6, mag(v));
     txt(s, p.x + (v.x / L) * 16, p.y - (v.y / L) * 16, c, "center", "600 13px " + FF);
   };
-  lab(F1, `F₁ = ${mag(F1).toFixed(1)} N`, C.blue);
-  lab(F2, `F₂ = ${mag(F2).toFixed(1)} N`, C.blue);
-  if (mag(R) > 0.2) lab(R, `${lang === "zh" ? "F合" : "resultant"} = ${mag(R).toFixed(1)} N`, C.red);
+  if (mag(F1) >= 0.05) lab(F1, `F₁ = ${mag(F1).toFixed(1)} N`, C.blue);
+  if (mag(F2) >= 0.05) lab(F2, `F₂ = ${mag(F2).toFixed(1)} N`, C.blue);
+  if (mag(R) > 0.2 && !single) lab(R, `${lang === "zh" ? "F合" : "resultant"} = ${mag(R).toFixed(1)} N`, C.red);
   // drag handles
   dot(p1.x, p1.y, 7, C.bg, C.blue);
   dot(p2.x, p2.y, 7, C.bg, C.blue);

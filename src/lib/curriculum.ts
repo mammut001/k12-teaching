@@ -100,12 +100,12 @@ export const IAL: Course = {
   books: [
     ialBook("1a", "1A 运动", "Motion", [
       ["1A.1", "Velocity and acceleration", "速度与加速度", "跑道上的路程与位移", "1a-1"],
-      ["1A.2", "Motion graphs", "运动图像", "拖动小车，同步画 s–t 和 v–t 图"],
-      ["1A.3", "Adding forces", "力的合成", "拖动两个力，看合力"],
+      ["1A.2", "Motion graphs", "运动图像", "小车与 s–t、v–t 图同步", "1a-2"],
+      ["1A.3", "Adding forces", "力的合成", "拖动两个力，看合力", "1a-3"],
       ["1A.4", "Moments", "力矩", "跷跷板与重心"],
-      ["1A.5", "Newton’s laws of motion", "牛顿运动定律", "受力图驱动的小车"],
+      ["1A.5", "Newton’s laws of motion", "牛顿运动定律", "拉箱子与电梯读数", "1a-5"],
       ["1A.6", "Kinematics equations", "运动学公式", "suvat 求解器"],
-      ["1A.7", "Resolving vectors", "矢量分解", "斜面上分解重力"],
+      ["1A.7", "Resolving vectors", "矢量分解", "斜面上分解重量", "1a-7"],
       ["1A.8", "Projectiles", "抛体运动", "斜抛发射器"],
     ]),
     ialBook("1bc", "1B 能量 · 1C 动量", "Energy · Momentum", [

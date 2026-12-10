@@ -2,6 +2,10 @@ import type { ComponentType } from "react";
 
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
+import Ial1A2Lesson from "./ial/1a-2";
+import Ial1A3Lesson from "./ial/1a-3";
+import Ial1A5Lesson from "./ial/1a-5";
+import Ial1A7Lesson from "./ial/1a-7";
 import LiLesson from "./rjb/li";
 import NiudunLesson from "./rjb/niudun";
 import PingpaoLesson from "./rjb/pingpao";
@@ -42,6 +46,26 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "1A.1 速度与加速度",
       description: "Edexcel IAL Physics 1A.1 Velocity and acceleration：在 400 m 跑道上对比路程与位移、速率与速度，弯道上的加速度，英文考试风格练习。",
       Component: Ial1A1Lesson,
+    },
+    "1a-2": {
+      title: "1A.2 运动图像",
+      description: "Edexcel IAL Physics 1A.2 Motion graphs：位移–时间图与速度–时间图同步，斜率与面积，英文考试风格练习。",
+      Component: Ial1A2Lesson,
+    },
+    "1a-3": {
+      title: "1A.3 力的合成",
+      description: "Edexcel IAL Physics 1A.3 Adding forces：拖动两个力看合力，垂直力的勾股定理与方向，英文练习。",
+      Component: Ial1A3Lesson,
+    },
+    "1a-5": {
+      title: "1A.5 牛顿运动定律",
+      description: "Edexcel IAL Physics 1A.5 Newton’s laws of motion：拉箱子与电梯读数模拟，ΣF = ma，第三定律，英文练习。",
+      Component: Ial1A5Lesson,
+    },
+    "1a-7": {
+      title: "1A.7 矢量分解",
+      description: "Edexcel IAL Physics 1A.7 Resolving vectors：斜面上分解重量，水平与竖直分量，拉雪橇英文练习。",
+      Component: Ial1A7Lesson,
     },
   },
   chem: {

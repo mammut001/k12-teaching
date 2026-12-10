@@ -6,6 +6,8 @@ import TieLesson from "./chem/tie";
 import ZqbLesson from "./chem/zhouqibiao";
 import LiudanLesson from "./chem/liudan";
 import YdcLesson from "./chem/yuandianchi";
+import YoujiLesson from "./chem/youji";
+import YelianLesson from "./chem/yelian";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -75,6 +77,16 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   chem: {
+    yelian: {
+      title: "金属的冶炼",
+      description: "人教版必修第二册第八章：点金属活动性顺序看电解法、热还原法、热分解法和物理方法，计算冶炼产量。",
+      Component: YelianLesson,
+    },
+    youji: {
+      title: "有机物的空间结构",
+      description: "人教版必修第二册第七章：可旋转的甲烷、乙烷、乙烯、乙炔、苯、乙醇、乙酸球棍模型，看共面共线；由燃烧产物求分子式。",
+      Component: YoujiLesson,
+    },
     yuandianchi: {
       title: "原电池",
       description: "人教版必修第二册第六章：换电极和电解质溶液搭原电池，看电子流向、离子移动、正负极反应和得失电子守恒计算。",

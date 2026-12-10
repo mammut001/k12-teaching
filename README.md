@@ -53,6 +53,8 @@ src/
 | `/gaokao/zhenti` | `src/app/gaokao/zhenti/page.tsx` | 真题拆解与仿题（数据在 `bank/zhenti.ts`） |
 | `/gaokao/tiku/<id>` | `src/app/gaokao/tiku/[subject]/page.tsx` | 题库：筛选、判分、讲解、做题记录 |
 | `/gaokao/moni/<id>` | `src/app/gaokao/moni/[paper]/page.tsx` | 模拟卷：计时、答题卡、自动判分、按评分标准自评、考点报告 |
+| `/gaokao/moni/<id>/print` | `src/app/gaokao/moni/[paper]/print/page.tsx` | 打印版：试卷 + 另起一页的参考答案与评分标准 |
+| `/gaokao/cuoti` | `src/app/gaokao/cuoti/page.tsx` | 错题本：题库错题和模拟卷失分题，重做到对为止 |
 
 大题专题仍是普通课程页（`/rjb/gk-*`、`/math/gk-*`、`/chem/gk-*`），在 `curriculum.ts` 的 `wl-gk`、`sx-gk`、`hx-gk` 三本“书”里，专题页的公共组件在 `src/lessons/gaokao/kit.tsx`。
 
@@ -61,8 +63,8 @@ src/
 - `types.ts`：`Question`、`Part`、`Paper` 类型；`parseExpr` / `checkNum` 判数值答案（支持 `3/4`、`2√3`、`π/6`、`1.0×10^-6`、`97.3%`）。
 - `tex.tsx`：题目文本里 `$…$`、`$$…$$` 用 KaTeX 排版，化学式写 `$\ce{…}$`（mhchem），`____` 显示为填空横线。数据文件用 ``String.raw`…` `` 写，反斜杠不用转义。
 - `figures.tsx`：“如图”的示意图（SVG），题目里写 `fig: "<key>"`。
-- `practice.tsx` 题库页，`exam.tsx` 模拟卷，`store.ts` 本地记录（localStorage，读写都有 try/catch）。
-- `math.ts`、`chem.ts` 是题库，`math-paper-1.ts`、`chem-paper-1.ts` 是模拟卷，都在 `index.ts` 的 `BANKS`、`PAPERS` 里注册；注册后总览页和静态路由自动出现。
+- `practice.tsx` 题库页，`exam.tsx` 模拟卷，`review.tsx` 错题本，`score.ts` 判分，`store.ts` 本地记录（localStorage，读写都有 try/catch）。
+- `math.ts`、`chem.ts` 是题库，`math-paper-*.ts`、`chem-paper-*.ts` 是模拟卷，都在 `index.ts` 的 `BANKS`、`PAPERS` 里注册；注册后总览页和静态路由自动出现。
 
 **加一个题库**：新建 `<学科>.ts` 导出 `Question[]`，在 `BANKS` 里加一项（`id` 就是网址里的 `/gaokao/tiku/<id>`）。**加一张模拟卷**：写一个 `Paper`（`scheme` 里设单选、多选、填空每题分值，解答题分值由各问 `pts` 相加），在 `PAPERS` 里注册。
 

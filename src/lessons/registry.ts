@@ -4,6 +4,8 @@ import LiziLesson from "./chem/lizi";
 import WzlLesson from "./chem/wuzhiliang";
 import TieLesson from "./chem/tie";
 import ZqbLesson from "./chem/zhouqibiao";
+import LiudanLesson from "./chem/liudan";
+import YdcLesson from "./chem/yuandianchi";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -73,6 +75,16 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   chem: {
+    yuandianchi: {
+      title: "原电池",
+      description: "人教版必修第二册第六章：换电极和电解质溶液搭原电池，看电子流向、离子移动、正负极反应和得失电子守恒计算。",
+      Component: YdcLesson,
+    },
+    liudan: {
+      title: "硫和氮的转化",
+      description: "人教版必修第二册第五章：硫、氮的价类二维图，点击转化看方程式与化合价变化；NO₂、NO 与 O₂ 倒扣在水中的试管实验。",
+      Component: LiudanLesson,
+    },
     zhouqibiao: {
       title: "元素周期表与元素周期律",
       description: "人教版必修第一册第四章：可点击的前四周期元素周期表，看原子结构、位置和化合价，原子半径与非金属性的着色。",

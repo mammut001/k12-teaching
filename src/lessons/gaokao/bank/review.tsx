@@ -10,7 +10,9 @@ import type { Bank } from "./index";
 import { PracticeCard, type Mark } from "./practice";
 import { autoScore, bankKey, EMPTY, examKey, REVIEW_KEY, selfScore, type ExamState } from "./score";
 import { updateStored, useStored, useStoredMany } from "./store";
+import { Tex } from "./tex";
 import { objPoints, type Paper, type Question } from "./types";
+import { Explain, LETTERS, Stem } from "./ui";
 
 type Item = { q: Question; from: string; href: string; mark?: Mark; bankId?: string; lost?: string };
 
@@ -86,7 +88,7 @@ export function MistakeBook({ banks, papers: fixed }: { banks: Bank[]; papers: P
 
   return (
     <div>
-      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b pb-3">
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 border-b pb-3 print:hidden">
         <div className="flex flex-wrap gap-1.5" role="group" aria-label="学科">
           {subjects.map((s) => (
             <Button key={s} variant="pill" size="sm" className="h-9 px-3" aria-pressed={subject === s} onClick={() => setSubject(s)}>
@@ -99,10 +101,15 @@ export function MistakeBook({ banks, papers: fixed }: { banks: Bank[]; papers: P
           显示已订正的题
         </label>
         <span className="ml-auto text-sm text-muted-foreground tabular-nums">待订正 {pending} 题</span>
+        {shown.length > 0 && (
+          <Button variant="outline" size="sm" className="h-9" onClick={() => window.print()}>
+            打印错题（附答案）
+          </Button>
+        )}
       </div>
 
       {items.length === 0 && (
-        <div className="mt-6 rounded-xl border p-6 text-center">
+        <div className="mt-6 rounded-xl border p-6 text-center print:hidden">
           <p className="text-lg font-semibold">还没有错题</p>
           <p className="mt-1 text-[15px] text-muted-foreground">在题库里做错、只做对一部分的题，和模拟卷里失分的题，会自动收进这里。</p>
           <div className="mt-4 flex flex-wrap justify-center gap-2">
@@ -116,7 +123,39 @@ export function MistakeBook({ banks, papers: fixed }: { banks: Bank[]; papers: P
         </div>
       )}
 
-      <div className="mt-5 grid gap-4">
+      {/* printed copy: every question with its answer and solution, no buttons */}
+      <div className="hidden print:block">
+        <p className="mb-2 text-sm">错题本 · 共 {shown.length} 题 · 打印于 K12 互动讲义</p>
+        {shown.map((it, i) => (
+          <section key={it.q.id} className="break-inside-avoid border-t border-black/30 py-3 text-[11pt]">
+            <p className="text-[10pt]">
+              <b>{i + 1}.</b> {it.q.type} · {it.q.topic} · 来自{it.from}
+            </p>
+            <Stem q={it.q} />
+            {it.q.options && (
+              <ol className="mt-1.5 grid grid-cols-2 gap-x-6 gap-y-1">
+                {it.q.options.map((o, j) => (
+                  <li key={j}>
+                    {LETTERS[j]}. <Tex>{o}</Tex>
+                  </li>
+                ))}
+              </ol>
+            )}
+            {it.q.parts && (
+              <ol className="mt-1.5 grid gap-1">
+                {it.q.parts.map((p, j) => (
+                  <li key={j}>
+                    <Tex>{p.q}</Tex>（{p.pts} 分）
+                  </li>
+                ))}
+              </ol>
+            )}
+            <Explain q={it.q} />
+          </section>
+        ))}
+      </div>
+
+      <div className="mt-5 grid gap-4 print:hidden">
         {shown.map((it, i) => (
           <div key={it.q.id}>
             <p className="mb-1.5 flex flex-wrap gap-x-3 text-sm text-muted-foreground">
@@ -130,7 +169,7 @@ export function MistakeBook({ banks, papers: fixed }: { banks: Bank[]; papers: P
         ))}
       </div>
       {items.length > 0 && (
-        <p className="mt-6 text-sm text-muted-foreground">
+        <p className="mt-6 text-sm text-muted-foreground print:hidden">
           重做时答对（解答题选“基本都拿到了”）就算订正完成，会从列表里移走；勾选“显示已订正的题”可以再看。模拟卷的解答题要先在成绩报告里勾选得分点，失分的才会出现在这里。记录只存在这台设备的浏览器里。
         </p>
       )}

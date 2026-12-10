@@ -145,6 +145,7 @@ import FujiLesson from "./bio/fuji";
 import TubanLesson from "./bio/tuban";
 import ZuzhiLesson from "./bio/zuzhi";
 import JiyinLesson from "./bio/jiyin";
+import LunliLesson from "./bio/lunli";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -728,6 +729,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    lunli: {
+      title: "生物技术的安全性与伦理问题：辨析",
+      description: "逐条判断转基因、克隆、设计试管婴儿、基因编辑、生物武器等说法并给出理由；附 PCR 循环计算。",
+      Component: LunliLesson,
+    },
     jiyin: {
       title: "基因工程：限制酶切割与重组质粒",
       description: "选择限制酶切割质粒和目的基因，判断能否构建重组质粒、是否自身环化与定向连接，用抗生素培养基筛选；工具、操作程序、PCR、蛋白质工程；酶切片段计算。",

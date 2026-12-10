@@ -1,5 +1,9 @@
 import type { ComponentType } from "react";
 
+import LiziLesson from "./chem/lizi";
+import WzlLesson from "./chem/wuzhiliang";
+import TieLesson from "./chem/tie";
+import ZqbLesson from "./chem/zhouqibiao";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -69,6 +73,26 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   chem: {
+    zhouqibiao: {
+      title: "元素周期表与元素周期律",
+      description: "人教版必修第一册第四章：可点击的前四周期元素周期表，看原子结构、位置和化合价，原子半径与非金属性的着色。",
+      Component: ZqbLesson,
+    },
+    tie: {
+      title: "铁的价态转化",
+      description: "人教版必修第一册第三章：往含铁溶液里加铁粉、铜粉、氯水、KSCN 和 NaOH，看 Fe²⁺ 与 Fe³⁺ 的转化、检验和氢氧化物颜色变化。",
+      Component: TieLesson,
+    },
+    wuzhiliang: {
+      title: "物质的量",
+      description: "人教版必修第一册第二章：以物质的量为中心换算质量、粒子数、气体体积和浓度；配制一定物质的量浓度溶液的误差分析。",
+      Component: WzlLesson,
+    },
+    lizi: {
+      title: "离子反应",
+      description: "人教版必修第一册第一章：导电性实验，往 Ba(OH)₂、NaOH、醋酸里逐滴加入另一种溶液，看灯泡亮暗和电导率曲线；电荷守恒分步练习。",
+      Component: LiziLesson,
+    },
     pingheng: {
       title: "化学平衡的移动",
       description:

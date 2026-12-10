@@ -34,6 +34,7 @@ export function MyProgress({ banks, papers }: { banks: Bank[]; papers: Paper[] }
         href: `/gaokao/tiku/${b.id}`,
         status: done ? `已做 ${done} / ${b.qs.length}，做对 ${ok}` : `${b.qs.length} 题，还没开始`,
         frac: done / b.qs.length,
+        started: done > 0,
       };
     }),
     ...papers.map((p, i) => {
@@ -55,7 +56,7 @@ export function MyProgress({ banks, papers }: { banks: Bank[]; papers: Paper[] }
         status = `已交卷：${g} / ${full} 分`;
         frac = got / full;
       }
-      return { key: p.id, title: p.title, href: `/gaokao/moni/${p.id}`, status, frac };
+      return { key: p.id, title: p.title, href: `/gaokao/moni/${p.id}`, status, frac, started: past.length > 0 || st.start !== null };
     }),
   ];
 
@@ -111,7 +112,7 @@ export function MyProgress({ banks, papers }: { banks: Bank[]; papers: Paper[] }
         </div>
       )}
       <div className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
-        {rows.map((r) => (
+        {rows.filter((r) => r.started).map((r) => (
           <Link key={r.key} href={r.href} className="-mx-2 grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 rounded-md px-2 py-2 hover:bg-muted">
             <span className="min-w-0">
               <b className="font-semibold">{r.title}</b>
@@ -123,6 +124,20 @@ export function MyProgress({ banks, papers }: { banks: Bank[]; papers: Paper[] }
           </Link>
         ))}
       </div>
+      {rows.some((r) => !r.started) && (
+        <div className="mt-3 text-[15px]">
+          <span className="text-muted-foreground">{rows.some((r) => r.started) ? "还没开始：" : "还没有记录。可以从这里开始："}</span>
+          <span className="mt-1.5 flex flex-wrap gap-1.5">
+            {rows
+              .filter((r) => !r.started)
+              .map((r) => (
+                <Link key={r.key} href={r.href} className="rounded-full border px-3 py-1 text-sm hover:bg-muted">
+                  {r.title}
+                </Link>
+              ))}
+          </span>
+        </div>
+      )}
     </div>
   );
 }

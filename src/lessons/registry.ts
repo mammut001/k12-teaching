@@ -117,6 +117,7 @@ import GkQiti from "./rjb/gk-qiti";
 import XianweijingLesson from "./bio/xianweijing";
 import JianceLesson from "./bio/jiance";
 import XibaoLesson from "./bio/xibao";
+import ZhibiLesson from "./bio/zhibi";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -700,6 +701,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    zhibi: {
+      title: "植物细胞的质壁分离与复原",
+      description: "人教版必修 1 第四章：给紫色洋葱表皮细胞换蔗糖溶液、清水和 KNO₃ 溶液，看质壁分离、复原和自动复原，原生质体体积曲线同步绘出；被动运输与主动运输；用浓度梯度估测细胞液浓度。",
+      Component: ZhibiLesson,
+    },
     xibao: {
       title: "细胞的基本结构",
       description: "人教版必修 1 第三章：可点击的植物细胞和动物细胞，看每个结构的膜层数、分布和功能，按双层膜、单层膜、无膜、含 DNA、产生 ATP、碱基互补配对分类高亮；物质穿过生物膜层数的计算。",

@@ -12,7 +12,7 @@ import { Tex } from "./tex";
 import { checkNum, objPoints, type Paper, type Question } from "./types";
 import { Explain, Meta, Options, RefLine, Stem, letters } from "./ui";
 
-const BANK_OF: Record<string, string> = { 数学: "math", 化学: "chem", 物理: "physics" };
+const BANK_OF: Record<string, string> = { 数学: "math", 化学: "chem", 物理: "physics", 生物: "bio" };
 
 const mmss = (ms: number) => {
   const s = Math.max(0, Math.round(ms / 1000));

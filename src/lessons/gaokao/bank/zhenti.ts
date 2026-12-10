@@ -13,7 +13,7 @@ export type Dissect = {
   keep: string;
   ours: Imitation[];
 };
-export type DissectPaper = { subject: "数学" | "化学" | "物理"; paper: string; sources: { site: string; href: string }[]; items: Dissect[] };
+export type DissectPaper = { subject: "数学" | "化学" | "物理" | "生物"; paper: string; sources: { site: string; href: string }[]; items: Dissect[] };
 
 const bank = (s: string, id: string, label: string) => ({ label, href: `/gaokao/tiku/${s}#${id}` });
 const paper = (p: string, label: string) => ({ label, href: `/gaokao/moni/${p}` });

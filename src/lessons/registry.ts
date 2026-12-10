@@ -150,6 +150,11 @@ import TubanLesson from "./bio/tuban";
 import ZuzhiLesson from "./bio/zuzhi";
 import JiyinLesson from "./bio/jiyin";
 import LunliLesson from "./bio/lunli";
+import GkGuanghe from "./bio/gk-guanghe";
+import GkYichuan from "./bio/gk-yichuan";
+import GkWentai from "./bio/gk-wentai";
+import GkShengtai from "./bio/gk-shengtai";
+import GkJishu from "./bio/gk-jishu";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -733,6 +738,31 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    "gk-jishu": {
+      title: "生物高考专题五：生物技术与工程综合",
+      description: "酶切电泳判断正接、反接与空载体；转基因奶牛的改编大题；电泳条带计算。",
+      Component: GkJishu,
+    },
+    "gk-shengtai": {
+      title: "生物高考专题四：生态系统综合",
+      description: "同化量的分配与传递效率；黑颈鹤保护区的改编大题；能量流动数据表计算。",
+      Component: GkShengtai,
+    },
+    "gk-wentai": {
+      title: "生物高考专题三：稳态与调节综合",
+      description: "下丘脑—垂体—甲状腺轴的分级与负反馈；分娩应激中神经与激素调节的改编大题；反射弧时间计算。",
+      Component: GkWentai,
+    },
+    "gk-yichuan": {
+      title: "生物高考专题二：遗传规律与遗传推断",
+      description: "比例分析器由子代反推基因型、几对基因与伴性；基因产物相互作用与株高的改编大题；9:3:3:1变式计算。",
+      Component: GkYichuan,
+    },
+    "gk-guanghe": {
+      title: "生物高考专题一：光合作用与细胞呼吸",
+      description: "一昼夜净光合速率与密闭容器中CO₂曲线，干旱与脱落酸的改编大题，按得分点批改；密闭容器一昼夜计算。",
+      Component: GkGuanghe,
+    },
     lunli: {
       title: "生物技术的安全性与伦理问题：辨析",
       description: "逐条判断转基因、克隆、设计试管婴儿、基因编辑、生物武器等说法并给出理由；附 PCR 循环计算。",

@@ -11,6 +11,9 @@ import YelianLesson from "./chem/yelian";
 import RxyLesson from "./chem/rexiaoying";
 import DidingLesson from "./chem/diding";
 import DjLesson from "./chem/dianjie";
+import DzpbLesson from "./chem/dianzipaibu";
+import VseprLesson from "./chem/vsepr";
+import JbLesson from "./chem/jingbao";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -116,6 +119,21 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   chem: {
+    jingbao: {
+      title: "晶胞与均摊法",
+      description: "人教版选择性必修 2 第三章：旋转简单立方、体心立方、面心立方、NaCl、CsCl、金刚石晶胞，标出均摊份额，计算配位数和密度。",
+      Component: JbLesson,
+    },
+    vsepr: {
+      title: "分子的空间结构",
+      description: "人教版选择性必修 2 第二章：用价层电子对互斥模型计算孤电子对，旋转 13 种分子和离子的三维模型，对照 VSEPR 模型与分子构型、杂化与键角。",
+      Component: VseprLesson,
+    },
+    dianzipaibu: {
+      title: "核外电子排布",
+      description: "人教版选择性必修 2 第一章：拖动原子序数逐个填入电子，看构造原理、泡利原理、洪特规则和 Cr、Cu 特例；读排布式求未成对电子数等。",
+      Component: DzpbLesson,
+    },
     dianjie: {
       title: "电解池",
       description: "人教版选择性必修 1 第四章：电解 CuCl₂、饱和食盐水、CuSO₄、Na₂SO₄ 和电镀铜，看两极产物和溶液变化；法拉第定律与电子守恒计算。",

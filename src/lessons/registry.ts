@@ -123,6 +123,8 @@ import GeoDixingLesson from "./geo/dixing";
 import GeoYangliuLesson from "./geo/yangliu";
 import GeoZhengtiLesson from "./geo/zhengti";
 import GeoDimaoLesson from "./geo/dimao";
+import GeoZhibeiLesson from "./geo/zhibei";
+import GeoZaihaiLesson from "./geo/zaihai";
 import XianweijingLesson from "./bio/xianweijing";
 import JianceLesson from "./bio/jiance";
 import XibaoLesson from "./bio/xibao";
@@ -902,6 +904,16 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "地貌：等高线地形图与常见地貌",
       description: "人教版必修第一册第四章：拖动剖面线把等高线地形图变成地形剖面，认山峰、鞍部、山脊、山谷；喀斯特溶洞与石钟乳、石笋的形成；不同风向下的新月形沙丘；陡崖相对高度计算。",
       Component: GeoDimaoLesson,
+    },
+    zhibei: {
+      title: "植被与土壤：气候怎样决定植被，植被怎样造就土壤",
+      description: "人教版必修第一册第五章：拖动年均温和年降水量看植被类型与特征；东北黑土、温带棕壤、南方红壤的剖面；有机质进入与分解的平衡，解释湿热地区土壤为何贫瘠；有机质储量计算。",
+      Component: GeoZhibeiLesson,
+    },
+    zaihai: {
+      title: "自然灾害：台风、地震与滑坡泥石流",
+      description: "人教版必修第一册第六章：台风过境时路径左右两侧的风向变化；地震预警时间与盲区；坡度、降雨、植被和松散物质决定的滑坡泥石流风险；RS、GNSS、GIS 在防灾减灾中的应用。",
+      Component: GeoZaihaiLesson,
     },
   },
 };

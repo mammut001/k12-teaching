@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 import { useStored } from "./store";
 import { Tex } from "./tex";
-import { close, objPoints, parseExpr, scoreMulti, type Paper, type Question } from "./types";
+import { checkNum, objPoints, scoreMulti, type Paper, type Question } from "./types";
 import { Explain, Meta, Options, RefLine, Stem, letters } from "./ui";
 
 type Answer = number[] | string | string[];
@@ -41,7 +41,7 @@ function autoScore(q: Question, a: Answer | undefined, paper: Paper) {
   if (a === undefined) return 0;
   if (q.type === "单选") return (a as number[])[0] === q.answer?.[0] ? full : 0;
   if (q.type === "多选") return scoreMulti(a as number[], q.answer ?? [], full);
-  if (q.type === "填空") return close(parseExpr(a as string), q.ans ?? NaN, q.tol) ? full : 0;
+  if (q.type === "填空") return checkNum(a as string, q.ans ?? NaN, q.tol, q.ansText) ? full : 0;
   return 0;
 }
 
@@ -117,8 +117,11 @@ export function MockExam({ paper }: { paper: Paper }) {
         </table>
         <ul className="mt-4 grid list-disc gap-1 pl-5 text-[15px] text-muted-foreground">
           <li>限时 {paper.minutes} 分钟，到点自动交卷。中途关掉页面，回来还能接着做（计时不停）。</li>
-          <li>选择题、填空题交卷后自动判分；解答题请在草稿纸上写完整过程，交卷后对照评分标准逐条勾选，分数自动累加。</li>
-          <li>填空题可以输入分数、根号、π，例如 3/4、2√3、π/6。</li>
+          <li>
+            {all.some((q) => q.type === "填空") ? "选择题、填空题" : "选择题"}交卷后自动判分；{all.some((q) => q.type === "填空") ? "解答题" : "非选择题"}
+            请在草稿纸上写完整过程，交卷后对照评分标准逐条勾选，分数自动累加。
+          </li>
+          <li>需要填数值的地方可以输入分数、根号、π、科学计数法或百分数，例如 3/4、2√3、π/6、1.0×10^-6、97.3%。</li>
         </ul>
         <Button variant="fire" size="lg" className="mt-5" onClick={() => setSt({ ...EMPTY, start: Date.now() })}>
           开始计时作答
@@ -241,7 +244,7 @@ export function MockExam({ paper }: { paper: Paper }) {
                                 cur[i] = e.target.value;
                                 setAnswer(q, cur);
                               }}
-                              placeholder="最终结果（过程写在草稿纸上）"
+                              placeholder={p.ansLabel ? `${p.ansLabel} =（过程写在草稿纸上）` : "最终结果（过程写在草稿纸上）"}
                               aria-label={`第 ${no(q)} 题第 ${i + 1} 问结果`}
                               className="mt-1.5 h-10 w-64 max-w-full rounded-md border bg-background px-3"
                             />
@@ -327,10 +330,10 @@ function Report({
         </div>
         <div className="grid content-center gap-2 text-[15px]">
           <p>
-            选择、填空 <b className="tabular-nums">{fmt(obj)}</b> / {objFull}（自动判分）
+            {objQ.some((q) => q.type === "填空") ? "选择、填空" : "选择题"} <b className="tabular-nums">{fmt(obj)}</b> / {objFull}（自动判分）
           </p>
           <p>
-            解答题 <b className="tabular-nums">{fmt(sub)}</b> / {subFull}（在下面每道解答题的评分标准里勾出你写到的步骤，分数自动累加）
+            {objQ.some((q) => q.type === "填空") ? "解答题" : "非选择题"} <b className="tabular-nums">{fmt(sub)}</b> / {subFull}（在下面每道题的评分标准里勾出你写到的步骤，分数自动累加）
           </p>
           <div className="flex flex-wrap gap-2 pt-1">
             <Button variant="outline" size="sm" onClick={restart}>
@@ -414,8 +417,8 @@ function Report({
                       <span key={i} className="mr-4 inline-block">
                         第（{i + 1}）问结果：{((a as string[]) ?? [])[i]?.trim() || "未填"}
                         {((a as string[]) ?? [])[i]?.trim() && (
-                          <b className={close(parseExpr((a as string[])[i]), p.ans, p.tol) ? "ml-1 text-ok" : "ml-1 text-carmine"}>
-                            {close(parseExpr((a as string[])[i]), p.ans, p.tol) ? "✓" : "✗"}
+                          <b className={checkNum((a as string[])[i], p.ans, p.tol, p.ansText) ? "ml-1 text-ok" : "ml-1 text-carmine"}>
+                            {checkNum((a as string[])[i], p.ans, p.tol, p.ansText) ? "✓" : "✗"}
                           </b>
                         )}
                       </span>

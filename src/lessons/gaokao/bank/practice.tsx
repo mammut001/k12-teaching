@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 import { useStored } from "./store";
 import { Tex } from "./tex";
-import { close, parseExpr, scoreMulti, type QType, type Question } from "./types";
+import { checkNum, parseExpr, scoreMulti, type QType, type Question } from "./types";
 import { Explain, Meta, Options, RefLine, Stem } from "./ui";
 
 type Mark = "ok" | "half" | "bad";
@@ -40,7 +40,7 @@ function Card({ q, no, mark, onMark }: { q: Question; no: number; mark?: Mark; o
     const s = scoreMulti(chosen, q.answer ?? [], 6);
     verdict = s === 6 ? "全对，6 分" : s > 0 ? `选对一部分，得 ${s} 分（漏选）` : "有错选，0 分";
   }
-  if (checked && q.type === "填空") verdict = close(parseExpr(text), q.ans ?? NaN, q.tol) ? "对了" : `不对（你的输入按 ${Number.isFinite(parseExpr(text)) ? +parseExpr(text).toFixed(4) : "无法识别"} 计算）`;
+  if (checked && q.type === "填空") verdict = checkNum(text, q.ans ?? NaN, q.tol, q.ansText) ? "对了" : `不对（你的输入按 ${Number.isFinite(parseExpr(text)) ? +parseExpr(text).toFixed(4) : "无法识别"} 计算）`;
   const good = checked && typeof verdict === "string" && (verdict.startsWith("对") || verdict.startsWith("全对"));
 
   const check = () => {
@@ -50,7 +50,7 @@ function Card({ q, no, mark, onMark }: { q: Question; no: number; mark?: Mark; o
       const s = scoreMulti(chosen, q.answer ?? [], 6);
       onMark(s === 6 ? "ok" : s > 0 ? "half" : "bad");
     } else if (q.type === "单选") onMark(chosen[0] === q.answer?.[0] ? "ok" : "bad");
-    else if (q.type === "填空") onMark(close(parseExpr(text), q.ans ?? NaN, q.tol) ? "ok" : "bad");
+    else if (q.type === "填空") onMark(checkNum(text, q.ans ?? NaN, q.tol, q.ansText) ? "ok" : "bad");
   };
   const reset = () => {
     setChosen([]);
@@ -102,13 +102,13 @@ function Card({ q, no, mark, onMark }: { q: Question; no: number; mark?: Mark; o
                   <input
                     value={partText[i]}
                     onChange={(e) => setPartText((t) => t.map((x, j) => (j === i ? e.target.value : x)))}
-                    placeholder="最终数值（可选）"
+                    placeholder={p.ansLabel ? `${p.ansLabel} =（可选）` : "最终数值（可选）"}
                     aria-label={`第 ${i + 1} 问最终答案`}
                     className="h-10 w-44 rounded-md border bg-background px-3"
                   />
                   {show && partText[i].trim() && (
-                    <span className={close(parseExpr(partText[i]), p.ans, p.tol) ? "text-ok" : "text-carmine"}>
-                      {close(parseExpr(partText[i]), p.ans, p.tol) ? "结果对了" : "结果不对"}
+                    <span className={checkNum(partText[i], p.ans, p.tol, p.ansText) ? "text-ok" : "text-carmine"}>
+                      {checkNum(partText[i], p.ans, p.tol, p.ansText) ? "结果对了" : "结果不对"}
                     </span>
                   )}
                 </div>

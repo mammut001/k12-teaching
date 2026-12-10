@@ -1,4 +1,5 @@
 import katex from "katex";
+import "katex/contrib/mhchem";
 import "katex/dist/katex.min.css";
 import * as React from "react";
 
@@ -53,7 +54,14 @@ export function Tex({ children, className }: { children: string; className?: str
         ) : (
           <span
             key={i}
-            className={p.t === "display" ? "my-1 block overflow-x-auto overflow-y-hidden" : undefined}
+            className={
+              p.t === "display"
+                ? "my-1 block overflow-x-auto overflow-y-hidden"
+                : p.v.length > 28 && p.v.includes("\\ce{")
+                  ? // a long reaction equation cannot wrap: let it scroll on narrow screens instead of widening the page
+                    "inline-block max-w-full overflow-x-auto overflow-y-hidden align-middle"
+                  : undefined
+            }
             dangerouslySetInnerHTML={{ __html: render(p.v, p.t === "display") }}
           />
         ),

@@ -1,3 +1,5 @@
+import { CHEM_BANK } from "./chem";
+import { CHEM_PAPER_1 } from "./chem-paper-1";
 import { MATH_BANK } from "./math";
 import { MATH_PAPER_1 } from "./math-paper-1";
 import type { Paper, Question } from "./types";
@@ -12,10 +14,18 @@ export const BANKS: Record<string, Bank> = {
     lede: "按新高考数学卷的题型编写的原创题：单选、多选、填空、解答。选择填空自动判分，解答题给出分步评分标准；每道题都有讲解，并链接回对应的课和高考专题。",
     qs: MATH_BANK,
   },
+  chem: {
+    id: "chem",
+    subject: "化学",
+    title: "化学题库",
+    lede: "按新高考化学卷的常考角度编写的原创题：选择题逐项讲清对错理由，非选择题（反应原理、工艺流程、实验、有机）给出分步评分标准；每道题都链接回对应的课和高考专题。",
+    qs: CHEM_BANK,
+  },
 };
 
 export const PAPERS: Record<string, Paper> = {
   [MATH_PAPER_1.id]: MATH_PAPER_1,
+  [CHEM_PAPER_1.id]: CHEM_PAPER_1,
 };
 
 export const typeCount = (qs: Question[]) => {

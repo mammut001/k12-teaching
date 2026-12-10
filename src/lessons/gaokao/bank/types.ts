@@ -4,7 +4,7 @@ export type QType = "单选" | "多选" | "填空" | "解答";
 /** One scoring point of a worked solution. */
 export type Step = { pts: number; text: string };
 /** A sub-question of a 解答题; `ans` (if given) is auto-checked, the steps are the marking scheme. */
-export type Part = { q: string; pts: number; ans?: number; tol?: number; ansText?: string; steps: Step[] };
+export type Part = { q: string; pts: number; ans?: number; tol?: number; ansText?: string; ansLabel?: string; steps: Step[] };
 
 export type Question = {
   id: string;
@@ -65,8 +65,12 @@ export function scoreMulti(chosen: number[], answer: number[], full: number) {
  * Parse what a student types into a number: 1/2, −3, √3/3, 2√5, π/3, 2^10, sqrt(2), (1+√5)/2 …
  * A tiny recursive-descent parser, no eval.
  */
+const SUP: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+
 export function parseExpr(raw: string): number {
   const s = raw
+    .replace(/[⁻⁰¹²³⁴⁵⁶⁷⁸⁹]+/g, (m) => `^(${[...m].map((c) => SUP[c]).join("")})`)
+    .replace(/(\d)[eE]([-+]?\d)/g, "$1*10^$2")
     .replace(/\s+/g, "")
     .replace(/[−–—]/g, "-")
     .replace(/[×·]/g, "*")
@@ -158,3 +162,10 @@ export function parseExpr(raw: string): number {
 }
 
 export const close = (a: number, b: number, tol?: number) => Number.isFinite(a) && Math.abs(a - b) <= (tol ?? Math.max(1e-3, Math.abs(b) * 5e-3));
+
+/** Check a typed answer. Percent answers (ansText has “%”) accept 90, 90% and 0.9 alike. */
+export function checkNum(raw: string, ans: number, tol?: number, ansText?: string) {
+  const v = parseExpr(raw);
+  if (close(v, ans, tol)) return true;
+  return !!ansText?.includes("%") && (close(v * 100, ans, tol) || close(v / 100, ans, tol));
+}

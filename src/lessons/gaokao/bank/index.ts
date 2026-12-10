@@ -1,3 +1,5 @@
+import { BIO_BANK } from "./bio";
+import { BIO_PAPER_1 } from "./bio-paper-1";
 import { CHEM_BANK } from "./chem";
 import { CHEM_PAPER_1 } from "./chem-paper-1";
 import { CHEM_PAPER_2 } from "./chem-paper-2";
@@ -45,6 +47,13 @@ export const BANKS: Record<string, Bank> = {
     lede: "按新高考物理卷和理综全国卷的常考角度编写的原创题：选择题逐项讲清对错理由，填空当场判分，实验题和计算题给出分步评分标准；每道题都链接回对应的课或高考专题。g 一般取 10 m/s²，个别实验题按题中给的值。",
     qs: byType(PHYSICS_BANK),
   },
+  bio: {
+    id: "bio",
+    subject: "生物",
+    title: "生物题库",
+    lede: "按新高考生物卷的常考角度编写的原创题：选择题逐项讲清对错理由（含几道不定项选择），填空题当场判分，非选择题（光合、遗传、调节、生态、技术）给出分步评分标准；每道题都链接回对应的课或高考专题。",
+    qs: byType(BIO_BANK),
+  },
 };
 
 export const PAPERS: Record<string, Paper> = {
@@ -62,6 +71,7 @@ export const PAPERS: Record<string, Paper> = {
   [CHEM_PAPER_6.id]: CHEM_PAPER_6,
   [PHYSICS_PAPER_1.id]: PHYSICS_PAPER_1,
   [PHYSICS_PAPER_2.id]: PHYSICS_PAPER_2,
+  [BIO_PAPER_1.id]: BIO_PAPER_1,
 };
 
 export const typeCount = (qs: Question[]) => {

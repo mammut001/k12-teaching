@@ -1,4 +1,4 @@
-export type Subject = "数学" | "化学" | "物理" | "生物";
+export type Subject = "数学" | "化学" | "物理" | "生物" | "地理";
 export type QType = "单选" | "多选" | "填空" | "解答";
 
 /** One scoring point of a worked solution. */

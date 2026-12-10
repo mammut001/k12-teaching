@@ -16,7 +16,7 @@ export const CUSTOM_KEY = "gk-custom";
 export const CUSTOM_ID = "custom";
 
 const PER: Record<QType, number> = { 单选: 2.5, 多选: 4, 填空: 4, 解答: 14 };
-const SCHEME = { 数学: { single: 5, multi: 6, blank: 5 }, 化学: { single: 3, multi: 6, blank: 3 }, 物理: { single: 4, multi: 6, blank: 4 }, 生物: { single: 2, multi: 4, blank: 3 } } as const;
+const SCHEME = { 数学: { single: 5, multi: 6, blank: 5 }, 化学: { single: 3, multi: 6, blank: 3 }, 物理: { single: 4, multi: 6, blank: 4 }, 生物: { single: 2, multi: 4, blank: 3 }, 地理: { single: 3, multi: 4, blank: 3 } } as const;
 const ORDER: QType[] = ["单选", "多选", "填空", "解答"];
 const SECTION: Record<QType, string> = { 单选: "单项选择题", 多选: "多项选择题", 填空: "填空题", 解答: "解答题" };
 const CN = ["一", "二", "三", "四"];

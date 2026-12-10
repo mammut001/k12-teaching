@@ -1,6 +1,7 @@
 import type * as React from "react";
 
 import { PHYS_FIGS } from "./physics-figures";
+import { GEO_FIGS } from "./geo-figures";
 
 /* Schematic figures for questions that say “如图”. Ink and dashes follow textbook convention:
    hidden edges dashed, labels in serif italics. */
@@ -297,4 +298,5 @@ export const FIGS: Record<string, () => React.ReactElement> = {
   parab: Parab,
   fold: Fold,
   ...PHYS_FIGS,
+  ...GEO_FIGS,
 };

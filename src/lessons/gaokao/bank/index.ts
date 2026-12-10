@@ -7,6 +7,9 @@ import { CHEM_PAPER_3 } from "./chem-paper-3";
 import { CHEM_PAPER_4 } from "./chem-paper-4";
 import { CHEM_PAPER_5 } from "./chem-paper-5";
 import { CHEM_PAPER_6 } from "./chem-paper-6";
+import { GEO_BANK } from "./geography";
+import { GEO_PAPER_1 } from "./geo-paper-1";
+import { GEO_PAPER_2 } from "./geo-paper-2";
 import { MATH_BANK } from "./math";
 import { MATH_PAPER_1 } from "./math-paper-1";
 import { MATH_PAPER_2 } from "./math-paper-2";
@@ -54,6 +57,13 @@ export const BANKS: Record<string, Bank> = {
     lede: "按新高考生物卷的常考角度编写的原创题：选择题逐项讲清对错理由（含几道不定项选择），填空题当场判分，非选择题（光合、遗传、调节、生态、技术）给出分步评分标准；每道题都链接回对应的课或高考专题。",
     qs: byType(BIO_BANK),
   },
+  geo: {
+    id: "geo",
+    subject: "地理",
+    title: "地理题库",
+    lede: "按新高考地理卷的常考角度编写的原创题：选择题多为“一段材料或一幅图带两三问”的题组，讲解写出背后的原理和容易混的地方；填空题当场判分；综合题给出分步评分要点，可以自己对照打分。题中的图都是示意图，部分材料为虚构；每道题都链接回对应的课。",
+    qs: byType(GEO_BANK),
+  },
 };
 
 export const PAPERS: Record<string, Paper> = {
@@ -72,6 +82,8 @@ export const PAPERS: Record<string, Paper> = {
   [PHYSICS_PAPER_1.id]: PHYSICS_PAPER_1,
   [PHYSICS_PAPER_2.id]: PHYSICS_PAPER_2,
   [BIO_PAPER_1.id]: BIO_PAPER_1,
+  [GEO_PAPER_1.id]: GEO_PAPER_1,
+  [GEO_PAPER_2.id]: GEO_PAPER_2,
 };
 
 export const typeCount = (qs: Question[]) => {

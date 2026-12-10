@@ -32,6 +32,11 @@ import GailvLesson from "./math/gailv";
 import KongjianLesson from "./math/kongjian";
 import ZhixianyuanLesson from "./math/zhixianyuan";
 import YuanzhuiLesson from "./math/yuanzhui";
+import ShulieLesson from "./math/shulie";
+import DaoshuLesson from "./math/daoshu";
+import JishuLesson from "./math/jishu";
+import FenbuLesson from "./math/fenbu";
+import HuiguiLesson from "./math/huigui";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -293,6 +298,31 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   math: {
+    huigui: {
+      title: "成对数据的统计分析",
+      description: "人教 A 版选择性必修第三册第八章：拖动散点看回归直线和相关系数，列联表与 χ² 独立性检验。",
+      Component: HuiguiLesson,
+    },
+    fenbu: {
+      title: "随机变量及其分布",
+      description: "人教 A 版选择性必修第三册第七章：二项分布、超几何分布的分布列与期望，正态曲线与 3σ 原则。",
+      Component: FenbuLesson,
+    },
+    jishu: {
+      title: "计数原理",
+      description: "人教 A 版选择性必修第三册第六章：列出所有排列与组合，杨辉三角，二项展开式的系数。",
+      Component: JishuLesson,
+    },
+    daoshu: {
+      title: "一元函数的导数及其应用",
+      description: "人教 A 版选择性必修第二册第五章：割线逼近切线，原函数与导函数同步，单调性、极值与闭区间上的最值。",
+      Component: DaoshuLesson,
+    },
+    shulie: {
+      title: "数列",
+      description: "人教 A 版选择性必修第二册第四章：调首项、公差、公比，看等差与等比数列的各项和前 n 项和，Sₙ 的最值与基本量计算。",
+      Component: ShulieLesson,
+    },
     yuanzhui: {
       title: "圆锥曲线的方程",
       description: "人教 A 版选择性必修第一册第三章：沿椭圆、双曲线、抛物线拖动点，验证定义中的距离关系，离心率与焦点三角形。",

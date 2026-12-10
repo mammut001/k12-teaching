@@ -13,6 +13,9 @@ export const metadata: Metadata = {
 
 type Item = { text: string; href: string; from: string };
 
+/** Keep only the pitfall part of a line: “…。易错：xxx” → “xxx”. */
+const clip = (e: string) => (e.includes("易错：") ? e.slice(e.indexOf("易错：") + 3) : e);
+
 /** Pitfall lines are the ones the explanations flag themselves (易错、陷阱、最常丢分……). */
 const PITFALL = /易错|陷阱|坑|最常|容易错|丢分|混淆/;
 
@@ -27,12 +30,12 @@ function collect() {
   };
   for (const b of Object.values(BANKS))
     b.qs.forEach((q, i) => {
-      for (const e of q.explain) if (PITFALL.test(e)) add(q.subject, q.topic, { text: e.replace(/^易错：/, ""), href: `/gaokao/tiku/${b.id}#${q.id}`, from: `${b.title}第 ${i + 1} 题` });
+      for (const e of q.explain) if (PITFALL.test(e)) add(q.subject, q.topic, { text: clip(e), href: `/gaokao/tiku/${b.id}#${q.id}`, from: `${b.title}第 ${i + 1} 题` });
     });
   for (const p of Object.values(PAPERS)) {
     const qs = p.sections.flatMap((s) => s.qs);
     qs.forEach((q, i) => {
-      for (const e of q.explain) if (PITFALL.test(e)) add(q.subject, q.topic, { text: e.replace(/^易错：/, ""), href: `/gaokao/moni/${p.id}`, from: `${p.title}第 ${i + 1} 题` });
+      for (const e of q.explain) if (PITFALL.test(e)) add(q.subject, q.topic, { text: clip(e), href: `/gaokao/moni/${p.id}`, from: `${p.title}第 ${i + 1} 题` });
     });
   }
   return bySubject;

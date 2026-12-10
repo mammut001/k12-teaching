@@ -134,6 +134,7 @@ import JinhuaLesson from "./bio/jinhua";
 import NeihuanjingLesson from "./bio/neihuanjing";
 import ShenjingLesson from "./bio/shenjing";
 import XuetangLesson from "./bio/xuetang";
+import MianyiLesson from "./bio/mianyi";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -717,6 +718,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    mianyi: {
+      title: "初次免疫与二次免疫",
+      description: "接种疫苗、感染或注射抗体后再次接触病原体，对比抗体曲线与病原体数量，理解二次免疫、免疫特异性、被动免疫与胸腺的作用；抗体半衰期计算。",
+      Component: MianyiLesson,
+    },
     xuetang: {
       title: "血糖调节：胰岛素与胰高血糖素",
       description: "安排进食、运动、注射激素，看血糖、胰岛素、胰高血糖素与肝糖原的变化，对比胰岛 B 细胞受损的患者；激素调节特点、分级与反馈调节；血液中葡萄糖的量。",

@@ -183,12 +183,19 @@ export function QuestionBank({ bankId, questions }: { bankId: string; questions:
   const hashTopic = React.useSyncExternalStore(subscribeHash, readHashTopic, () => "");
   const [topicSel, setTopic] = React.useState<string | null>(null);
   const [onlyWrong, setOnlyWrong] = React.useState(false);
+  const [kw, setKw] = React.useState("");
   const [marks, setMarks, clearMarks] = useStored<Record<string, Mark>>(bankKey(bankId), {});
 
   const topics = React.useMemo(() => ["全部", ...Array.from(new Set(questions.map((q) => q.topic)))], [questions]);
   const topic = topicSel ?? (topics.includes(hashTopic) ? hashTopic : "全部");
+  const words = kw.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const hay = (q: Question) => `${q.stem} ${q.topic} ${q.ref} ${(q.options ?? []).join(" ")}`.toLowerCase();
   const list = questions.filter(
-    (q) => (type === "全部" || q.type === type) && (topic === "全部" || q.topic === topic) && (!onlyWrong || marks[q.id] === "bad" || marks[q.id] === "half"),
+    (q) =>
+      (type === "全部" || q.type === type) &&
+      (topic === "全部" || q.topic === topic) &&
+      (!onlyWrong || marks[q.id] === "bad" || marks[q.id] === "half") &&
+      words.every((w) => hay(q).includes(w)),
   );
   const done = questions.filter((q) => marks[q.id]).length;
   const ok = questions.filter((q) => marks[q.id] === "ok").length;
@@ -216,6 +223,14 @@ export function QuestionBank({ bankId, questions }: { bankId: string; questions:
             <input type="checkbox" checked={onlyWrong} onChange={(e) => setOnlyWrong(e.target.checked)} className="size-4" />
             只看错题
           </label>
+          <input
+            type="search"
+            value={kw}
+            onChange={(e) => setKw(e.target.value)}
+            placeholder="搜题干关键词，如 抛物线、滴定"
+            aria-label="搜索题目"
+            className="h-9 w-56 rounded-md border bg-background px-3 text-sm"
+          />
           <span className="ml-auto text-sm tabular-nums text-muted-foreground">
             已做 {done} / {questions.length} · 做对 {ok}
             {done > 0 && (

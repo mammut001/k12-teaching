@@ -4,7 +4,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-30 border-b bg-background/90 px-[max(5vw,16px)] backdrop-blur supports-[backdrop-filter]:bg-background/75">
+    <header className="sticky top-0 z-30 border-b print:hidden bg-background/90 px-[max(5vw,16px)] backdrop-blur supports-[backdrop-filter]:bg-background/75">
       <div className="mx-auto flex h-14 max-w-[1240px] items-center gap-4">
         <Link href="/" className="flex shrink-0 items-center gap-2 whitespace-nowrap font-serif text-lg font-bold">
           <svg viewBox="0 0 24 24" className="size-6" aria-hidden>
@@ -39,7 +39,7 @@ export function SiteHeader() {
 
 export function SiteFooter() {
   return (
-    <footer className="border-t px-[max(5vw,16px)]">
+    <footer className="border-t px-[max(5vw,16px)] print:hidden">
       <div className="mx-auto max-w-[1240px] py-8 text-sm text-muted-foreground">
         讲解、图示和练习题均为原创。章节顺序参照人教版（2019）高中物理、高中化学教材，人教 A 版（2019）高中数学教材和 Pearson Edexcel IAL Physics Student Book 1。高考题库与模拟卷的题目均为本站原创或改编，只在题型上参照历年真题，并逐题标明。
       </div>

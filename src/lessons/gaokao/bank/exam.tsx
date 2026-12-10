@@ -94,9 +94,14 @@ export function MockExam({ paper }: { paper: Paper }) {
           </li>
           <li>需要填数值的地方可以输入分数、根号、π、科学计数法或百分数，例如 3/4、2√3、π/6、1.0×10^-6、97.3%。</li>
         </ul>
-        <Button variant="fire" size="lg" className="mt-5" onClick={() => setSt({ ...EMPTY, start: Date.now() })}>
-          开始计时作答
-        </Button>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <Button variant="fire" size="lg" onClick={() => setSt({ ...EMPTY, start: Date.now() })}>
+            开始计时作答
+          </Button>
+          <Button asChild variant="outline" size="lg">
+            <Link href={`/gaokao/moni/${paper.id}/print`}>打印纸质版</Link>
+          </Button>
+        </div>
       </div>
     );
   }

@@ -50,12 +50,20 @@ import Ial1B1Lesson from "./ial/1b-1";
 import Ial1B2Lesson from "./ial/1b-2";
 import Ial1C1Lesson from "./ial/1c-1";
 import Ial1C2Lesson from "./ial/1c-2";
+import Ial2A1Lesson from "./ial/2a-1";
+import Ial2A2Lesson from "./ial/2a-2";
+import Ial2A3Lesson from "./ial/2a-3";
+import Ial2A4Lesson from "./ial/2a-4";
+import Ial2B1Lesson from "./ial/2b-1";
+import Ial2B2Lesson from "./ial/2b-2";
+import Ial2B3Lesson from "./ial/2b-3";
 import Ial3ALesson from "./ial/3a";
 import Ial3B1Lesson from "./ial/3b-1";
 import Ial3B2Lesson from "./ial/3b-2";
 import Ial3B3Lesson from "./ial/3b-3";
 import Ial3B4Lesson from "./ial/3b-4";
 import Ial3CLesson from "./ial/3c";
+import Ial3DLesson from "./ial/3d";
 import Ial4A1Lesson from "./ial/4a-1";
 import Ial4A2Lesson from "./ial/4a-2";
 import Ial4A3Lesson from "./ial/4a-3";
@@ -69,9 +77,14 @@ import DiannengLesson from "./rjb/dianneng";
 import DianshiLesson from "./rjb/dianshi";
 import JingdianLesson from "./rjb/jingdian";
 import DongliangLesson from "./rjb/dongliang";
+import FenziLesson from "./rjb/fenzi";
 import GuangLesson from "./rjb/guang";
 import JixieboLesson from "./rjb/jixiebo";
 import JixienengLesson from "./rjb/jixieneng";
+import QitiLesson from "./rjb/qiti";
+import RelixueLesson from "./rjb/relixue";
+import YuanziLesson from "./rjb/yuanzi";
+import YuanziheLesson from "./rjb/yuanzihe";
 import ZhendongLesson from "./rjb/zhendong";
 import LiLesson from "./rjb/li";
 import NiudunLesson from "./rjb/niudun";
@@ -169,6 +182,31 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       description: "人教版选择性必修第一册第四章：折射与全反射、光导纤维、双缝干涉条纹、偏振片。",
       Component: GuangLesson,
     },
+    fenzi: {
+      title: "分子动理论",
+      description: "人教版选择性必修第三册第一章：布朗运动模拟（可显示液体分子），分子速率分布，油膜法估测分子大小。",
+      Component: FenziLesson,
+    },
+    qiti: {
+      title: "气体、固体和液体",
+      description: "人教版选择性必修第三册第二章：推活塞、加热，分子撞击器壁算出压强，三个气体实验定律与理想气体状态方程。",
+      Component: QitiLesson,
+    },
+    relixue: {
+      title: "热力学定律",
+      description: "人教版选择性必修第三册第三章：等温、等压、等容、绝热过程的 p–V 图，ΔU = Q + W 柱状图，热机效率。",
+      Component: RelixueLesson,
+    },
+    yuanzi: {
+      title: "原子结构和波粒二象性",
+      description: "人教版选择性必修第三册第四章：光电管模拟（波长、光强、遏止电压），氢原子能级跃迁与巴耳末系谱线。",
+      Component: YuanziLesson,
+    },
+    yuanzihe: {
+      title: "原子核",
+      description: "人教版选择性必修第三册第五章：400 个原子核的随机衰变与半衰期，α、β、γ 射线的穿透与磁场偏转，核能。",
+      Component: YuanziheLesson,
+    },
   },
   ial: {
     "1a-1": {
@@ -231,6 +269,41 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       description: "Edexcel IAL Physics 1C.2 Conservation of linear momentum：气垫导轨碰撞与爆炸，动量和动能柱状图。",
       Component: Ial1C2Lesson,
     },
+    "2a-1": {
+      title: "2A.1 流体、密度与浮力",
+      description: "Edexcel IAL Physics 2A.1：不同材料的方块放进液体，浮沉与浸入比例，弹簧秤读数 = 重力 − 浮力。",
+      Component: Ial2A1Lesson,
+    },
+    "2a-2": {
+      title: "2A.2 流体运动",
+      description: "Edexcel IAL Physics 2A.2 Fluid movement：流线显示层流与湍流，球体和流线型物体对比。",
+      Component: Ial2A2Lesson,
+    },
+    "2a-3": {
+      title: "2A.3 黏度",
+      description: "Edexcel IAL Physics 2A.3 Viscosity：落球法测黏度，斯托克斯定律 F = 6πηrv，温度对黏度的影响。",
+      Component: Ial2A3Lesson,
+    },
+    "2a-4": {
+      title: "2A.4 收尾速度",
+      description: "Edexcel IAL Physics 2A.4 Terminal velocity：跳伞运动员 v–t 图与开伞，液体中的小球。",
+      Component: Ial2A4Lesson,
+    },
+    "2b-1": {
+      title: "2B.1 胡克定律",
+      description: "Edexcel IAL Physics 2B.1 Hooke’s law：挂重物的弹簧，串联与并联，弹性限度与弹性势能。",
+      Component: Ial2B1Lesson,
+    },
+    "2b-2": {
+      title: "2B.2 应力、应变与杨氏模量",
+      description: "Edexcel IAL Physics 2B.2：拉伸金属丝，应力、应变、杨氏模量的计算与实验。",
+      Component: Ial2B2Lesson,
+    },
+    "2b-3": {
+      title: "2B.3 应力–应变图",
+      description: "Edexcel IAL Physics 2B.3：钢、铜、玻璃、橡胶的应力–应变曲线，屈服、颈缩、断裂与永久形变。",
+      Component: Ial2B3Lesson,
+    },
     "3a": {
       title: "3A 波的基础与类型",
       description: "Edexcel IAL Physics 3A Basic waves：横波与纵波，v = fλ，质点的振动图像。",
@@ -260,6 +333,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "3C 折射、全反射与偏振",
       description: "Edexcel IAL Physics 3C：斯涅尔定律、临界角与全反射、光纤、偏振片。",
       Component: Ial3CLesson,
+    },
+    "3d": {
+      title: "3D 量子物理",
+      description: "Edexcel IAL Physics 3D Quantum physics：光电效应模拟、逸出功与阈频率，氢原子能级与谱线。",
+      Component: Ial3DLesson,
     },
     "4a-1": {
       title: "4A.1 电流",

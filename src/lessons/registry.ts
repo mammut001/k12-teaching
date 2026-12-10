@@ -115,6 +115,7 @@ import GkLizi from "./rjb/gk-lizi";
 import GkGanying from "./rjb/gk-ganying";
 import GkQiti from "./rjb/gk-qiti";
 import XianweijingLesson from "./bio/xianweijing";
+import JianceLesson from "./bio/jiance";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -698,6 +699,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    jiance: {
+      title: "检测生物组织中的糖类、脂肪和蛋白质",
+      description: "人教版必修 1 第二章：用斐林试剂、双缩脲试剂、苏丹Ⅲ染液和碘液检测梨匀浆、豆浆、花生和马铃薯，看加热与加入顺序对结果的影响；蛋白质的肽键、相对分子质量和 O、N 原子数计算。",
+      Component: JianceLesson,
+    },
     xianweijing: {
       title: "用显微镜观察细胞",
       description: "人教版必修 1 第一章：换目镜和物镜、移装片、调光圈和准焦螺旋，看放大倍数、视野亮度和细胞数目怎么变；细胞学说、生命系统的结构层次、原核细胞与真核细胞。",

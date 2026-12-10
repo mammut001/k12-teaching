@@ -8,6 +8,9 @@ import LiudanLesson from "./chem/liudan";
 import YdcLesson from "./chem/yuandianchi";
 import YoujiLesson from "./chem/youji";
 import YelianLesson from "./chem/yelian";
+import RxyLesson from "./chem/rexiaoying";
+import DidingLesson from "./chem/diding";
+import DjLesson from "./chem/dianjie";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -77,6 +80,21 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   chem: {
+    dianjie: {
+      title: "电解池",
+      description: "人教版选择性必修 1 第四章：电解 CuCl₂、饱和食盐水、CuSO₄、Na₂SO₄ 和电镀铜，看两极产物和溶液变化；法拉第定律与电子守恒计算。",
+      Component: DjLesson,
+    },
+    diding: {
+      title: "酸碱中和滴定",
+      description: "人教版选择性必修 1 第三章：NaOH 滴定盐酸和醋酸的 pH 曲线（精确计算），突跃、半中和点和指示剂的选择；滴定过程 pH 计算。",
+      Component: DidingLesson,
+    },
+    rexiaoying: {
+      title: "化学反应的热效应",
+      description: "人教版选择性必修 1 第一章：拖动活化能和反应热看能量图，催化剂的作用；用盖斯定律组合已知方程式求反应热；键能计算 ΔH。",
+      Component: RxyLesson,
+    },
     yelian: {
       title: "金属的冶炼",
       description: "人教版必修第二册第八章：点金属活动性顺序看电解法、热还原法、热分解法和物理方法，计算冶炼产量。",

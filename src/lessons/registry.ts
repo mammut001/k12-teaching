@@ -143,6 +143,7 @@ import QunluoLesson from "./bio/qunluo";
 import NengliangLesson from "./bio/nengliang";
 import FujiLesson from "./bio/fuji";
 import TubanLesson from "./bio/tuban";
+import ZuzhiLesson from "./bio/zuzhi";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -726,6 +727,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    zuzhi: {
+      title: "植物组织培养：激素比例决定生根还是生芽",
+      description: "调节生长素和细胞分裂素浓度，看外植体脱分化形成愈伤组织、再分化生根或生芽；植物体细胞杂交、动物细胞培养、单克隆抗体与胚胎工程；配制培养基。",
+      Component: ZuzhiLesson,
+    },
     tuban: {
       title: "稀释涂布平板法计数",
       description: "梯度稀释后涂布三个平板，数菌落，找 30~300 的一组估算活菌数，看菌落重叠为何使结果偏低；传统发酵、培养基与无菌技术、发酵工程；活菌数计算。",

@@ -156,7 +156,7 @@ export function Pitfalls({ items }: { items: React.ReactNode[] }) {
 
 /* ───────────── after a topic page: where to practise next ───────────── */
 
-export function KeepPracticing({ bank, topic }: { bank: "math" | "chem" | "physics" | "bio"; topic: string }) {
+export function KeepPracticing({ bank, topic }: { bank: "math" | "chem" | "physics" | "bio" | "geo"; topic: string }) {
   const links = [
     { href: `/gaokao/tiku/${bank}#topic=${encodeURIComponent(topic)}`, t: `题库里的“${topic}”题`, d: "原创题，当场判分，每题有讲解。" },
     { href: "/gaokao/zhenti", t: "真题拆解与仿题", d: "近年真题考了什么，以及照着同一题型写的仿题。" },

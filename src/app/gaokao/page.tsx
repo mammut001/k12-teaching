@@ -5,7 +5,7 @@ import { Band, BandTitle } from "@/components/lesson/band";
 import { Button } from "@/components/ui/button";
 import { BANKS, PAPERS, typeCount } from "@/lessons/gaokao/bank";
 import { MyProgress } from "@/lessons/gaokao/bank/progress";
-import { BIO, CHEM, MATH, RJB, type Course } from "@/lib/curriculum";
+import { BIO, CHEM, GEO, MATH, RJB, type Course } from "@/lib/curriculum";
 
 export const metadata: Metadata = {
   title: "高考专区",
@@ -46,6 +46,7 @@ function topicBooks() {
     { subject: "数学", course: "math", chapters: pick(MATH, "sx-gk") },
     { subject: "化学", course: "chem", chapters: pick(CHEM, "hx-gk") },
     { subject: "生物", course: "bio", chapters: pick(BIO, "sw-gk") },
+    { subject: "地理", course: "geo", chapters: pick(GEO, "dl-gk") },
   ];
 }
 

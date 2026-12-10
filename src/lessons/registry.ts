@@ -137,6 +137,11 @@ import GeoQujiLesson from "./geo/quji";
 import GeoChengzaiLesson from "./geo/chengzai";
 import GeoAnquanLesson from "./geo/anquan";
 import GeoTanpaifangLesson from "./geo/tanpaifang";
+import GeoGkGuangzhao from "./geo/gk-guangzhao";
+import GeoGkDengzhi from "./geo/gk-dengzhi";
+import GeoGkChanye from "./geo/gk-chanye";
+import GeoGkZhanxian from "./geo/gk-zhanxian";
+import GeoGkGanhan from "./geo/gk-ganhan";
 import XianweijingLesson from "./bio/xianweijing";
 import JianceLesson from "./bio/jiance";
 import XibaoLesson from "./bio/xibao";
@@ -1016,6 +1021,31 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "环境安全与国家安全：碳中和与气候变化",
       description: "人教版选择性必修 3 第三章：减排速度与碳汇增长决定的碳中和年份；海平面上升与风暴潮对低平海岸的淹没；生态保护红线与污染防治；家庭碳足迹计算。",
       Component: GeoTanpaifangLesson,
+    },
+    "gk-guangzhao": {
+      title: "地理高考专题一：地球运动的计算",
+      description: "太阳在天上的路径、日出方位与影子朝向；冬至日正午太阳高度与楼间距、太阳能板倾角；建楼与太阳能热水器的原创大题，按得分点批改；楼间距计算练习。",
+      Component: GeoGkGuangzhao,
+    },
+    "gk-dengzhi": {
+      title: "地理高考专题二：等值线与坡面过程",
+      description: "一场雨后水分沿坡面的再分配：坡度、植被与坡顶坡脚的含水量差异；仿 2026 全国卷第 9～11 题的坡面土壤改编大题；陡崖相对高度与坡度计算。",
+      Component: GeoGkDengzhi,
+    },
+    "gk-chanye": {
+      title: "地理高考专题三：产业区位与发展道路",
+      description: "区位因素加权打分：不同产业的主导因素、工资上涨与交通改善下产业转移的时机；仿 2026 全国卷第 1～3 题、第 36 题的县域制陶业改编大题；产业转移成本计算。",
+      Component: GeoGkChanye,
+    },
+    "gk-zhanxian": {
+      title: "地理高考专题四：交通线路与工程",
+      description: "铁路展线：线路变长、坡度降低、单机牵引重量增加和平均速度提高；仿 2026 全国卷第 4～6 题“改直为弯”的改编大题；坡度与牵引重量计算。",
+      Component: GeoGkZhanxian,
+    },
+    "gk-ganhan": {
+      title: "地理高考专题五：干旱的成因与地质背景",
+      description: "理想大陆上的干湿分布：气压带风带、海陆位置、寒流与地形；仿 2026 全国卷第 37 题的荒漠与板块构造改编大题；干燥度与径流系数计算。",
+      Component: GeoGkGanhan,
     },
   },
 };

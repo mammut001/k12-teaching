@@ -352,6 +352,17 @@ export const GEO: Course = {
       ["资源安全与国家安全", "耕地与粮食自给率、石油对外依存度与战略储备", "anquan"],
       ["环境安全与国家安全", "碳排放与碳汇、海平面上升与风暴潮", "tanpaifang"],
     ]),
+    {
+      id: "dl-gk",
+      title: "高考大题专题",
+      chapters: [
+        { no: "专题一", title: "地球运动的计算", interactive: "太阳在天上的路径、正午影子与楼间距、太阳能板倾角", slug: "gk-guangzhao" },
+        { no: "专题二", title: "等值线与坡面过程", interactive: "一场雨后水分沿坡面的再分配与土壤差异", slug: "gk-dengzhi" },
+        { no: "专题三", title: "产业区位与发展道路", interactive: "区位因素加权打分与产业转移的时机", slug: "gk-chanye" },
+        { no: "专题四", title: "交通线路与工程", interactive: "铁路展线：坡度、牵引重量与平均速度", slug: "gk-zhanxian" },
+        { no: "专题五", title: "干旱的成因与地质背景", interactive: "理想大陆上的干湿分布：风带、海陆位置、寒流与地形", slug: "gk-ganhan" },
+      ],
+    },
   ],
 };
 

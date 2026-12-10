@@ -1,5 +1,10 @@
 import { BIO_BANK } from "./bio";
 import { BIO_PAPER_1 } from "./bio-paper-1";
+import { BIO_PAPER_2 } from "./bio-paper-2";
+import { BIO_PAPER_3 } from "./bio-paper-3";
+import { BIO_PAPER_4 } from "./bio-paper-4";
+import { BIO_PAPER_5 } from "./bio-paper-5";
+import { BIO_PAPER_6 } from "./bio-paper-6";
 import { CHEM_BANK } from "./chem";
 import { CHEM_PAPER_1 } from "./chem-paper-1";
 import { CHEM_PAPER_2 } from "./chem-paper-2";
@@ -82,6 +87,11 @@ export const PAPERS: Record<string, Paper> = {
   [PHYSICS_PAPER_1.id]: PHYSICS_PAPER_1,
   [PHYSICS_PAPER_2.id]: PHYSICS_PAPER_2,
   [BIO_PAPER_1.id]: BIO_PAPER_1,
+  [BIO_PAPER_2.id]: BIO_PAPER_2,
+  [BIO_PAPER_3.id]: BIO_PAPER_3,
+  [BIO_PAPER_4.id]: BIO_PAPER_4,
+  [BIO_PAPER_5.id]: BIO_PAPER_5,
+  [BIO_PAPER_6.id]: BIO_PAPER_6,
   [GEO_PAPER_1.id]: GEO_PAPER_1,
   [GEO_PAPER_2.id]: GEO_PAPER_2,
 };

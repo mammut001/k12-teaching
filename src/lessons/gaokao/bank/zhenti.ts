@@ -612,7 +612,7 @@ export const ZHENTI: DissectPaper[] = [
         asks: "比较钙通道与钙泵，区分通道蛋白与载体蛋白、协助扩散与主动运输。",
         lesson: "同一种离子可以走两条路：顺浓度梯度走通道，逆浓度梯度靠泵。要会从“是否与物质结合、是否变构、是否耗能”三方面比较。",
         keep: "保留钙通道与钙泵的对比，逐项判断结合、构象和耗能。",
-        ours: [bank("bio", "b03", "题库 b03：钙通道与钙泵")],
+        ours: [bank("bio", "b03", "题库 b03：钙通道与钙泵"), paper("bio-3", "生物模拟卷三第 2 题：K⁺ 通道与钠钾泵")],
       },
       {
         no: "第 6 题",
@@ -624,6 +624,7 @@ export const ZHENTI: DissectPaper[] = [
           bank("bio", "b41", "题库 b41：正接、反接的片段长度"),
           bank("bio", "b26", "题库 b26：双酶切的片段"),
           { label: "高考专题五：酶切电泳模拟", href: "/bio/gk-jishu" },
+          paper("bio-3", "生物模拟卷三第 14 题：环状质粒的双酶切"),
         ],
       },
       {
@@ -636,6 +637,7 @@ export const ZHENTI: DissectPaper[] = [
           { label: "高考专题一：干旱与脱落酸的改编大题", href: "/bio/gk-guanghe" },
           bank("bio", "b37", "题库 b37：盐胁迫与非气孔因素"),
           paper("bio-1", "生物模拟卷一第 17 题：温室补光与 CO₂ 施肥"),
+          paper("bio-3", "生物模拟卷三第 17 题：ABA 缺陷突变体与非气孔因素"),
         ],
       },
       {
@@ -648,6 +650,7 @@ export const ZHENTI: DissectPaper[] = [
           { label: "高考专题四：黑颈鹤保护区的改编大题", href: "/bio/gk-shengtai" },
           bank("bio", "b40", "题库 b40：同化量与传递效率"),
           paper("bio-1", "生物模拟卷一第 20 题：稻—鱼—鸭共生"),
+          paper("bio-3", "生物模拟卷三第 20 题：国家公园里的雪豹"),
         ],
       },
       {
@@ -660,6 +663,7 @@ export const ZHENTI: DissectPaper[] = [
           { label: "高考专题二：株高与基因互作的改编大题", href: "/bio/gk-yichuan" },
           bank("bio", "b12", "题库 b12：9 : 3 : 4"),
           paper("bio-1", "生物模拟卷一第 18 题：9 : 7"),
+          paper("bio-3", "生物模拟卷三第 18 题：生长素运输与赤霉素，9 : 6 : 1"),
         ],
       },
       {
@@ -668,7 +672,11 @@ export const ZHENTI: DissectPaper[] = [
         asks: "以奶牛品种改良为背景，考查基因工程和动物细胞工程的操作流程，并要求用抗原—抗体结合设计检测实验。",
         lesson: "技术题要求写出完整流程和检测思路，不再只是填名词。",
         keep: "保留转基因奶牛（乳腺中表达目的蛋白）和抗原—抗体杂交检测，与酶切鉴定合成一道大题。",
-        ours: [{ label: "高考专题五：转基因奶牛的改编大题", href: "/bio/gk-jishu" }, bank("bio", "b30", "题库 b30：单克隆抗体的制备")],
+        ours: [
+          { label: "高考专题五：转基因奶牛的改编大题", href: "/bio/gk-jishu" },
+          bank("bio", "b30", "题库 b30：单克隆抗体的制备"),
+          paper("bio-3", "生物模拟卷三第 15 题：乳腺生物反应器"),
+        ],
       },
     ],
   },

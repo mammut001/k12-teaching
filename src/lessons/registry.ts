@@ -138,6 +138,7 @@ import MianyiLesson from "./bio/mianyi";
 import ShengzhangsuLesson from "./bio/shengzhangsu";
 import ZhongqunLesson from "./bio/zhongqun";
 import QunluoLesson from "./bio/qunluo";
+import NengliangLesson from "./bio/nengliang";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -721,6 +722,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    nengliang: {
+      title: "能量流动与能量金字塔",
+      description: "调节生产者固定的能量和传递效率，看各营养级的同化量与去向、粪便能量归属；能量、数量、生物量三种金字塔；至少与最多消耗生产者的计算。",
+      Component: NengliangLesson,
+    },
     qunluo: {
       title: "群落的种间关系：捕食、竞争与互利共生",
       description: "捕食者与被捕食者交替波动、两种草履虫竞争排斥与共存、互利共生的数量曲线，可调作用强度；群落结构、生态位与演替；样方法调查。",

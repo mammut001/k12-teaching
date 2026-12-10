@@ -1,0 +1,145 @@
+import Link from "next/link";
+
+import { Band, BandTitle } from "@/components/lesson/band";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { chapterCount, COURSES, readyLessons } from "@/lib/curriculum";
+
+/** Static strobe picture: a ball thrown horizontally, drawn on graph paper. */
+function HeroFigure() {
+  const dots = Array.from({ length: 9 }, (_, k) => {
+    const t = k * 0.2;
+    return { x: 40 + 10 * t * 22, y: 50 + 0.5 * 9.8 * t * t * 22 };
+  });
+  const k = 5;
+  const at = dots[k];
+  const t = k * 0.2;
+  const vx = 10 * 3,
+    vy = 9.8 * t * 3;
+  return (
+    <svg viewBox="0 0 460 380" className="block h-auto w-full" role="img" aria-label="坐标纸上的平抛频闪图：等间隔的小球画出一条抛物线">
+      <defs>
+        <pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse">
+          <path d="M20 0H0V20" fill="none" stroke="var(--grid)" />
+        </pattern>
+        <pattern id="G" width="100" height="100" patternUnits="userSpaceOnUse">
+          <rect width="100" height="100" fill="url(#g)" />
+          <path d="M100 0H0V100" fill="none" stroke="var(--line)" />
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="460" height="380" rx="10" fill="var(--bg)" stroke="var(--line)" />
+      <rect x="40" y="20" width="400" height="320" fill="url(#G)" />
+      <rect x="6" y="57" width="34" height="283" fill="var(--panel)" stroke="var(--ink)" strokeWidth="1.5" />
+      <line x1="0" y1="340" x2="460" y2="340" stroke="var(--ink)" strokeWidth="2" />
+      <path
+        d={`M40 50 ${dots.map((d) => `L${d.x.toFixed(1)} ${d.y.toFixed(1)}`).join(" ")}`}
+        fill="none"
+        stroke="var(--red)"
+        strokeWidth="2"
+      />
+      {dots.map((d, i) => (
+        <g key={i}>
+          <circle cx={40} cy={d.y} r="3.5" fill="var(--blue)" />
+          <circle cx={d.x} cy={50} r="3.5" fill="var(--blue)" />
+          <circle cx={d.x} cy={d.y} r="7" fill="var(--bg)" stroke="var(--red)" strokeWidth="1.6" />
+        </g>
+      ))}
+      <line x1={40} y1={50} x2={440} y2={50} stroke="var(--blue)" strokeDasharray="4 4" />
+      <line x1={at.x} y1={at.y} x2={at.x + vx} y2={at.y} stroke="var(--blue)" strokeWidth="2.5" />
+      <path d={`M${at.x + vx + 9} ${at.y}l-10 -5v10z`} fill="var(--blue)" />
+      <line x1={at.x} y1={at.y} x2={at.x} y2={at.y + vy} stroke="var(--blue)" strokeWidth="2.5" />
+      <path d={`M${at.x} ${at.y + vy + 9}l-5 -10h10z`} fill="var(--blue)" />
+      <line x1={at.x} y1={at.y} x2={at.x + vx * 0.93} y2={at.y + vy * 0.93} stroke="var(--red)" strokeWidth="3" />
+      <path
+        d="M0 0l-12 -6v12z"
+        fill="var(--red)"
+        transform={`translate(${at.x + vx} ${at.y + vy}) rotate(${(Math.atan2(vy, vx) * 180) / Math.PI})`}
+      />
+      <circle cx={at.x} cy={at.y} r="8" fill="var(--red)" />
+    </svg>
+  );
+}
+
+export default function Home() {
+  return (
+    <>
+      <Band>
+        <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+          <div>
+            <h1 className="text-[clamp(38px,6vw,60px)] font-bold tracking-[-0.01em]">互动物理讲义</h1>
+            <p className="mt-4 max-w-[34em] text-lg text-muted-foreground">
+              高中物理（人教版 2019）和 Edexcel IAL Physics。每一节都有一个能拖、能按的模拟，先猜后验的小题，以及只给下一步提示、不直接给答案的练习。
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Button asChild variant="fire" size="lg">
+                <Link href="/rjb/pingpao">从平抛运动开始</Link>
+              </Button>
+              <Button asChild variant="outline" size="lg">
+                <Link href="/ial/1a-1">IAL 1A.1 速度与加速度</Link>
+              </Button>
+            </div>
+          </div>
+          <HeroFigure />
+        </div>
+      </Band>
+
+      <Band ruled>
+        <BandTitle title="两套课程" sub="同一种结构，两种教材。目录里标“可以学”的章节已经上线，其余在制作中。" />
+        <div className="mt-6 grid gap-5 md:grid-cols-2">
+          {COURSES.map((c) => {
+            const ready = readyLessons(c);
+            const total = chapterCount(c);
+            return (
+              <Card key={c.id} className="gap-3 p-5 sm:p-6">
+                <CardTitle className="text-2xl font-bold">{c.title}</CardTitle>
+                <CardContent className="text-muted-foreground">{c.blurb}</CardContent>
+                <div>
+                  <div className="flex justify-between text-sm">
+                    <span>进度</span>
+                    <span className="tabular-nums">
+                      {ready.length} / {total} 章
+                    </span>
+                  </div>
+                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
+                    <div className="h-full rounded-full bg-carmine" style={{ width: `${(ready.length / total) * 100}%` }} />
+                  </div>
+                </div>
+                <ul className="grid gap-1">
+                  {ready.map(({ book, chapter }) => (
+                    <li key={chapter.slug}>
+                      <Link href={`/${c.id}/${chapter.slug}`} className="-mx-2 block rounded-md px-2 py-1.5 hover:bg-muted">
+                        <b className="font-semibold">{chapter.title}</b>
+                        <span className="ml-2 text-sm text-muted-foreground">
+                          {book.title} · {chapter.interactive}
+                        </span>
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link href={`/${c.id}`} className="mt-auto text-sm font-medium text-prussian hover:underline">
+                  查看全部 {total} 章目录 →
+                </Link>
+              </Card>
+            );
+          })}
+        </div>
+      </Band>
+
+      <Band ruled>
+        <BandTitle title="每一节都有三样东西" />
+        <div className="mt-6 grid gap-5 md:grid-cols-3">
+          {[
+            ["一个能动手的模拟", "拖滑块、按按钮，读数区实时给出数值。频闪点、分运动、矢量箭头都可以单独打开。"],
+            ["先猜，再验证", "先选答案，再让模拟替你做实验。猜错了也没关系，模拟会告诉你为什么。"],
+            ["只给下一步的练习", "参数化的题目，答案用公式精确算出。每问三级提示，答错时指出错在哪一步，答对或提示用完才给解析。"],
+          ].map(([t, d]) => (
+            <div key={t} className="border-t-2 border-foreground pt-3">
+              <h3 className="text-xl font-bold">{t}</h3>
+              <p className="mt-2 text-muted-foreground">{d}</p>
+            </div>
+          ))}
+        </div>
+      </Band>
+    </>
+  );
+}

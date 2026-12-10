@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Look: white paper and ink, carmine for the moving thing and velocity,
+   prussian blue for components and displacement, a deep prussian band for maps. */
+:root {
+  --radius: 0.625rem;
+  --background: #ffffff;
+  --foreground: #10131a;
+  --card: #ffffff;
+  --card-foreground: #10131a;
+  --popover: #ffffff;
+  --popover-foreground: #10131a;
+  --primary: #10131a;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f6f9;
+  --secondary-foreground: #10131a;
+  --muted: #f4f6f9;
+  --muted-foreground: #596272;
+  --accent: #eaf1f8;
+  --accent-foreground: #0b4f8a;
+  --destructive: #c1121f;
+  --border: #d5dce6;
+  --input: #d5dce6;
+  --ring: #0b4f8a;
+
+  /* physics palette (also read by canvas drawings) */
+  --ink: #10131a;
+  --mute: #596272;
+  --line: #d5dce6;
+  --grid: #eef2f7;
+  --panel: #f4f6f9;
+  --red: #c1121f;
+  --blue: #0b4f8a;
+  --ok: #18703f;
+  --deep: #0b4f8a;
+  --btn: #c1121f;
+  --track: #efb293;
+  --field: #cfe4c3;
+  --lane: #ffffff;
+  --bg: #ffffff;
+}
+
+.dark {
+  --background: #0f1217;
+  --foreground: #e9ecf2;
+  --card: #0f1217;
+  --card-foreground: #e9ecf2;
+  --popover: #161b23;
+  --popover-foreground: #e9ecf2;
+  --primary: #e9ecf2;
+  --primary-foreground: #0f1217;
+  --secondary: #161b23;
+  --secondary-foreground: #e9ecf2;
+  --muted: #161b23;
+  --muted-foreground: #9aa3b2;
+  --accent: #14263a;
+  --accent-foreground: #6aaef0;
+  --destructive: #ff5f66;
+  --border: #2c3440;
+  --input: #2c3440;
+  --ring: #6aaef0;
+
+  --ink: #e9ecf2;
+  --mute: #9aa3b2;
+  --line: #2c3440;
+  --grid: #19202a;
+  --panel: #161b23;
+  --red: #ff5f66;
+  --blue: #6aaef0;
+  --ok: #52c98a;
+  --deep: #0c2a47;
+  --btn: #c42a33;
+  --track: #6a3524;
+  --field: #1d3324;
+  --lane: #b98b7a;
+  --bg: #0f1217;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-carmine: var(--red);
+  --color-prussian: var(--blue);
+  --color-ok: var(--ok);
+  --color-deep: var(--deep);
+  --color-panel: var(--panel);
+  --color-btn: var(--btn);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --font-sans: -apple-system, "PingFang SC", "Noto Sans SC", "Microsoft YaHei", system-ui, sans-serif;
+  --font-serif: "Noto Serif SC", "Songti SC", "STSong", serif;
+  --font-math: "Times New Roman", Times, serif;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+    min-width: 0;
+  }
+  html {
+    scroll-padding-top: 72px;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-size: 16px;
+    line-height: 1.65;
+    overflow-x: clip;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-serif);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  i {
+    font-family: var(--font-math);
+    font-style: italic;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

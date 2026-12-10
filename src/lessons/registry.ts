@@ -118,6 +118,7 @@ import XianweijingLesson from "./bio/xianweijing";
 import JianceLesson from "./bio/jiance";
 import XibaoLesson from "./bio/xibao";
 import ZhibiLesson from "./bio/zhibi";
+import GuangheLesson from "./bio/guanghe";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -701,6 +702,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    guanghe: {
+      title: "光照强度、CO₂ 与光合速率",
+      description: "人教版必修 1 第五章：拖动光照强度、CO₂ 浓度和温度，看净光合速率曲线、光补偿点和光饱和点的移动，叶肉细胞中线粒体与叶绿体的气体交换；酶、ATP、细胞呼吸；总光合与一昼夜积累量计算。",
+      Component: GuangheLesson,
+    },
     zhibi: {
       title: "植物细胞的质壁分离与复原",
       description: "人教版必修 1 第四章：给紫色洋葱表皮细胞换蔗糖溶液、清水和 KNO₃ 溶液，看质壁分离、复原和自动复原，原生质体体积曲线同步绘出；被动运输与主动运输；用浓度梯度估测细胞液浓度。",

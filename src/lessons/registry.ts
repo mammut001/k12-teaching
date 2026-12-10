@@ -37,6 +37,12 @@ import DaoshuLesson from "./math/daoshu";
 import JishuLesson from "./math/jishu";
 import FenbuLesson from "./math/fenbu";
 import HuiguiLesson from "./math/huigui";
+import GkJiesanjiao from "./math/gk-jiesanjiao";
+import GkShulie from "./math/gk-shulie";
+import GkLiti from "./math/gk-liti";
+import GkGailv from "./math/gk-gailv";
+import GkYuanzhui from "./math/gk-yuanzhui";
+import GkDaoshu from "./math/gk-daoshu";
 import PinghengLesson from "./chem/pingheng";
 import Ial1A1Lesson from "./ial/1a-1";
 import Ial1A2Lesson from "./ial/1a-2";
@@ -406,6 +412,36 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   math: {
+    "gk-daoshu": {
+      title: "高考专题六：函数与导数",
+      description: "高考导数压轴题：含参分类讨论单调性、恒成立求参数、零点个数，直接看图与分离参数两种视角，按得分点批改与原创练习。",
+      Component: GkDaoshu,
+    },
+    "gk-yuanzhui": {
+      title: "高考专题五：圆锥曲线",
+      description: "高考圆锥曲线大题：求方程、联立与韦达定理、把面积写成参数的函数求最值；旋转直线看面积变化，按得分点批改与原创练习。",
+      Component: GkYuanzhui,
+    },
+    "gk-gailv": {
+      title: "高考专题四：概率统计",
+      description: "高考概率统计大题：识别二项分布、比较两种方案的期望与方差（证明）、条件概率，并排分布图、按得分点批改与原创练习。",
+      Component: GkGailv,
+    },
+    "gk-liti": {
+      title: "高考专题三：立体几何",
+      description: "高考立体几何大题：几何证明线面垂直、建系求法向量与线面角、二面角，可旋转的四棱锥、按得分点批改与原创练习。",
+      Component: GkLiti,
+    },
+    "gk-shulie": {
+      title: "高考专题二：数列",
+      description: "高考数列大题：构造等比数列求通项、错位相减求和，逐列对齐的动手演示，按得分点批改与原创练习。",
+      Component: GkShulie,
+    },
+    "gk-jiesanjiao": {
+      title: "高考专题一：解三角形",
+      description: "高考解三角形大题：真题出处、从课本到考题的三级台阶、外接圆上的动点看周长与面积范围、按得分点批改、原创练习。",
+      Component: GkJiesanjiao,
+    },
     huigui: {
       title: "成对数据的统计分析",
       description: "人教 A 版选择性必修第三册第八章：拖动散点看回归直线和相关系数，列联表与 χ² 独立性检验。",

@@ -219,6 +219,18 @@ export const MATH: Course = {
       ["随机变量及其分布", "二项分布、超几何分布与正态分布", "fenbu"],
       ["成对数据的统计分析", "散点图、回归直线与独立性检验", "huigui"],
     ]),
+    {
+      id: "sx-gk",
+      title: "高考大题专题",
+      chapters: [
+        { no: "专题一", title: "解三角形", interactive: "动点在外接圆上：周长与面积的范围", slug: "gk-jiesanjiao" },
+        { no: "专题二", title: "数列", interactive: "构造等比数列与错位相减", slug: "gk-shulie" },
+        { no: "专题三", title: "立体几何", interactive: "四棱锥中的线面垂直、线面角与二面角", slug: "gk-liti" },
+        { no: "专题四", title: "概率统计", interactive: "两种方案的期望、方差与条件概率", slug: "gk-gailv" },
+        { no: "专题五", title: "圆锥曲线", interactive: "绕焦点旋转的弦：弦长与面积最值", slug: "gk-yuanzhui" },
+        { no: "专题六", title: "函数与导数", interactive: "含参讨论、恒成立与分离参数", slug: "gk-daoshu" },
+      ],
+    },
   ],
 };
 

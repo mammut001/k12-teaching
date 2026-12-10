@@ -114,6 +114,7 @@ import GkDongliang from "./rjb/gk-dongliang";
 import GkLizi from "./rjb/gk-lizi";
 import GkGanying from "./rjb/gk-ganying";
 import GkQiti from "./rjb/gk-qiti";
+import XianweijingLesson from "./bio/xianweijing";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -694,6 +695,13 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       description:
         "人教版选择性必修 1 第二章：在注射器里改变 2NO₂ ⇌ N₂O₄ 的温度、体积和浓度，同步看浓度–时间图和速率–时间图，用 Q 与 K 判断平衡移动方向。",
       Component: PinghengLesson,
+    },
+  },
+  bio: {
+    xianweijing: {
+      title: "用显微镜观察细胞",
+      description: "人教版必修 1 第一章：换目镜和物镜、移装片、调光圈和准焦螺旋，看放大倍数、视野亮度和细胞数目怎么变；细胞学说、生命系统的结构层次、原核细胞与真核细胞。",
+      Component: XianweijingLesson,
     },
   },
 };

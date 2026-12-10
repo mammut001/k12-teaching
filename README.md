@@ -1,6 +1,6 @@
 # K12 互动讲义
 
-一个网站，四套课程：高中物理（人教版 2019）、Edexcel IAL Physics、高中化学（人教版 2019）、高中数学（人教 A 版 2019），外加一个高考专区（大题专题、真题拆解、原创题库、模拟卷）。各学科共用同一套组件和页面结构。每一节都有三样东西：
+一个网站，五套课程：高中物理（人教版 2019）、Edexcel IAL Physics、高中化学（人教版 2019）、高中数学（人教 A 版 2019）、高中生物学（人教版 2019），外加一个高考专区（大题专题、真题拆解、原创题库、模拟卷）。各学科共用同一套组件和页面结构。每一节都有三样东西：
 
 1. **一个能动手的模拟**：canvas 绘制，拖滑块、按按钮，读数区实时更新。
 2. **先猜后验**：先选答案，再让模拟跳到对应的实验场景。
@@ -19,7 +19,7 @@
 src/
   app/
     page.tsx                  首页
-    [course]/page.tsx         课程目录（/rjb 物理、/ial 物理、/chem 化学）
+    [course]/page.tsx         课程目录（/rjb 物理、/ial 物理、/chem 化学、/math 数学、/bio 生物）
     [course]/[lesson]/page.tsx  课程页（/rjb/pingpao、/ial/1a-1、/chem/<slug>）
   components/
     ui/                       shadcn 组件
@@ -34,12 +34,14 @@ src/
     rjb/pingpao/              物理：平抛运动
     ial/1a-1/                 物理：IAL 1A.1 Velocity and acceleration
     chem/                     化学课程放这里
-  lib/curriculum.ts           三套课程的完整目录（RJB、IAL、CHEM）
+    math/                     数学课程
+    bio/                      生物课程（_kit.ts 复用化学的画图与动画工具）
+  lib/curriculum.ts           各课程的完整目录（RJB、IAL、CHEM、MATH、BIO）
 ```
 
-## 新增一节课（物理、化学相同）
+## 新增一节课（各学科相同）
 
-课程 id：人教版物理 `rjb`，IAL 物理 `ial`，人教版化学 `chem`，人教 A 版数学 `math`。
+课程 id：人教版物理 `rjb`，IAL 物理 `ial`，人教版化学 `chem`，人教 A 版数学 `math`，人教版生物学 `bio`。
 
 1. 在 `src/lessons/<course>/<slug>/` 写课程组件（参考 `rjb/pingpao`），复用 `src/components/lesson/` 里的模拟画布、先猜后验和分步提示练习。
 2. 在 `src/lessons/registry.ts` 注册。

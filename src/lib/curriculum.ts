@@ -12,8 +12,8 @@ export type Chapter = {
 export type Book = { id: string; title: string; en?: string; chapters: Chapter[] };
 
 export type Course = {
-  id: "rjb" | "ial" | "chem" | "math";
-  subject: "物理" | "化学" | "数学";
+  id: "rjb" | "ial" | "chem" | "math" | "bio";
+  subject: "物理" | "化学" | "数学" | "生物";
   title: string;
   short: string;
   blurb: string;
@@ -256,7 +256,63 @@ export const MATH: Course = {
   ],
 };
 
-export const COURSES = [RJB, IAL, CHEM, MATH] as const;
+export const BIO: Course = {
+  id: "bio",
+  subject: "生物",
+  title: "高中生物学（人教版 2019）",
+  short: "生物",
+  blurb: "必修两册加选择性必修三册。显微镜、质壁分离、杂交棋盘、动作电位、种群增长都做成能调、能看的模拟，结构和其他课程一样。",
+  books: [
+    rjbBook("sw-bx1", "必修 1 分子与细胞", 0, [
+      ["走近细胞", "显微镜：换物镜、移装片、调视野", "xianweijing"],
+      ["组成细胞的分子", "还原糖、脂肪、蛋白质的检测"],
+      ["细胞的基本结构", "可点击的动植物细胞结构"],
+      ["细胞的物质输入和输出", "质壁分离与复原"],
+      ["细胞的能量供应和利用", "光照强度、CO₂ 与光合速率曲线"],
+      ["细胞的生命历程", "有丝分裂：染色体与核 DNA 数目变化"],
+    ]),
+    rjbBook("sw-bx2", "必修 2 遗传与进化", 0, [
+      ["遗传因子的发现", "杂交棋盘：分离定律与自由组合定律"],
+      ["基因和染色体的关系", "减数分裂与伴性遗传"],
+      ["基因的本质", "DNA 半保留复制与密度梯度离心"],
+      ["基因的表达", "转录与翻译：查密码子表"],
+      ["基因突变及其他变异", "碱基替换、增添、缺失对蛋白质的影响"],
+      ["生物的进化", "自然选择下基因频率的变化"],
+    ]),
+    rjbBook("sw-xb1", "选择性必修 1 稳态与调节", 0, [
+      ["人体的内环境与稳态", "血浆、组织液、淋巴之间的物质交换"],
+      ["神经调节", "动作电位与电表偏转"],
+      ["体液调节", "血糖调节：胰岛素与胰高血糖素"],
+      ["免疫调节", "初次免疫与二次免疫"],
+      ["植物生命活动的调节", "生长素浓度与根、芽、茎的反应"],
+    ]),
+    rjbBook("sw-xb2", "选择性必修 2 生物与环境", 0, [
+      ["种群及其动态", "J 形与 S 形增长、标记重捕法"],
+      ["群落及其演替", "捕食与竞争的数量变化"],
+      ["生态系统及其稳定性", "能量流动与能量金字塔"],
+      ["人与环境", "生物富集与生态足迹"],
+    ]),
+    rjbBook("sw-xb3", "选择性必修 3 生物技术与工程", 0, [
+      ["发酵工程", "稀释涂布平板法计数"],
+      ["细胞工程", "植物组织培养：激素比例与分化方向"],
+      ["基因工程", "限制酶切割与构建重组质粒"],
+      ["生物技术的安全性与伦理问题", "转基因、克隆与伦理：辨析题"],
+    ]),
+    {
+      id: "sw-gk",
+      title: "高考大题专题",
+      chapters: [
+        { no: "专题一", title: "光合作用与细胞呼吸", interactive: "总光合、净光合与呼吸的关系" },
+        { no: "专题二", title: "遗传规律与遗传推断", interactive: "由子代比例反推基因型与基因位置" },
+        { no: "专题三", title: "稳态与调节综合", interactive: "反射弧上的电位与激素的反馈调节" },
+        { no: "专题四", title: "生态系统综合", interactive: "能量流动的分配与计算" },
+        { no: "专题五", title: "生物技术与工程综合", interactive: "引物、限制酶与重组质粒的筛选" },
+      ],
+    },
+  ],
+};
+
+export const COURSES = [RJB, IAL, CHEM, MATH, BIO] as const;
 
 export function getCourse(id: string): Course | undefined {
   return COURSES.find((c) => c.id === id);

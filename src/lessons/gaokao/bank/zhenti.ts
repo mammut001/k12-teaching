@@ -463,3 +463,10 @@ export const METHOD = [
   { t: "换", d: "情境、函数、图形、数据全部重写；每个数值答案都用程序重新算一遍。" },
   { t: "讲", d: "讲解里写出这类题的通用套路和最常丢分的地方，并链接回对应的课。" },
 ];
+
+/** The 真题拆解 sections a mock paper is linked from (anchors match /gaokao/zhenti). */
+export function zhentiFor(paperId: string): { label: string; href: string }[] {
+  return ZHENTI.flatMap((p, i) =>
+    p.items.some((it) => it.ours.some((o) => o.href === `/gaokao/moni/${paperId}`)) ? [{ label: p.paper, href: `/gaokao/zhenti#zt-${i}` }] : [],
+  );
+}

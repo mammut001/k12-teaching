@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Band, BandTitle } from "@/components/lesson/band";
 import { LessonHeader } from "@/components/lesson/lesson-header";
 import { Tex } from "@/lessons/gaokao/bank/tex";
-import { BANKS } from "@/lessons/gaokao/bank";
+import { BANKS, PAPERS } from "@/lessons/gaokao/bank";
 import { METHOD, ZHENTI } from "@/lessons/gaokao/bank/zhenti";
 import { Tag } from "@/lessons/gaokao/kit";
 
@@ -21,6 +21,15 @@ function linkLabel(href: string, label: string) {
   const i = bank ? bank.qs.findIndex((q) => q.id === m[2]) : -1;
   const text = label.replace(/^题库(\s*\d+)?：/, "");
   return i >= 0 ? `${bank.title}第 ${i + 1} 题：${text}` : text;
+}
+
+/** “模拟卷三第 17 题” links go straight to that question on the paper's 讲评 page (opened there). */
+function linkHref(href: string, label: string) {
+  const m = /^\/gaokao\/moni\/([^/#]+)$/.exec(href);
+  const n = /第\s*(\d+)\s*题/.exec(label);
+  if (!m || !n || !PAPERS[m[1]]) return href;
+  const q = PAPERS[m[1]].sections.flatMap((s) => s.qs)[Number(n[1]) - 1];
+  return q ? `/gaokao/moni/${m[1]}/jiangping#r-${q.id}` : href;
 }
 
 export default function ZhentiPage() {
@@ -52,8 +61,8 @@ export default function ZhentiPage() {
         </ol>
       </Band>
 
-      {ZHENTI.map((p) => (
-        <Band ruled key={p.paper}>
+      {ZHENTI.map((p, i) => (
+        <Band ruled key={p.paper} id={`zt-${i}`} className="scroll-mt-14">
           <span className="text-sm font-medium text-muted-foreground">{p.subject}</span>
           <BandTitle title={p.paper} />
           <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
@@ -94,7 +103,7 @@ export default function ZhentiPage() {
                   <ul className="mt-2 grid gap-1">
                     {it.ours.map((o) => (
                       <li key={o.href + o.label}>
-                        <Link href={o.href} className="text-[15px] text-prussian underline">
+                        <Link href={linkHref(o.href, o.label)} className="text-[15px] text-prussian underline">
                           <Tex>{linkLabel(o.href, o.label)}</Tex>
                         </Link>
                       </li>

@@ -5,6 +5,7 @@ import { Band } from "@/components/lesson/band";
 import { LessonHeader } from "@/components/lesson/lesson-header";
 import { PAPERS } from "@/lessons/gaokao/bank";
 import { PaperReview } from "@/lessons/gaokao/bank/review-paper";
+import { zhentiFor } from "@/lessons/gaokao/bank/zhenti";
 
 export function generateStaticParams() {
   return Object.keys(PAPERS).map((paper) => ({ paper }));
@@ -35,7 +36,7 @@ export default async function PaperReviewPage({ params }: PageProps<"/gaokao/mon
         back={{ href: `/gaokao/moni/${p.id}`, label: p.title }}
       />
       <Band className="pt-0">
-        <PaperReview paper={p} />
+        <PaperReview paper={p} zhenti={zhentiFor(p.id)} />
       </Band>
     </>
   );

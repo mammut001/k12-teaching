@@ -1,10 +1,13 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
+import * as React from "react";
 
 import { Band } from "@/components/lesson/band";
 import { LessonHeader } from "@/components/lesson/lesson-header";
 import { PAPERS } from "@/lessons/gaokao/bank";
 import { MockExam } from "@/lessons/gaokao/bank/exam";
+import { zhentiFor } from "@/lessons/gaokao/bank/zhenti";
 
 export function generateStaticParams() {
   return Object.keys(PAPERS).map((paper) => ({ paper }));
@@ -21,6 +24,7 @@ export default async function PaperPage({ params }: PageProps<"/gaokao/moni/[pap
   const p = PAPERS[paper];
   if (!p) notFound();
   const n = p.sections.reduce((s, x) => s + x.qs.length, 0);
+  const zt = zhentiFor(p.id);
   return (
     <>
       <LessonHeader
@@ -32,7 +36,25 @@ export default async function PaperPage({ params }: PageProps<"/gaokao/moni/[pap
             {n} 题 · 限时 {p.minutes} 分钟
           </>
         }
-        lede="限时整卷，交卷后自动判客观题、按评分标准自评解答题，再按考点给出得分率和该回去补的课。题目全部原创。"
+        lede={
+          <>
+            限时整卷，交卷后自动判客观题、按评分标准自评解答题，再按考点给出得分率和该回去补的课。题目全部原创。
+            {zt.length > 0 && (
+              <>
+                {" "}对照的真题拆解：
+                {zt.map((z, i) => (
+                  <React.Fragment key={z.href}>
+                    {i > 0 && "、"}
+                    <Link href={z.href} className="text-prussian underline">
+                      {z.label}
+                    </Link>
+                  </React.Fragment>
+                ))}
+                。
+              </>
+            )}
+          </>
+        }
         back={{ href: "/gaokao", label: "高考专区" }}
       />
       <Band className="pt-0">

@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import * as React from "react";
 
 import { Button } from "@/components/ui/button";
@@ -30,7 +31,7 @@ const readHash = () => window.location.hash.slice(1);
 
 /** 整卷讲评: the paper's blueprint (双向细目表), its difficulty and topic spread, then every question
  *  with its answer and worked solution. Solutions start folded so the page can also be used to self-test. */
-export function PaperReview({ paper }: { paper: Paper }) {
+export function PaperReview({ paper, zhenti = [] }: { paper: Paper; zhenti?: { label: string; href: string }[] }) {
   const all = paper.sections.flatMap((s) => s.qs);
   const no = (q: Question) => all.indexOf(q) + 1;
   const pts = (q: Question) => objPoints(q, paper.scheme);
@@ -59,6 +60,16 @@ export function PaperReview({ paper }: { paper: Paper }) {
     <div>
       <h2 className="text-2xl font-bold">命题细目表</h2>
       <p className="mt-1 text-[15px] text-muted-foreground">每道题考什么、难度几何、仿照的是哪一类真题位置。点题号跳到讲评。</p>
+      {zhenti.length > 0 && (
+        <p className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[15px]">
+          <span className="text-muted-foreground">对照的真题拆解：</span>
+          {zhenti.map((z) => (
+            <Link key={z.href} href={z.href} className="text-prussian underline">
+              {z.label}
+            </Link>
+          ))}
+        </p>
+      )}
 
       <div className="mt-4 grid items-start gap-5 lg:grid-cols-2">
         <div className="rounded-xl border p-4">

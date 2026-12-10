@@ -113,7 +113,51 @@ function Rails() {
   );
 }
 
+/** 正方形 abcd（a 左下、b 右下、c 右上、d 左上），磁场垂直纸面向里，质子从 a 沿 ab 方向射入 */
+function Square() {
+  const s = 180,
+    x0 = 60,
+    y0 = 30;
+  const a = [x0, y0 + s],
+    b = [x0 + s, y0 + s],
+    c = [x0 + s, y0],
+    d = [x0, y0];
+  return (
+    <svg viewBox="0 0 300 250" className="h-auto w-full" role="img" aria-label="正方形 abcd 区域内有垂直纸面向里的匀强磁场，质子从 a 点沿 ab 方向射入">
+      <rect x={x0} y={y0} width={s} height={s} fill="var(--blue)" opacity={0.07} />
+      {Array.from({ length: 4 }, (_, i) =>
+        Array.from({ length: 4 }, (_, j) => (
+          <text key={`${i}-${j}`} x={x0 + 24 + i * 44} y={y0 + 30 + j * 44} fill="var(--blue)" fontSize={13} textAnchor="middle">
+            ×
+          </text>
+        )),
+      )}
+      <path d={`M${a} L${b} L${c} L${d} Z`} {...ink} />
+      <Arrow x1={a[0] - 46} y1={a[1]} x2={a[0] - 4} y2={a[1]} color="var(--red)" />
+      <text x={a[0] - 34} y={a[1] - 8} {...lab}>
+        v
+      </text>
+      <text x={a[0] - 8} y={a[1] + 18} {...lab}>
+        a
+      </text>
+      <text x={b[0] + 4} y={b[1] + 18} {...lab}>
+        b
+      </text>
+      <text x={c[0] + 6} y={c[1] - 4} {...lab}>
+        c
+      </text>
+      <text x={d[0] - 14} y={d[1] - 4} {...lab}>
+        d
+      </text>
+      <text x={c[0] + 10} y={(c[1] + b[1]) / 2} {...lab}>
+        B
+      </text>
+    </svg>
+  );
+}
+
 export const PHYS_FIGS: Record<string, () => React.ReactElement> = {
   "ph-eb": ElecMag,
   "ph-rails": Rails,
+  "ph-square": Square,
 };

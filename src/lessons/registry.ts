@@ -28,6 +28,18 @@ import Ial1A5Lesson from "./ial/1a-5";
 import Ial1A6Lesson from "./ial/1a-6";
 import Ial1A7Lesson from "./ial/1a-7";
 import Ial1A8Lesson from "./ial/1a-8";
+import Ial4A1Lesson from "./ial/4a-1";
+import Ial4A2Lesson from "./ial/4a-2";
+import Ial4A3Lesson from "./ial/4a-3";
+import Ial4A4Lesson from "./ial/4a-4";
+import Ial4A5Lesson from "./ial/4a-5";
+import Ial4A6Lesson from "./ial/4a-6";
+import Ial4BLesson from "./ial/4b";
+import CichangLesson from "./rjb/cichang";
+import DianlinLesson from "./rjb/dianlu";
+import DiannengLesson from "./rjb/dianneng";
+import DianshiLesson from "./rjb/dianshi";
+import JingdianLesson from "./rjb/jingdian";
 import JixienengLesson from "./rjb/jixieneng";
 import LiLesson from "./rjb/li";
 import NiudunLesson from "./rjb/niudun";
@@ -80,6 +92,31 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       description: "人教版必修第二册第八章：轨道上滑动的物块与动能、势能、内能条，机械能守恒与动能定理练习。",
       Component: JixienengLesson,
     },
+    jingdian: {
+      title: "静电场及其应用",
+      description: "人教版必修第三册第九章：拖动点电荷和试探电荷，看电场线、等势线，库仑定律与电场强度练习。",
+      Component: JingdianLesson,
+    },
+    dianshi: {
+      title: "静电场中的能量",
+      description: "人教版必修第三册第十章：示波管模拟，加速电压与偏转电压怎样决定电子打在荧光屏上的位置。",
+      Component: DianshiLesson,
+    },
+    dianlu: {
+      title: "电路及其应用",
+      description: "人教版必修第三册第十一章：自己接线的电路板，串联分压、并联分流，电阻定律与金属丝电阻。",
+      Component: DianlinLesson,
+    },
+    dianneng: {
+      title: "电能 能量守恒定律",
+      description: "人教版必修第三册第十二章：闭合电路欧姆定律，路端电压、输出功率与电源效率，U–I 图像。",
+      Component: DiannengLesson,
+    },
+    cichang: {
+      title: "电磁感应与电磁波初步",
+      description: "人教版必修第三册第十三章：磁铁插入、拔出线圈，看电流计偏转；磁通量与电磁波练习。",
+      Component: CichangLesson,
+    },
   },
   ial: {
     "1a-1": {
@@ -121,6 +158,41 @@ export const LESSONS: Record<string, Record<string, { title: string; description
       title: "1A.8 抛体运动",
       description: "Edexcel IAL Physics 1A.8 Projectiles：斜抛发射器，速度分解、最大高度与射程、互补角，英文练习。",
       Component: Ial1A8Lesson,
+    },
+    "4a-1": {
+      title: "4A.1 电流",
+      description: "Edexcel IAL Physics 4A.1 Electric current：可接线的电路板，电流 I = ΔQ/Δt，节点电流守恒，英文练习。",
+      Component: Ial4A1Lesson,
+    },
+    "4a-2": {
+      title: "4A.2 电能转移",
+      description: "Edexcel IAL Physics 4A.2 Electrical energy transfer：灯泡亮度与功率，V = W/Q，P = VI = I²R = V²/R。",
+      Component: Ial4A2Lesson,
+    },
+    "4a-3": {
+      title: "4A.3 I–V 特性",
+      description: "Edexcel IAL Physics 4A.3 Current and voltage relationships：电阻、灯丝、二极管的 I–V 曲线，记录读数描点。",
+      Component: Ial4A3Lesson,
+    },
+    "4a-4": {
+      title: "4A.4 电阻率",
+      description: "Edexcel IAL Physics 4A.4 Resistivity：改变导线长度、直径和材料，R–L 图斜率求电阻率。",
+      Component: Ial4A4Lesson,
+    },
+    "4a-5": {
+      title: "4A.5 导电与电阻",
+      description: "Edexcel IAL Physics 4A.5 Conduction and resistance：自由电子漂移动画，I = nAvq，导线变细时漂移速度变大。",
+      Component: Ial4A5Lesson,
+    },
+    "4a-6": {
+      title: "4A.6 半导体",
+      description: "Edexcel IAL Physics 4A.6 Semiconductors：热敏电阻、光敏电阻放进分压电路做传感器。",
+      Component: Ial4A6Lesson,
+    },
+    "4b": {
+      title: "4B 完整电路",
+      description: "Edexcel IAL Physics 4B Complete electrical circuits：自己接线的电路板，串并联、分压、e.m.f. 与内阻、功率。",
+      Component: Ial4BLesson,
     },
   },
   chem: {

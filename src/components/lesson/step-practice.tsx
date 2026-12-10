@@ -23,6 +23,16 @@ export type PracticePart<P> = {
   diagnose?: (a: number, p: P) => string | null | undefined;
 };
 
+const SUP: Record<string, string> = { "⁰": "0", "¹": "1", "²": "2", "³": "3", "⁴": "4", "⁵": "5", "⁶": "6", "⁷": "7", "⁸": "8", "⁹": "9", "⁻": "-" };
+
+/** Parse "2.5", "−3", "2e5", "2×10⁵", "2x10^-3", "2*10^5" into a number. */
+export function parseNumber(v: string) {
+  let s = v.replace(/[−–]/g, "-").replace(/\s/g, "");
+  s = s.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]/g, (c) => SUP[c]);
+  s = s.replace(/[×xX*]10\^?(-?\d+)/, "e$1");
+  return parseFloat(s.replace(/[^\d.\-eE]/g, ""));
+}
+
 export const near = (a: number, b: number, rel = 0.02, abs = 0.02) => Math.abs(a - b) <= Math.max(rel * Math.abs(b), abs);
 
 type PartState = { value: string; hints: number; status: "idle" | "ok" | "no" | "sol"; msg: React.ReactNode };
@@ -60,7 +70,7 @@ export function StepPractice<P>({
 
   function check(i: number) {
     const part = parts[i];
-    const a = parseFloat(st[i].value.replace(/[−–]/g, "-").replace(/[^\d.\-eE]/g, ""));
+    const a = parseNumber(st[i].value);
     if (!Number.isFinite(a)) return set(i, { status: "no", msg: "先填一个数。" });
     const want = part.answer(p);
     const ok = part.check ? part.check(a, want) : near(a, want);

@@ -126,6 +126,7 @@ import FuzhiLesson from "./bio/fuzhi";
 import BiaodaLesson from "./bio/biaoda";
 import TubianLesson from "./bio/tubian";
 import JinhuaLesson from "./bio/jinhua";
+import NeihuanjingLesson from "./bio/neihuanjing";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -709,6 +710,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    neihuanjing: {
+      title: "内环境：血浆、组织液与淋巴液",
+      description: "毛细血管处血浆、组织液、淋巴液之间的水分交换，营养不良、过敏、淋巴管阻塞等引起组织水肿的原因；内环境理化性质与稳态；物质运输穿膜层数。",
+      Component: NeihuanjingLesson,
+    },
     jinhua: {
       title: "自然选择下基因频率的变化",
       description: "用教材中的桦尺蛾例子逐年推算基因型频率与基因频率，改变选择强度和环境；进化的证据、自然选择、种群与物种、协同进化。",

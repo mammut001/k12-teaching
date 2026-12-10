@@ -127,6 +127,7 @@ import BiaodaLesson from "./bio/biaoda";
 import TubianLesson from "./bio/tubian";
 import JinhuaLesson from "./bio/jinhua";
 import NeihuanjingLesson from "./bio/neihuanjing";
+import ShenjingLesson from "./bio/shenjing";
 
 /** Every built lesson, keyed by course id and chapter slug (see lib/curriculum.ts). */
 export const LESSONS: Record<string, Record<string, { title: string; description: string; Component: ComponentType }>> = {
@@ -710,6 +711,11 @@ export const LESSONS: Record<string, Record<string, { title: string; description
     },
   },
   bio: {
+    shenjing: {
+      title: "兴奋的传导与传递：电表怎么偏转",
+      description: "刺激神经纤维或两个神经元，看兴奋传导、突触单向传递和电表偏转次数；记录动作电位，改变膜外 Na⁺ 浓度；用神经—肌肉标本算传导速度。",
+      Component: ShenjingLesson,
+    },
     neihuanjing: {
       title: "内环境：血浆、组织液与淋巴液",
       description: "毛细血管处血浆、组织液、淋巴液之间的水分交换，营养不良、过敏、淋巴管阻塞等引起组织水肿的原因；内环境理化性质与稳态；物质运输穿膜层数。",

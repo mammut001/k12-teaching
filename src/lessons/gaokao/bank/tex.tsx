@@ -30,6 +30,33 @@ function pieces(s: string) {
   return out;
 }
 
+/** Split a long inline `\ce{A + B = C + D}` at its top-level operators so the browser can wrap
+ *  between terms on narrow screens. Returns null when the source is not a single \ce{…}. */
+function ceTerms(src: string): string[] | null {
+  const m = /^\\ce\{([\s\S]*)\}$/.exec(src.trim());
+  if (!m) return null;
+  const inner = m[1];
+  const out: string[] = [];
+  let depth = 0;
+  let last = 0;
+  const op = /^ ((?:->|<=>|<->|=)(?:\[[^\]]*\]){0,2}|\+) /;
+  for (let i = 0; i < inner.length; i++) {
+    const c = inner[i];
+    if (c === "{" || c === "[" || c === "(") depth++;
+    else if (c === "}" || c === "]" || c === ")") depth--;
+    else if (c === " " && depth === 0) {
+      const hit = op.exec(inner.slice(i));
+      if (hit) {
+        out.push(inner.slice(last, i).trim(), hit[1]);
+        i += hit[0].length - 1;
+        last = i + 1;
+      }
+    }
+  }
+  out.push(inner.slice(last).trim());
+  return out.length > 1 && out.every((x) => x) ? out : null;
+}
+
 /** Plain text with $inline$ and $$display$$ maths; "\n" breaks the line, "____" is a blank to fill. */
 export function Tex({ children, className }: { children: string; className?: string }) {
   const parts = pieces(children);
@@ -51,6 +78,16 @@ export function Tex({ children, className }: { children: string; className?: str
               </React.Fragment>
             ))}
           </React.Fragment>
+        ) : p.t === "inline" && p.v.length > 28 && ceTerms(p.v) ? (
+          // long reaction equation: render term by term so it can wrap between terms
+          <span key={i}>
+            {ceTerms(p.v)!.map((term, j) => (
+              <React.Fragment key={j}>
+                {j > 0 && " "}
+                <span className="whitespace-nowrap" dangerouslySetInnerHTML={{ __html: render(`\\ce{${term}}`, false) }} />
+              </React.Fragment>
+            ))}
+          </span>
         ) : (
           <span
             key={i}

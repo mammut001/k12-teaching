@@ -6,7 +6,7 @@ import * as React from "react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
-import { answered, autoScore, EMPTY, examKey, REVIEW_KEY, selfScore, type Answer, type ExamState } from "./score";
+import { answered, autoScore, EMPTY, examKey, historyKey, REVIEW_KEY, selfScore, type Answer, type Attempt, type ExamState } from "./score";
 import { updateStored, useStored } from "./store";
 import { Tex } from "./tex";
 import { checkNum, objPoints, type Paper, type Question } from "./types";
@@ -264,6 +264,7 @@ function Report({
   full: number;
 }) {
   const [filter, setFilter] = React.useState<"lost" | "all">("lost");
+  const [history] = useStored<Attempt[]>(historyKey(paper.id), []);
   const [open, setOpen] = React.useState<Record<string, boolean>>({});
   const scoreOf = (q: Question) => (q.type === "解答" ? selfScore(q, st.ticks[q.id]) : autoScore(q, st.a[q.id], paper));
   const objQ = all.filter((q) => q.type !== "解答");
@@ -329,6 +330,8 @@ function Report({
                   for (const q of lost) if (next[q.id] !== "ok") next[q.id] = "bad";
                   return next;
                 });
+                // and remember this attempt's score
+                updateStored<Attempt[]>(historyKey(paper.id), [], (h) => [...h, { at: st.end ?? 0, got: total, full }].slice(-20));
                 restart();
               }}
             >
@@ -343,6 +346,22 @@ function Report({
           </div>
         </div>
       </div>
+
+      {history.length > 0 && (
+        <div className="mt-4 rounded-xl border p-4 text-[15px]">
+          <b>以前的成绩</b>
+          <ul className="mt-1 flex flex-wrap gap-x-5 gap-y-1 tabular-nums text-muted-foreground">
+            {history
+              .slice(-6)
+              .reverse()
+              .map((h, i) => (
+                <li key={i}>
+                  {new Date(h.at).getMonth() + 1} 月 {new Date(h.at).getDate()} 日：{fmt(h.got)} / {h.full}
+                </li>
+              ))}
+          </ul>
+        </div>
+      )}
 
       <h3 className="mt-8 text-xl font-bold">按考点看得分</h3>
       <p className="mt-1 text-[15px] text-muted-foreground">从得分率最低的考点排起；失分考点后面是对应的课，回去补最快。</p>

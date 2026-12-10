@@ -4,7 +4,7 @@ import Link from "next/link";
 
 import type { Bank } from "./index";
 import type { Mark } from "./practice";
-import { autoScore, bankKey, EMPTY, examKey, selfScore, type ExamState } from "./score";
+import { autoScore, bankKey, EMPTY, examKey, historyKey, selfScore, type Attempt, type ExamState } from "./score";
 import { useStoredMany } from "./store";
 import { objPoints, type Paper } from "./types";
 
@@ -17,6 +17,10 @@ export function MyProgress({ banks, papers }: { banks: Bank[]; papers: Paper[] }
   const exams = useStoredMany<ExamState>(
     papers.map((p) => examKey(p.id)),
     EMPTY,
+  );
+  const histories = useStoredMany<Attempt[]>(
+    papers.map((p) => historyKey(p.id)),
+    [],
   );
 
   const rows = [
@@ -38,6 +42,12 @@ export function MyProgress({ banks, papers }: { banks: Bank[]; papers: Paper[] }
       const full = qs.reduce((s, q) => s + objPoints(q, p.scheme), 0);
       let status = `满分 ${full}，还没考`;
       let frac = 0;
+      const past = histories[i];
+      if (past.length) {
+        const best = Math.max(...past.map((h) => h.got));
+        status = `考过 ${past.length} 次，最好 ${Number.isInteger(best) ? best : best.toFixed(1)} / ${full} 分`;
+        frac = best / full;
+      }
       if (st.start !== null && st.end === null) status = "正在作答（计时中）";
       if (st.end !== null) {
         const got = qs.reduce((s, q) => s + (q.type === "解答" ? selfScore(q, st.ticks[q.id]) : autoScore(q, st.a[q.id], p)), 0);

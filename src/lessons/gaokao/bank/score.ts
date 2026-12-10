@@ -36,3 +36,6 @@ export function selfScore(q: Question, ticks: boolean[][] | undefined) {
 export const bankKey = (id: string) => `gk-bank-${id}`;
 export const examKey = (id: string) => `gk-exam-${id}`;
 export const REVIEW_KEY = "gk-review";
+export const historyKey = (id: string) => `gk-history-${id}`;
+/** One finished attempt of a paper: when it was handed in and the final score. */
+export type Attempt = { at: number; got: number; full: number };

@@ -538,7 +538,7 @@ export const CHEM_BANK: Question[] = [
     ...base,
     id: "c20",
     type: "解答",
-    topic: "有机合成",
+    topic: "有机化学",
     level: 3,
     ref: "原创 · 题型参照新高考化学有机合成与推断题（官能团转化 + 信息迁移 + 同分异构体计数）",
     stem: t`以甲苯为原料合成肉桂酸苄酯 F 的路线如下：

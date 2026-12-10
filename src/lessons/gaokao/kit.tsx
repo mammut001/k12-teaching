@@ -153,3 +153,29 @@ export function Pitfalls({ items }: { items: React.ReactNode[] }) {
     </ul>
   );
 }
+
+/* ───────────── after a topic page: where to practise next ───────────── */
+
+export function KeepPracticing({ bank, topic }: { bank: "math" | "chem"; topic: string }) {
+  const links = [
+    { href: `/gaokao/tiku/${bank}#topic=${encodeURIComponent(topic)}`, t: `题库里的“${topic}”题`, d: "原创题，当场判分，每题有讲解。" },
+    { href: "/gaokao/zhenti", t: "真题拆解与仿题", d: "近年真题考了什么，以及照着同一题型写的仿题。" },
+    { href: "/gaokao/zujuan", t: "随机组卷", d: "只选这个考点，组一套限时小测。" },
+    { href: "/gaokao#moni", t: "整卷模拟", d: "放进整张试卷里，看看限时下还能不能做对。" },
+  ];
+  return (
+    <section className="border-t px-[max(5vw,16px)] py-[clamp(28px,4vw,56px)]">
+      <div className="mx-auto max-w-[1240px]">
+        <h2 className="text-[clamp(26px,3.4vw,36px)] font-bold">接着练</h2>
+        <div className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {links.map((l) => (
+            <Link key={l.href} href={l.href} className="group rounded-xl border p-4 hover:bg-muted">
+              <b className="text-prussian group-hover:underline">{l.t} →</b>
+              <p className="mt-1 text-[15px] text-muted-foreground">{l.d}</p>
+            </Link>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -8,7 +8,7 @@ import { LessonHeader } from "@/components/lesson/lesson-header";
 import { StepPractice, type PracticePart } from "@/components/lesson/step-practice";
 import { CHEM } from "@/lib/curriculum";
 
-import { ExamProblem, Ladder, Pitfalls, ScoreSteps, Sources, Tag } from "../../gaokao/kit";
+import { ExamProblem, Ladder, Pitfalls, ScoreSteps, Sources, Tag, KeepPracticing } from "../../gaokao/kit";
 import { sig } from "../_kit";
 import { GkYuanliSim } from "./sim";
 
@@ -198,6 +198,8 @@ export default function GkYuanli() {
           ]}
         />
       </Band>
+
+      <KeepPracticing bank="chem" topic="反应原理" />
 
       <ChapterMap course={CHEM} current="gk-yuanli" only={["hx-gk"]} title="化学高考大题专题" sub="每个专题：真题出处 → 三级台阶 → 互动图 → 按得分点批改 → 原创练习。" />
     </>

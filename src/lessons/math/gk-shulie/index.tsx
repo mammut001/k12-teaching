@@ -8,7 +8,7 @@ import { LessonHeader } from "@/components/lesson/lesson-header";
 import { StepPractice, type PracticePart } from "@/components/lesson/step-practice";
 import { MATH } from "@/lib/curriculum";
 
-import { ExamProblem, Ladder, Pitfalls, ScoreSteps, Sources, Tag } from "../../gaokao/kit";
+import { ExamProblem, Ladder, Pitfalls, ScoreSteps, Sources, Tag, KeepPracticing } from "../../gaokao/kit";
 import { fmt } from "../_kit";
 import { Cuowei, Gouzao } from "./sim";
 
@@ -203,6 +203,8 @@ export default function GkShulie() {
           ]}
         />
       </Band>
+
+      <KeepPracticing bank="math" topic="数列" />
 
       <ChapterMap course={MATH} current="gk-shulie" only={["sx-gk"]} title="高考大题专题" sub="每个专题：真题出处 → 三级台阶 → 互动图 → 按得分点批改 → 原创练习。" />
     </>

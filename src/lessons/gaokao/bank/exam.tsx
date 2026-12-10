@@ -98,9 +98,11 @@ export function MockExam({ paper }: { paper: Paper }) {
           <Button variant="fire" size="lg" onClick={() => setSt({ ...EMPTY, start: Date.now() })}>
             开始计时作答
           </Button>
-          <Button asChild variant="outline" size="lg">
-            <Link href={`/gaokao/moni/${paper.id}/print`}>打印纸质版</Link>
-          </Button>
+          {paper.id !== "custom" && (
+            <Button asChild variant="outline" size="lg">
+              <Link href={`/gaokao/moni/${paper.id}/print`}>打印纸质版</Link>
+            </Button>
+          )}
         </div>
       </div>
     );
@@ -308,9 +310,11 @@ function Report({
           <p>
             {objQ.some((q) => q.type === "填空") ? "选择、填空" : "选择题"} <b className="tabular-nums">{fmt(obj)}</b> / {objFull}（自动判分）
           </p>
-          <p>
-            {objQ.some((q) => q.type === "填空") ? "解答题" : "非选择题"} <b className="tabular-nums">{fmt(sub)}</b> / {subFull}（在下面每道题的评分标准里勾出你写到的步骤，分数自动累加）
-          </p>
+          {subFull > 0 && (
+            <p>
+              {objQ.some((q) => q.type === "填空") ? "解答题" : "非选择题"} <b className="tabular-nums">{fmt(sub)}</b> / {subFull}（在下面每道题的评分标准里勾出你写到的步骤，分数自动累加）
+            </p>
+          )}
           <div className="flex flex-wrap gap-2 pt-1">
             <Button
               variant="outline"

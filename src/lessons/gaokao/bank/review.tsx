@@ -5,6 +5,7 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 
+import { buildCustom, CUSTOM_KEY, type CustomSel } from "./custom";
 import type { Bank } from "./index";
 import { PracticeCard, type Mark } from "./practice";
 import { autoScore, bankKey, EMPTY, examKey, REVIEW_KEY, selfScore, type ExamState } from "./score";
@@ -14,7 +15,10 @@ import { objPoints, type Paper, type Question } from "./types";
 type Item = { q: Question; from: string; href: string; mark?: Mark; bankId?: string; lost?: string };
 
 /** 错题本：题库里做错、做了一半的题，加上模拟卷里失分的题，集中重做。 */
-export function MistakeBook({ banks, papers }: { banks: Bank[]; papers: Paper[] }) {
+export function MistakeBook({ banks, papers: fixed }: { banks: Bank[]; papers: Paper[] }) {
+  const [sel] = useStored<CustomSel>(CUSTOM_KEY, null);
+  const custom = buildCustom(banks, sel);
+  const papers = custom ? [...fixed, custom] : fixed;
   const bankMarks = useStoredMany<Record<string, Mark>>(
     banks.map((b) => bankKey(b.id)),
     {},

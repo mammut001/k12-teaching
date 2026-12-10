@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Band, BandTitle } from "@/components/lesson/band";
 import { Button } from "@/components/ui/button";
 import { BANKS, PAPERS, typeCount } from "@/lessons/gaokao/bank";
+import { MyProgress } from "@/lessons/gaokao/bank/progress";
 import { CHEM, MATH, RJB, type Course } from "@/lib/curriculum";
 
 export const metadata: Metadata = {
@@ -21,7 +22,7 @@ const STEPS = [
   {
     n: "2",
     t: "真题拆解",
-    d: "把 2026 年的解答题拆开：考了什么、说明了什么；再列出照着同一题型写的原创仿题，学完真题直接练。",
+    d: "把 2024–2026 年的重点题拆开：考了什么、说明了什么；再列出照着同一题型写的原创仿题，学完真题直接练。",
     href: "/gaokao/zhenti",
   },
   {
@@ -70,6 +71,20 @@ export default function GaokaoHub() {
         </ol>
       </Band>
 
+      <Band ruled>
+        <div className="flex flex-wrap items-end justify-between gap-3">
+          <div>
+            <BandTitle title="我的进度" sub="题库进度和模拟卷成绩只保存在这台设备的浏览器里，换设备不会同步。" />
+          </div>
+          <Button asChild variant="outline">
+            <Link href="/gaokao/cuoti">错题本</Link>
+          </Button>
+        </div>
+        <div className="mt-4">
+          <MyProgress banks={banks} papers={papers} />
+        </div>
+      </Band>
+
       <Band ruled id="moni" className="scroll-mt-14">
         <BandTitle title="模拟卷" sub="按新高考卷的题型、题量和分值命制，题目全部原创。可以中途离开，计时不停，回来接着做。" />
         <div className="mt-6 grid gap-5 md:grid-cols-2">
@@ -98,10 +113,17 @@ export default function GaokaoHub() {
 
       <Band ruled id="tiku" className="scroll-mt-14">
         <div className="flex flex-wrap items-end justify-between gap-3">
-          <BandTitle title="题库" sub="原创题，按考点、题型筛选，每题有讲解和易错点。做错的题和模拟卷里失分的题会自动收进错题本。" />
-          <Button asChild variant="outline">
-            <Link href="/gaokao/cuoti">打开错题本</Link>
-          </Button>
+          <div>
+            <BandTitle title="题库" sub="原创题，按考点、题型筛选，每题有讲解和易错点。做错的题和模拟卷里失分的题会自动收进错题本。" />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="outline">
+              <Link href="/gaokao/zujuan">随机组卷</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/gaokao/cuoti">打开错题本</Link>
+            </Button>
+          </div>
         </div>
         <div className="mt-6 grid gap-5 md:grid-cols-2">
           {banks.map((b) => {

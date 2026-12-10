@@ -114,3 +114,8 @@ export function updateStored<T>(key: string, fallback: T, fn: (prev: T) => T) {
   }
   write(key, JSON.stringify(fn(prev)));
 }
+
+/** Remove a stored value. */
+export function removeStored(key: string) {
+  write(key, null);
+}

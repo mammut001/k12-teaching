@@ -6,8 +6,10 @@ import { Band } from "@/components/lesson/band";
 import { LessonHeader } from "@/components/lesson/lesson-header";
 import { BANKS, relatedInPapers, typeCount } from "@/lessons/gaokao/bank";
 import { QuestionBank } from "@/lessons/gaokao/bank/practice";
+import { checkBankIds } from "@/lib/known-routes.check";
 
 export function generateStaticParams() {
+  checkBankIds(Object.keys(BANKS));
   return Object.keys(BANKS).map((subject) => ({ subject }));
 }
 

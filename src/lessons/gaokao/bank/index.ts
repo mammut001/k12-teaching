@@ -15,6 +15,10 @@ import { CHEM_PAPER_6 } from "./chem-paper-6";
 import { GEO_BANK } from "./geography";
 import { GEO_PAPER_1 } from "./geo-paper-1";
 import { GEO_PAPER_2 } from "./geo-paper-2";
+import { GEO_PAPER_3 } from "./geo-paper-3";
+import { GEO_PAPER_4 } from "./geo-paper-4";
+import { GEO_PAPER_5 } from "./geo-paper-5";
+import { GEO_PAPER_6 } from "./geo-paper-6";
 import { MATH_BANK } from "./math";
 import { MATH_PAPER_1 } from "./math-paper-1";
 import { MATH_PAPER_2 } from "./math-paper-2";
@@ -25,6 +29,10 @@ import { MATH_PAPER_6 } from "./math-paper-6";
 import { PHYSICS_BANK } from "./physics";
 import { PHYSICS_PAPER_1 } from "./physics-paper-1";
 import { PHYSICS_PAPER_2 } from "./physics-paper-2";
+import { PHYSICS_PAPER_3 } from "./physics-paper-3";
+import { PHYSICS_PAPER_4 } from "./physics-paper-4";
+import { PHYSICS_PAPER_5 } from "./physics-paper-5";
+import { PHYSICS_PAPER_6 } from "./physics-paper-6";
 import type { Paper, Question, Subject } from "./types";
 
 const ORDER = { 单选: 0, 多选: 1, 填空: 2, 解答: 3 } as const;
@@ -86,6 +94,10 @@ export const PAPERS: Record<string, Paper> = {
   [CHEM_PAPER_6.id]: CHEM_PAPER_6,
   [PHYSICS_PAPER_1.id]: PHYSICS_PAPER_1,
   [PHYSICS_PAPER_2.id]: PHYSICS_PAPER_2,
+  [PHYSICS_PAPER_3.id]: PHYSICS_PAPER_3,
+  [PHYSICS_PAPER_4.id]: PHYSICS_PAPER_4,
+  [PHYSICS_PAPER_5.id]: PHYSICS_PAPER_5,
+  [PHYSICS_PAPER_6.id]: PHYSICS_PAPER_6,
   [BIO_PAPER_1.id]: BIO_PAPER_1,
   [BIO_PAPER_2.id]: BIO_PAPER_2,
   [BIO_PAPER_3.id]: BIO_PAPER_3,
@@ -94,6 +106,10 @@ export const PAPERS: Record<string, Paper> = {
   [BIO_PAPER_6.id]: BIO_PAPER_6,
   [GEO_PAPER_1.id]: GEO_PAPER_1,
   [GEO_PAPER_2.id]: GEO_PAPER_2,
+  [GEO_PAPER_3.id]: GEO_PAPER_3,
+  [GEO_PAPER_4.id]: GEO_PAPER_4,
+  [GEO_PAPER_5.id]: GEO_PAPER_5,
+  [GEO_PAPER_6.id]: GEO_PAPER_6,
 };
 
 export const typeCount = (qs: Question[]) => {

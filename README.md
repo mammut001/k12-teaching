@@ -48,6 +48,8 @@ src/
 2. 在 `src/lessons/registry.ts` 注册。
 3. 在 `src/lib/curriculum.ts` 对应章节加上 `slug`，目录页会自动标成“可以学”并加链接。
 
+`src/proxy.ts` 按 `curriculum.ts` 里的 `slug` 判断课程网址是否存在，没有 `slug` 的课会返回 404（构建时会报错提醒）。
+
 ## 高考专区（/gaokao）
 
 | 路由 | 文件 | 内容 |
@@ -79,6 +81,8 @@ src/
 - 讲解里写“易错：……”的句子会自动进入易错点清单和该卷讲评页的“本卷易错点”。
 
 **加一个题库**：新建 `<学科>.ts` 导出 `Question[]`，在 `BANKS` 里加一项（`id` 就是网址里的 `/gaokao/tiku/<id>`）。**加一张模拟卷**：写一个 `Paper`（`scheme` 里设单选、多选、填空每题分值，解答题分值由各问 `pts` 相加），在 `PAPERS` 里注册。
+
+加题库或模拟卷后，把它的 `id` 也加进 `src/lib/known-routes.ts` 的 `BANK_IDS` 或 `PAPER_IDS`；新增 `src/app` 或 `src/app/gaokao` 下的页面文件夹时，同样加进 `STATIC_TOP` 或 `GAOKAO_STATIC`。漏加时 `npm run build` 会报错并指出要加什么。这张表给 `src/proxy.ts` 用：不存在的课程、题库、模拟卷网址在渲染前就返回真正的 404（开启 Cache Components 后，页面里的 `notFound()` 只能在已发出 200 之后渲染“找不到”）。
 
 出题规矩：
 

@@ -8,8 +8,10 @@ import { LessonHeader } from "@/components/lesson/lesson-header";
 import { PAPERS } from "@/lessons/gaokao/bank";
 import { MockExam } from "@/lessons/gaokao/bank/exam";
 import { zhentiFor } from "@/lessons/gaokao/bank/zhenti";
+import { checkPaperIds } from "@/lib/known-routes.check";
 
 export function generateStaticParams() {
+  checkPaperIds(Object.keys(PAPERS));
   return Object.keys(PAPERS).map((paper) => ({ paper }));
 }
 

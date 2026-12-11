@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { checkLessons, checkStaticFolders } from "@/lib/known-routes.check";
 import { LESSONS } from "@/lessons/registry";
 
 export function generateStaticParams() {
+  checkLessons(LESSONS);
+  checkStaticFolders();
   return Object.entries(LESSONS).flatMap(([course, ls]) => Object.keys(ls).map((lesson) => ({ course, lesson })));
 }
 

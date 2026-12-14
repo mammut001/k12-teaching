@@ -6,39 +6,15 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import { MockExam } from "./exam";
+import { buildCustom, CUSTOM_ID, ORDER, type CustomSel } from "./custom-paper";
 import type { Bank } from "./index";
 import { examKey } from "./score";
+import { parseShare, PER, sameSel, sharePath, type ShareParse } from "./share";
 import { removeStored, useStored } from "./store";
-import type { Paper, QType, Question } from "./types";
+import type { QType } from "./types";
 
-export type CustomSel = { bank: string; ids: string[]; minutes: number } | null;
 export const CUSTOM_KEY = "gk-custom";
-export const CUSTOM_ID = "custom";
-
-const PER: Record<QType, number> = { 单选: 2.5, 多选: 4, 填空: 4, 解答: 14 };
-const SCHEME = { 数学: { single: 5, multi: 6, blank: 5 }, 化学: { single: 3, multi: 6, blank: 3 }, 物理: { single: 4, multi: 6, blank: 4 }, 生物: { single: 2, multi: 4, blank: 3 }, 地理: { single: 3, multi: 4, blank: 3 } } as const;
-const ORDER: QType[] = ["单选", "多选", "填空", "解答"];
-const SECTION: Record<QType, string> = { 单选: "单项选择题", 多选: "多项选择题", 填空: "填空题", 解答: "解答题" };
-const CN = ["一", "二", "三", "四"];
-
-/** Turn a stored selection back into a paper (shared with the 错题本). */
-export function buildCustom(banks: Bank[], sel: CustomSel): Paper | null {
-  if (!sel) return null;
-  const bank = banks.find((b) => b.id === sel.bank);
-  if (!bank) return null;
-  const qs = sel.ids.map((id) => bank.qs.find((q) => q.id === id)).filter((q): q is Question => !!q);
-  if (!qs.length) return null;
-  const types = ORDER.filter((t) => qs.some((q) => q.type === t));
-  return {
-    id: CUSTOM_ID,
-    subject: bank.subject,
-    title: `随机组卷 · ${bank.subject} ${qs.length} 题`,
-    minutes: sel.minutes,
-    format: `从${bank.title}中按你选的考点和题量随机抽题组成，题目全部原创。`,
-    scheme: SCHEME[bank.subject],
-    sections: types.map((t, i) => ({ title: `${CN[i]}、${SECTION[t]}`, note: `共 ${qs.filter((q) => q.type === t).length} 题。`, qs: qs.filter((q) => q.type === t) })),
-  };
-}
+export { buildCustom, CUSTOM_ID, type CustomSel } from "./custom-paper";
 
 function shuffle<T>(xs: T[]) {
   const a = [...xs];
@@ -47,6 +23,93 @@ function shuffle<T>(xs: T[]) {
     [a[i], a[j]] = [a[j], a[i]];
   }
   return a;
+}
+
+/* The address's query string. Read in the browser only (the page itself is static); changes
+   made with history.replaceState are announced with SEARCH_EVT. */
+const SEARCH_EVT = "gk-search";
+function subscribeSearch(cb: () => void) {
+  window.addEventListener("popstate", cb);
+  window.addEventListener(SEARCH_EVT, cb);
+  return () => {
+    window.removeEventListener("popstate", cb);
+    window.removeEventListener(SEARCH_EVT, cb);
+  };
+}
+function useSearch() {
+  return React.useSyncExternalStore(
+    subscribeSearch,
+    () => window.location.search,
+    () => "",
+  );
+}
+/** Drop ?bank=…&ids=… from the address (after leaving a shared set). */
+function clearSearch() {
+  if (!window.location.search) return;
+  window.history.replaceState(window.history.state, "", window.location.pathname);
+  window.dispatchEvent(new Event(SEARCH_EVT));
+}
+
+/** Copy-the-link box shown with a generated set. */
+function ShareBox({ sel }: { sel: NonNullable<CustomSel> }) {
+  const [copied, setCopied] = React.useState<"" | "ok" | "manual">("");
+  const path = sharePath(sel);
+  const [href, setHref] = React.useState(path);
+  const copy = async () => {
+    const full = `${window.location.origin}${path}`;
+    setHref(full);
+    try {
+      await navigator.clipboard.writeText(full);
+      setCopied("ok");
+    } catch {
+      setCopied("manual");
+    }
+  };
+  return (
+    <div className="mb-4 rounded-lg border bg-panel p-3.5 text-[15px]">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="outline" size="sm" onClick={copy}>
+          复制分享链接
+        </Button>
+        <span className="text-sm text-muted-foreground">
+          {copied === "ok"
+            ? "已复制。发到班级群里，大家打开就是同一套题、同样的顺序和限时。"
+            : "老师可以把链接发到班级群：全班打开同一个链接，做的是同一套题。不用注册，记录只存在各自的浏览器里。"}
+        </span>
+      </div>
+      {copied === "manual" && (
+        <input
+          readOnly
+          value={href}
+          aria-label="分享链接"
+          onFocus={(e) => e.currentTarget.select()}
+          className="mt-2 h-9 w-full rounded-md border bg-background px-2 text-sm"
+        />
+      )}
+    </div>
+  );
+}
+
+/** What someone sees when they open a link a teacher shared. */
+function SharedIntro({ share, hasOwn, onStart, onSkip }: { share: Extract<ShareParse, { ok: true }>; hasOwn: boolean; onStart: () => void; onSkip: () => void }) {
+  return (
+    <div className="grid gap-3 rounded-xl border p-5 sm:p-6">
+      <h2 className="text-2xl font-bold">别人分享给你的一套题</h2>
+      <p className="text-[16px]">
+        {share.bankTitle} {share.sel.ids.length} 题，限时 {share.sel.minutes} 分钟。打开同一个链接的人做的是同一套题、同样的顺序。
+      </p>
+      {share.dropped > 0 && <p className="text-sm text-carmine">链接里有 {share.dropped} 道题已经不在题库里（或重复），已跳过。</p>}
+      {hasOwn && <p className="text-sm text-muted-foreground">开始后会替换你之前自己组的那套题。</p>}
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="fire" size="lg" onClick={onStart}>
+          做这套题
+        </Button>
+        <Button variant="ghost" size="lg" onClick={onSkip}>
+          不做这套，自己组卷
+        </Button>
+      </div>
+    </div>
+  );
 }
 
 function Pill({ on, onClick, children }: { on: boolean; onClick: () => void; children: React.ReactNode }) {
@@ -64,9 +127,24 @@ export function CustomTest({ banks }: { banks: Bank[] }) {
   const topics = React.useMemo(() => Array.from(new Set(bank.qs.map((q) => q.topic))), [bank]);
   const [picked, setPicked] = React.useState<string[]>([]);
   const [counts, setCounts] = React.useState<Record<QType, number>>({ 单选: 6, 多选: 2, 填空: 2, 解答: 0 });
+  const share = parseShare(useSearch(), banks);
   const paper = buildCustom(banks, sel);
 
-  if (paper) {
+  if (share?.ok && !sameSel(sel, share.sel)) {
+    return (
+      <SharedIntro
+        share={share}
+        hasOwn={!!paper}
+        onStart={() => {
+          removeStored(examKey(CUSTOM_ID));
+          setSel(share.sel);
+        }}
+        onSkip={clearSearch}
+      />
+    );
+  }
+
+  if (paper && sel) {
     return (
       <div>
         <div className="mb-4 flex flex-wrap items-center gap-3">
@@ -76,12 +154,14 @@ export function CustomTest({ banks }: { banks: Bank[] }) {
             onClick={() => {
               removeStored(examKey(CUSTOM_ID));
               setSel(null);
+              clearSearch();
             }}
           >
             换一套，重新组卷
           </Button>
           <span className="text-sm text-muted-foreground">做错的题会进入错题本。</span>
         </div>
+        <ShareBox key={sharePath(sel)} sel={sel} />
         <MockExam paper={paper} />
       </div>
     );
@@ -101,6 +181,11 @@ export function CustomTest({ banks }: { banks: Bank[] }) {
 
   return (
     <div className="grid gap-5 rounded-xl border p-5 sm:p-6">
+      {share && !share.ok && (
+        <p className="rounded-md border border-carmine/40 bg-carmine/10 px-3 py-2 text-[15px]">
+          这个分享链接打不开：{share.error}。可以请发链接的人重新复制一次，或者在下面自己组一套。
+        </p>
+      )}
       <div>
         <p className="mb-2 text-sm font-semibold">学科</p>
         <div className="flex flex-wrap gap-1.5">

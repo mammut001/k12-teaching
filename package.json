@@ -7,9 +7,13 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "stats": "tsx scripts/stats.ts",
+    "check:titles": "tsx scripts/check-titles.ts",
+    "check:hosts": "tsx scripts/check-hosts.ts",
     "check:integrity": "tsx scripts/check-question-integrity.ts",
     "check:integrity:fixtures": "tsx scripts/question-integrity-fixtures.ts",
-    "check:diagnostic": "tsx scripts/diagnostic-check.ts"
+    "check:diagnostic": "tsx scripts/diagnostic-check.ts",
+    "check:share": "tsx scripts/check-share-links.ts"
   },
   "dependencies": {
     "@radix-ui/react-slider": "^1.6.4",

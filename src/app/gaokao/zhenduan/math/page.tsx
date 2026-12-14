@@ -5,12 +5,9 @@ import { Band } from "@/components/lesson/band";
 import { LessonHeader } from "@/components/lesson/lesson-header";
 import { Diagnostic } from "@/lessons/gaokao/zhenduan/diagnostic";
 import { ADVICE, DIAG_MINUTES, DIAG_PAPER } from "@/lessons/gaokao/zhenduan/math";
+import { metadataFor } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "高考数学摸底 · 25 分钟找出薄弱板块",
-  description:
-    "25 分钟、15 道题的高考数学摸底，覆盖函数与导数、三角函数与解三角形、数列、立体几何、圆锥曲线、概率统计六个板块。交卷后按板块排出得分率，给出该补的课、该练的题。",
-};
+export const metadata: Metadata = metadataFor("/gaokao/zhenduan/math");
 
 export default function MathDiagnosticPage() {
   const n = DIAG_PAPER.sections.reduce((s, x) => s + x.qs.length, 0);

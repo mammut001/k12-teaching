@@ -123,11 +123,11 @@ export function MockExam({ paper, pages = paper.id !== "custom" }: { paper: Pape
   return (
     <div>
       <div className="sticky top-14 z-20 -mx-[max(5vw,16px)] border-b bg-background/95 px-[max(5vw,16px)] py-2.5 backdrop-blur">
-        <div className="flex items-center gap-x-3 sm:gap-x-4">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-x-4">
           <span className={cn("font-mono text-lg font-bold tabular-nums sm:text-xl", left < 10 * 60_000 && "text-carmine")} aria-label="剩余时间">
             {now ? mmss(left) : "--:--"}
           </span>
-          <span className="text-sm whitespace-nowrap text-muted-foreground tabular-nums">
+          <span className="text-sm text-muted-foreground tabular-nums">
             已答 {all.length - unanswered}/{all.length}
           </span>
           <Button variant="outline" size="sm" className="h-9 px-3" aria-expanded={sheet} onClick={() => setSheet((x) => !x)}>
@@ -178,7 +178,7 @@ export function MockExam({ paper, pages = paper.id !== "custom" }: { paper: Pape
               const flagged = st.flag.includes(q.id);
               return (
                 <article key={q.id} id={q.id} className="scroll-mt-32 rounded-xl border p-4 sm:p-5">
-                  <div className="flex items-center justify-between gap-2 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                     <span>
                       <b className="text-base">{no(q)}.</b>
                       <span className="ml-2 text-muted-foreground">
@@ -210,7 +210,7 @@ export function MockExam({ paper, pages = paper.id !== "custom" }: { paper: Pape
                       onChange={(e) => setAnswer(q, e.target.value)}
                       placeholder="答案"
                       aria-label={`第 ${no(q)} 题答案`}
-                      className="mt-3 h-11 w-56 rounded-md border bg-background px-3 text-[16px]"
+                      className="mt-3 h-11 w-full max-w-56 min-w-0 rounded-md border bg-background px-3 text-[16px]"
                     />
                   )}
                   {q.type === "解答" && (
@@ -232,7 +232,7 @@ export function MockExam({ paper, pages = paper.id !== "custom" }: { paper: Pape
                               }}
                               placeholder={p.ansLabel ? `${p.ansLabel} =（过程写在草稿纸上）` : "最终结果（过程写在草稿纸上）"}
                               aria-label={`第 ${no(q)} 题第 ${i + 1} 问结果`}
-                              className="mt-1.5 h-10 w-64 max-w-full rounded-md border bg-background px-3"
+                              className="mt-1.5 h-10 w-full max-w-64 min-w-0 rounded-md border bg-background px-3"
                             />
                           )}
                         </div>

@@ -4,11 +4,9 @@ import { Band } from "@/components/lesson/band";
 import { LessonHeader } from "@/components/lesson/lesson-header";
 import { PHASES } from "@/lessons/gaokao/luxian";
 import { Timeline } from "@/lessons/gaokao/luxian-view";
+import { metadataFor } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "2027 高考复习路线：一轮补漏、二轮专题、三轮整卷",
-  description: "从现在到 2027 年 6 月 7 日高考的复习节奏：一轮补漏到 2 月底，二轮专题 3 到 4 月，三轮整卷 5 月到考前，每个阶段在本站具体做什么。",
-};
+export const metadata: Metadata = metadataFor("/gaokao/luxian");
 
 export default function RoutePage() {
   return (

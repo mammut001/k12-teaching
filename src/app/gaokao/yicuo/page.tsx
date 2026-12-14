@@ -5,11 +5,9 @@ import { Band, BandTitle } from "@/components/lesson/band";
 import { LessonHeader } from "@/components/lesson/lesson-header";
 import { BANKS, PAPERS } from "@/lessons/gaokao/bank";
 import { Tex } from "@/lessons/gaokao/bank/tex";
+import { metadataFor } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "易错点清单",
-  description: "从题库和模拟卷的讲解里汇总的易错点，按学科和考点排好，每条都能点回原题。",
-};
+export const metadata: Metadata = metadataFor("/gaokao/yicuo");
 
 type Item = { text: string; href: string; from: string };
 

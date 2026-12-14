@@ -10,6 +10,7 @@ import { assertShippedQuestions } from "@/lessons/gaokao/bank/check-integrity";
 import { MockExam } from "@/lessons/gaokao/bank/exam";
 import { zhentiFor } from "@/lessons/gaokao/bank/zhenti";
 import { checkPaperIds } from "@/lib/known-routes.check";
+import { asMetadata, pageHead } from "@/lib/page-meta";
 
 export function generateStaticParams() {
   checkPaperIds(Object.keys(PAPERS));
@@ -18,9 +19,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/gaokao/moni/[paper]">): Promise<Metadata> {
-  const { paper } = await params;
-  const p = PAPERS[paper];
-  return p ? { title: p.title, description: p.format } : {};
+  const head = pageHead(`/gaokao/moni/${(await params).paper}`);
+  return head ? asMetadata(head) : {};
 }
 
 export default async function PaperPage({ params }: PageProps<"/gaokao/moni/[paper]">) {

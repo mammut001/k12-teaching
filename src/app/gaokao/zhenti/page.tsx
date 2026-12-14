@@ -7,11 +7,9 @@ import { Tex } from "@/lessons/gaokao/bank/tex";
 import { BANKS, PAPERS } from "@/lessons/gaokao/bank";
 import { METHOD, ZHENTI } from "@/lessons/gaokao/bank/zhenti";
 import { Tag } from "@/lessons/gaokao/kit";
+import { metadataFor } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "真题拆解与仿题",
-  description: "把 2024–2026 年高考数学、物理、化学、生物和地理的重点题拆开：考了什么、说明了什么，再照着题型写原创仿题。",
-};
+export const metadata: Metadata = metadataFor("/gaokao/zhenti");
 
 /** “题库 22：xxx” labels are written by hand; show the question's real number in its bank instead. */
 function linkLabel(href: string, label: string) {

@@ -126,7 +126,7 @@ export function StepPractice<P>({
                     inputMode="decimal"
                     autoComplete="off"
                     aria-label={`第 ${labels[i]} 问的答案`}
-                    className="w-[7.5em] rounded-md border bg-background px-2.5 py-2 text-base tabular-nums"
+                    className="w-[7.5em] max-w-full min-w-0 rounded-md border bg-background px-2.5 py-2 text-base tabular-nums"
                   />
                   <span className="min-w-[3em] text-muted-foreground">{part.unit}</span>
                   <Button size="default" onClick={() => check(i)}>

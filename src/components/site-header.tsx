@@ -2,6 +2,36 @@ import Link from "next/link";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 
+const NAV = [
+  { href: "/rjb", label: "物理" },
+  { href: "/ial", label: "IAL" },
+  { href: "/chem", label: "化学" },
+  { href: "/math", label: "数学" },
+  { href: "/bio", label: "生物" },
+  { href: "/geo", label: "地理" },
+  { href: "/gaokao", label: "高考" },
+] as const;
+
+function NavLinks({ stacked }: { stacked?: boolean }) {
+  return (
+    <>
+      {NAV.map((item) => (
+        <Link
+          key={item.href}
+          href={item.href}
+          className={
+            stacked
+              ? `block rounded-md px-3 py-2 hover:bg-muted ${item.href === "/gaokao" ? "font-semibold text-carmine" : ""}`
+              : `rounded-md px-2.5 py-2 hover:bg-muted lg:px-3 ${item.href === "/gaokao" ? "font-semibold text-carmine" : ""}`
+          }
+        >
+          {item.label}
+        </Link>
+      ))}
+    </>
+  );
+}
+
 export function SiteHeader() {
   return (
     <header className="sticky top-0 z-30 border-b print:hidden bg-background/90 px-[max(5vw,16px)] backdrop-blur supports-[backdrop-filter]:bg-background/75">
@@ -14,30 +44,20 @@ export function SiteHeader() {
           </svg>
           <span className="hidden min-[520px]:inline">K12 互动讲义</span>
         </Link>
-        <nav className="ml-auto flex items-center gap-0.5 whitespace-nowrap text-sm sm:gap-1">
-          <Link href="/rjb" className="rounded-md px-2.5 py-2 hover:bg-muted sm:px-3">
-            物理
-          </Link>
-          <Link href="/ial" className="rounded-md px-2.5 py-2 hover:bg-muted sm:px-3">
-            IAL
-          </Link>
-          <Link href="/chem" className="rounded-md px-2.5 py-2 hover:bg-muted sm:px-3">
-            化学
-          </Link>
-          <Link href="/math" className="rounded-md px-2.5 py-2 hover:bg-muted sm:px-3">
-            数学
-          </Link>
-          <Link href="/bio" className="rounded-md px-2.5 py-2 hover:bg-muted sm:px-3">
-            生物
-          </Link>
-          <Link href="/geo" className="rounded-md px-2.5 py-2 hover:bg-muted sm:px-3">
-            地理
-          </Link>
-          <Link href="/gaokao" className="rounded-md px-2.5 py-2 font-semibold text-carmine hover:bg-muted sm:px-3">
-            高考
-          </Link>
-          <ThemeToggle />
+        <nav className="ml-auto hidden items-center gap-1 whitespace-nowrap text-sm lg:flex">
+          <NavLinks />
         </nav>
+        <div className="ml-auto flex items-center gap-1 lg:ml-0">
+          <details className="relative lg:hidden">
+            <summary className="cursor-pointer list-none rounded-md px-3 py-2 text-sm hover:bg-muted [&::-webkit-details-marker]:hidden">
+              菜单
+            </summary>
+            <nav className="absolute right-0 z-40 mt-1 w-36 rounded-md border bg-background p-1 text-sm shadow-md">
+              <NavLinks stacked />
+            </nav>
+          </details>
+          <ThemeToggle />
+        </div>
       </div>
     </header>
   );

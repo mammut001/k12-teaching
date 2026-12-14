@@ -202,7 +202,7 @@ const blank: Question[] = [
     ref: "原创 · 模拟卷三第 12 题 · 题型：二项式中两个字母的项的系数",
     stem: t`$(x-2y)^5$ 的展开式中 $x^2y^3$ 的系数为 ____。`,
     ans: -80,
-    ansText: t`$-80$`,
+    ansText: "-80",
     explain: [t`通项 $\mathrm C_5^kx^{5-k}(-2y)^k$，取 $k=3$：$\mathrm C_5^3(-2)^3=10\times(-8)=-80$。`],
     lesson: L("jishu", "计数原理"),
   },
@@ -231,7 +231,7 @@ const blank: Question[] = [
     ref: "原创 · 模拟卷三第 14 题 · 题型：“1 的代换”与基本不等式",
     stem: t`已知正实数 $a,b$ 满足 $a+2b=1$，则 $\dfrac1a+\dfrac1b$ 的最小值为 ____。`,
     ans: 3 + 2 * Math.sqrt(2),
-    ansText: t`$3+2\sqrt2$`,
+    ansText: "3+2√2",
     explain: [
       t`$\dfrac1a+\dfrac1b=\left(\dfrac1a+\dfrac1b\right)(a+2b)=3+\dfrac{2b}a+\dfrac ab\ge3+2\sqrt2$。`,
       t`当且仅当 $\dfrac{2b}a=\dfrac ab$，即 $a=\sqrt2b$ 时取等号（此时 $b=\dfrac{2-\sqrt2}2$）。`,

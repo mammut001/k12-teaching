@@ -236,7 +236,7 @@ const blank: Question[] = [
     ref: "原创 · 模拟卷一第 13 题 · 题型：抛物线焦半径",
     stem: t`已知抛物线 $y^2=8x$ 的焦点为 $F$，点 $P$ 在抛物线上且 $|PF|=6$，$O$ 为坐标原点，则 $\triangle OPF$ 的面积为 ____。`,
     ans: 4 * Math.sqrt(2),
-    ansText: t`$4\sqrt2$`,
+    ansText: "4√2",
     explain: [
       t`$2p=8$，$p=4$，$F(2,0)$。焦半径 $|PF|=x_P+\dfrac p2=x_P+2=6$，$x_P=4$。`,
       t`$y_P^2=32$，$|y_P|=4\sqrt2$。`,
@@ -253,7 +253,7 @@ const blank: Question[] = [
     ref: "原创 · 模拟卷一第 14 题 · 题型：取倒数构造等差数列 + 裂项相消",
     stem: t`已知数列 $\{a_n\}$ 满足 $a_1=1$，$a_{n+1}=\dfrac{a_n}{1+2a_n}$，则 $a_1a_2+a_2a_3+\cdots+a_{20}a_{21}=$ ____。`,
     ans: 20 / 41,
-    ansText: t`$\dfrac{20}{41}$`,
+    ansText: "20/41",
     explain: [
       t`取倒数：$\dfrac1{a_{n+1}}=\dfrac1{a_n}+2$，$\left\{\dfrac1{a_n}\right\}$ 是首项 1、公差 2 的等差数列，$a_n=\dfrac1{2n-1}$。`,
       t`$a_na_{n+1}=\dfrac1{(2n-1)(2n+1)}=\dfrac12\left(\dfrac1{2n-1}-\dfrac1{2n+1}\right)$。`,

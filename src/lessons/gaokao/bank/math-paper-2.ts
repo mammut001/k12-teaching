@@ -246,7 +246,7 @@ const blank: Question[] = [
     ref: "原创 · 模拟卷二第 14 题 · 题型：分离参数求恒成立问题",
     stem: t`若不等式 $e^x\ge kx$ 对任意 $x>0$ 恒成立，则实数 $k$ 的最大值为 ____。（可输入 e）`,
     ans: Math.E,
-    ansText: t`$e$`,
+    ansText: "e",
     explain: [
       t`分离参数：$k\le\dfrac{e^x}x$ 对 $x>0$ 恒成立，$k\le\left(\dfrac{e^x}x\right)_{\min}$。`,
       t`令 $g(x)=\dfrac{e^x}x$，$g'(x)=\dfrac{e^x(x-1)}{x^2}$，在 $(0,1)$ 递减、$(1,+\infty)$ 递增，最小值 $g(1)=e$。`,

@@ -233,7 +233,7 @@ const blank: Question[] = [
     ref: "原创 · 模拟卷五第 13 题 · 题型：相互独立事件与条件概率",
     stem: t`甲、乙两人各射击一次，命中的概率分别为 0.8 和 0.6，且相互独立。已知至少有一人命中，则甲命中的概率为 ____。`,
     ans: 20 / 23,
-    ansText: t`$\dfrac{20}{23}$`,
+    ansText: "20/23",
     explain: [
       t`$P(\text{至少一人命中})=1-0.2\times0.4=0.92$。`,
       t`“甲命中”包含在“至少一人命中”里，所以 $P=\dfrac{P(\text{甲命中})}{0.92}=\dfrac{0.8}{0.92}=\dfrac{20}{23}$。`,
@@ -250,7 +250,7 @@ const blank: Question[] = [
     ref: "原创 · 模拟卷五第 14 题 · 题型：正弦型函数在区间上的零点个数求 ω",
     stem: t`已知函数 $f(x)=\sin\left(\omega x+\dfrac\pi3\right)\ (\omega>0)$ 在区间 $(0,\pi)$ 上恰有两个零点，则 $\omega$ 的最大值为 ____。`,
     ans: 8 / 3,
-    ansText: t`$\dfrac83$`,
+    ansText: "8/3",
     explain: [
       t`整体代换：$x\in(0,\pi)$ 时，$u=\omega x+\dfrac\pi3\in\left(\dfrac\pi3,\omega\pi+\dfrac\pi3\right)$。`,
       t`$\sin u=0$ 在 $u>\dfrac\pi3$ 的根依次为 $\pi,2\pi,3\pi,\dots$。恰有两个零点 ⇔ 区间包含 $\pi,2\pi$ 而不包含 $3\pi$：$2\pi<\omega\pi+\dfrac\pi3\le3\pi$。`,

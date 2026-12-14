@@ -89,6 +89,7 @@ src/
 1. 真题只标出处和考点，不转载原文；`kind` 只用“原创”或“改编”，`ref` 写清楚参照的是哪类题型、哪年哪卷的哪个位置。
 2. 每个数值答案都用程序复算；解答题每一问 `steps` 的分值之和必须等于该问 `pts`。
 3. 讲解写“为什么”和最常丢分的地方，并用 `lesson` 链接回对应的课或专题。
+4. `npm run check:integrity` 检查题库、模拟卷和真题拆解：选择题下标、填空 `ansText` 能否被 `checkNum` 接受、解答题各步分值之和、图和课文链接、题目 `id` 是否重复、真题链接是否指向存在的题。`npm run build` 在生成高考页面时跑同一套检查，数据有问题会构建失败。GitHub Actions 在 push 和 pull request 上跑这条命令。`npm run check:integrity:fixtures` 用内存里的坏数据确认每条规则都会报错。
 
 ## 协作约定
 

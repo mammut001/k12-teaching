@@ -3,6 +3,7 @@
 import Link from "next/link";
 import * as React from "react";
 
+import { ReportButton } from "@/components/report-button";
 import { cn } from "@/lib/utils";
 
 import { Tag } from "../kit";
@@ -22,6 +23,7 @@ export function Meta({ q, no, pts }: { q: Question; no?: React.ReactNode; pts?: 
       <span className="text-muted-foreground">{q.topic}</span>
       <span className="text-muted-foreground">· {LEVEL[q.level]}</span>
       {pts !== undefined && <span className="text-muted-foreground">· {pts} 分</span>}
+      <ReportButton id={q.id} subject={q.subject} className="ml-1" />
     </div>
   );
 }

@@ -93,6 +93,12 @@ src/
 3. 讲解写“为什么”和最常丢分的地方，并用 `lesson` 链接回对应的课或专题。
 4. `npm run check:integrity` 检查题库、模拟卷和真题拆解：选择题下标、填空 `ansText` 能否被 `checkNum` 接受、解答题各步分值之和、图和课文链接、题目 `id` 是否重复、真题链接是否指向存在的题。`npm run build` 在生成高考页面时跑同一套检查，数据有问题会构建失败。GitHub Actions 在 push 和 pull request 上跑这条命令。`npm run check:integrity:fixtures` 用内存里的坏数据确认每条规则都会报错。
 
+## 报错按钮和质量抽查
+
+- **报错按钮**：题库、模拟卷讲评、错题本里每道题（题号那一行末尾）和每个课程页底部都有“报错”链接，打开一个预填好的反馈表单。表单地址从环境变量 `NEXT_PUBLIC_FEEDBACK_URL` 读（构建时写进页面，改了要重新部署）；没设或为空时不显示任何报错按钮。默认在地址后面加 `id`（题目 id，课程页是 `lesson:<课程>/<slug>`）、`page`（页面网址）、`subject`（学科）三个参数；如果表单要用自己的字段名预填，在地址里写 `{id}`、`{page}`、`{subject}`，会被替换成对应的值。表单要选大陆不用登录就能填的。
+- **检查报错按钮**：`NEXT_PUBLIC_FEEDBACK_URL=https://example.com/form npm run build && npm run check:report` 统计构建出的页面里每道题、每个课程页是否各有一个报错按钮、链接是否带上了预填参数；不设变量构建后用 `npm run check:report -- --expect-none` 确认一个按钮都没有。
+- **质量抽查样本**：`npm run review-sample` 用固定种子每科抽 20 道题和 3 个人教版课程页，写进 `docs/review-sample.md`，留出“审核人、结论、问题”三列给老师填；`npm run review-sample -- --check` 确认文件和当前数据一致。
+
 ## 协作约定
 
 - 物理（`rjb`、`ial`、物理高考专题）和化学、数学由两个会话分别维护，都直接提交到 `main`，推送前先 `git pull --rebase origin main`。

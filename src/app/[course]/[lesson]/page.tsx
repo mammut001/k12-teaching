@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { LessonReport } from "@/components/report-button";
+import { getCourse } from "@/lib/curriculum";
 import { checkLessons, checkStaticFolders } from "@/lib/known-routes.check";
 import { asMetadata, pageHead } from "@/lib/page-meta";
 import { LESSONS } from "@/lessons/registry";
@@ -22,5 +24,10 @@ export default async function LessonPage({ params }: PageProps<"/[course]/[lesso
   const l = LESSONS[course]?.[lesson];
   if (!l) notFound();
   const { Component } = l;
-  return <Component />;
+  return (
+    <>
+      <Component />
+      <LessonReport id={`lesson:${course}/${lesson}`} subject={getCourse(course)?.subject ?? course} />
+    </>
+  );
 }

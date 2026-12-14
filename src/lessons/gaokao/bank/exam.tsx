@@ -22,7 +22,8 @@ const mmss = (ms: number) => {
   return `${h ? `${h}:` : ""}${String(m).padStart(h ? 2 : 1, "0")}:${String(r).padStart(2, "0")}`;
 };
 
-export function MockExam({ paper }: { paper: Paper }) {
+/** `pages`: the paper has its own print and 讲评 pages (every paper in PAPERS; not 随机组卷 or the 摸底). */
+export function MockExam({ paper, pages = paper.id !== "custom" }: { paper: Paper; pages?: boolean }) {
   const [st, setSt, clear] = useStored<ExamState>(examKey(paper.id), EMPTY);
   const [now, setNow] = React.useState(0);
   const [confirm, setConfirm] = React.useState(false);
@@ -100,12 +101,12 @@ export function MockExam({ paper }: { paper: Paper }) {
           <Button variant="fire" size="lg" onClick={() => setSt({ ...EMPTY, start: Date.now() })}>
             开始计时作答
           </Button>
-          {paper.id !== "custom" && (
+          {pages && (
             <Button asChild variant="outline" size="lg">
               <Link href={`/gaokao/moni/${paper.id}/print`}>打印纸质版</Link>
             </Button>
           )}
-          {paper.id !== "custom" && (
+          {pages && (
             <Button asChild variant="ghost" size="lg">
               <Link href={`/gaokao/moni/${paper.id}/jiangping`}>看命题细目与讲评（含答案）</Link>
             </Button>
@@ -116,17 +117,17 @@ export function MockExam({ paper }: { paper: Paper }) {
   }
 
   /* ───────── after hand-in: the report ───────── */
-  if (st.end !== null) return <Report paper={paper} st={st} setSt={setSt} restart={clear} all={all} full={full} />;
+  if (st.end !== null) return <Report paper={paper} pages={pages} st={st} setSt={setSt} restart={clear} all={all} full={full} />;
 
   /* ───────── during the exam ───────── */
   return (
     <div>
       <div className="sticky top-14 z-20 -mx-[max(5vw,16px)] border-b bg-background/95 px-[max(5vw,16px)] py-2.5 backdrop-blur">
-        <div className="flex items-center gap-x-3 sm:gap-x-4">
+        <div className="flex flex-wrap items-center gap-2 sm:gap-x-4">
           <span className={cn("font-mono text-lg font-bold tabular-nums sm:text-xl", left < 10 * 60_000 && "text-carmine")} aria-label="剩余时间">
             {now ? mmss(left) : "--:--"}
           </span>
-          <span className="text-sm whitespace-nowrap text-muted-foreground tabular-nums">
+          <span className="text-sm text-muted-foreground tabular-nums">
             已答 {all.length - unanswered}/{all.length}
           </span>
           <Button variant="outline" size="sm" className="h-9 px-3" aria-expanded={sheet} onClick={() => setSheet((x) => !x)}>
@@ -177,7 +178,7 @@ export function MockExam({ paper }: { paper: Paper }) {
               const flagged = st.flag.includes(q.id);
               return (
                 <article key={q.id} id={q.id} className="scroll-mt-32 rounded-xl border p-4 sm:p-5">
-                  <div className="flex items-center justify-between gap-2 text-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2 text-sm">
                     <span>
                       <b className="text-base">{no(q)}.</b>
                       <span className="ml-2 text-muted-foreground">
@@ -209,7 +210,7 @@ export function MockExam({ paper }: { paper: Paper }) {
                       onChange={(e) => setAnswer(q, e.target.value)}
                       placeholder="答案"
                       aria-label={`第 ${no(q)} 题答案`}
-                      className="mt-3 h-11 w-56 rounded-md border bg-background px-3 text-[16px]"
+                      className="mt-3 h-11 w-full max-w-56 min-w-0 rounded-md border bg-background px-3 text-[16px]"
                     />
                   )}
                   {q.type === "解答" && (
@@ -231,7 +232,7 @@ export function MockExam({ paper }: { paper: Paper }) {
                               }}
                               placeholder={p.ansLabel ? `${p.ansLabel} =（过程写在草稿纸上）` : "最终结果（过程写在草稿纸上）"}
                               aria-label={`第 ${no(q)} 题第 ${i + 1} 问结果`}
-                              className="mt-1.5 h-10 w-64 max-w-full rounded-md border bg-background px-3"
+                              className="mt-1.5 h-10 w-full max-w-64 min-w-0 rounded-md border bg-background px-3"
                             />
                           )}
                         </div>
@@ -255,6 +256,7 @@ export function MockExam({ paper }: { paper: Paper }) {
 
 function Report({
   paper,
+  pages,
   st,
   setSt,
   restart,
@@ -262,6 +264,7 @@ function Report({
   full,
 }: {
   paper: Paper;
+  pages: boolean;
   st: ExamState;
   setSt: (f: (s: ExamState) => ExamState) => void;
   restart: () => void;
@@ -342,7 +345,7 @@ function Report({
             >
               清空，重新考一次
             </Button>
-            {paper.id !== "custom" && (
+            {pages && (
               <Button asChild variant="ghost" size="sm">
                 <Link href={`/gaokao/moni/${paper.id}/jiangping`}>整卷讲评与命题细目</Link>
               </Button>

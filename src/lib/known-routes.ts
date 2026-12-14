@@ -18,7 +18,7 @@ import { COURSES } from "./curriculum";
 export const STATIC_TOP = ["gaokao"] as const;
 
 /** Folders under `src/app/gaokao` that are routes of their own (`moni` and `tiku` only hold dynamic pages). */
-export const GAOKAO_STATIC = ["cuoti", "yicuo", "zhenti", "zujuan"] as const;
+export const GAOKAO_STATIC = ["cuoti", "luxian", "yicuo", "zhenti", "zujuan"] as const;
 
 /** Keys of `BANKS` in `src/lessons/gaokao/bank/index.ts`: /gaokao/tiku/<id>. */
 export const BANK_IDS = ["math", "chem", "physics", "bio", "geo"] as const;

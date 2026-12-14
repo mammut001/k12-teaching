@@ -4,11 +4,9 @@ import { Band } from "@/components/lesson/band";
 import { LessonHeader } from "@/components/lesson/lesson-header";
 import { BANKS, PAPERS } from "@/lessons/gaokao/bank";
 import { MistakeBook } from "@/lessons/gaokao/bank/review";
+import { metadataFor } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "错题本",
-  description: "题库里做错的题和模拟卷里失分的题，自动收集在一起，重做并看讲解。",
-};
+export const metadata: Metadata = metadataFor("/gaokao/cuoti");
 
 export default function MistakePage() {
   return (

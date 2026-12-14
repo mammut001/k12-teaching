@@ -7,10 +7,13 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import type { Rel } from "./index";
+import { ProvinceSelect, useProvince } from "./province-ui";
+import { MINE, matchesPaper, paperOptions, type PaperSel } from "./provinces";
 import { bankKey } from "./score";
 import { useStored } from "./store";
 import { Tex } from "./tex";
-import { checkNum, parseExpr, scoreMulti, type QType, type Question } from "./types";
+import { inBankFilter, parseBankHash, type BankFilter } from "./filter";
+import { checkNum, LEVEL, parseExpr, scoreMulti, type QType, type Question } from "./types";
 import { Explain, Meta, Options, RefLine, Stem } from "./ui";
 
 export type Mark = "ok" | "half" | "bad";
@@ -103,7 +106,7 @@ export function PracticeCard({
             disabled={checked}
             placeholder="例如 3/4、2√3、-1/2、π/6"
             aria-label="填空答案"
-            className="h-11 w-56 rounded-md border bg-background px-3 text-[16px]"
+            className="h-11 w-full max-w-56 min-w-0 rounded-md border bg-background px-3 text-[16px]"
           />
         </div>
       )}
@@ -123,7 +126,7 @@ export function PracticeCard({
                     onChange={(e) => setPartText((t) => t.map((x, j) => (j === i ? e.target.value : x)))}
                     placeholder={p.ansLabel ? `${p.ansLabel} =（可选）` : "最终数值（可选）"}
                     aria-label={`第 ${i + 1} 问最终答案`}
-                    className="h-10 w-44 rounded-md border bg-background px-3"
+                    className="h-10 w-full max-w-44 min-w-0 rounded-md border bg-background px-3"
                   />
                   {show && partText[i].trim() && (
                     <span className={checkNum(partText[i], p.ans, p.tol, p.ansText) ? "text-ok" : "text-carmine"}>
@@ -215,23 +218,24 @@ function subscribeHash(cb: () => void) {
   window.addEventListener("hashchange", cb);
   return () => window.removeEventListener("hashchange", cb);
 }
-function readHashTopic() {
-  const m = /topic=([^&]+)/.exec(window.location.hash);
-  if (!m) return "";
-  try {
-    return decodeURIComponent(m[1]);
-  } catch {
-    return "";
-  }
+function readHash() {
+  return window.location.hash;
 }
 
 export function QuestionBank({ bankId, questions, related }: { bankId: string; questions: Question[]; related?: Record<string, Rel[]> }) {
   const [type, setType] = React.useState<QType | "全部">("全部");
-  // “#topic=数列” in the address (links from the exam report) preselects a topic
-  const hashTopic = React.useSyncExternalStore(subscribeHash, readHashTopic, () => "");
+  // “#topic=数列&level=2” in the address (links from the exam and 摸底 reports) preselects a topic and a level
+  const hash = parseBankHash(React.useSyncExternalStore(subscribeHash, readHash, () => ""));
+  const hashTopic = hash.topic;
   const [topicSel, setTopic] = React.useState<string | null>(null);
+  const [levelSel, setLevel] = React.useState<number | null>(null);
+  const level = levelSel ?? hash.level;
   const [onlyWrong, setOnlyWrong] = React.useState(false);
   const [kw, setKw] = React.useState("");
+  const [paper, setPaper] = React.useState<PaperSel>("全部");
+  const [pr] = useProvince();
+  const papers = React.useMemo(() => paperOptions(questions), [questions]);
+  const mineCount = pr ? questions.filter((q) => matchesPaper(q, MINE, pr)).length : 0;
   const [marks, setMarks, clearMarks] = useStored<Record<string, Mark>>(bankKey(bankId), {});
 
   const topics = React.useMemo(() => ["全部", ...Array.from(new Set(questions.map((q) => q.topic)))], [questions]);
@@ -241,7 +245,8 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
   const list = questions.filter(
     (q) =>
       (type === "全部" || q.type === type) &&
-      (topic === "全部" || q.topic === topic) &&
+      inBankFilter(q, { topic: topic === "全部" ? "" : topic, level: level as BankFilter["level"] }) &&
+      matchesPaper(q, paper, pr) &&
       (!onlyWrong || marks[q.id] === "bad" || marks[q.id] === "half") &&
       words.every((w) => hay(q).includes(w)),
   );
@@ -259,14 +264,42 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
               </Chip>
             ))}
           </div>
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex min-w-0 max-w-full items-center gap-2 text-sm">
             考点
-            <select value={topic} onChange={(e) => setTopic(e.target.value)} className="h-9 rounded-md border bg-background px-2 text-sm">
+            <select value={topic} onChange={(e) => setTopic(e.target.value)} className="h-9 min-w-0 max-w-full rounded-md border bg-background px-2 text-sm">
               {topics.map((t) => (
                 <option key={t}>{t}</option>
               ))}
             </select>
           </label>
+          <label className="flex items-center gap-2 text-sm">
+            难度
+            <select value={level} onChange={(e) => setLevel(Number(e.target.value))} className="h-9 rounded-md border bg-background px-2 text-sm">
+              <option value={0}>全部</option>
+              {([1, 2, 3] as const).map((l) => (
+                <option key={l} value={l}>
+                  {LEVEL[l]}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            卷型
+            <select value={paper} onChange={(e) => setPaper(e.target.value)} className="h-9 rounded-md border bg-background px-2 text-sm" data-filter="paper">
+              <option value="全部">全部</option>
+              {pr && (
+                <option value={MINE}>
+                  参照{pr.name}考的卷（{mineCount}）
+                </option>
+              )}
+              {papers.map(([t, n]) => (
+                <option key={t} value={t}>
+                  参照{t}（{n}）
+                </option>
+              ))}
+            </select>
+          </label>
+          <ProvinceSelect label="省份" />
           <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={onlyWrong} onChange={(e) => setOnlyWrong(e.target.checked)} className="size-4" />
             只看错题
@@ -277,7 +310,7 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
             onChange={(e) => setKw(e.target.value)}
             placeholder="搜题干关键词，如 抛物线、滴定"
             aria-label="搜索题目"
-            className="h-9 w-56 rounded-md border bg-background px-3 text-sm"
+            className="h-9 w-56 min-w-0 max-w-full rounded-md border bg-background px-3 text-sm"
           />
           <span className="ml-auto text-sm tabular-nums text-muted-foreground">
             已做 {done} / {questions.length} · 做对 {ok}
@@ -290,7 +323,13 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
         </div>
       </div>
       <div className="mt-5 grid gap-4">
-        {list.length === 0 && <p className="text-muted-foreground">没有符合条件的题。</p>}
+        {list.length === 0 && (
+          <p className="text-muted-foreground">
+            {paper === MINE && pr && mineCount === 0
+              ? `这个题库里还没有写明参照${pr.name}所考试卷的题。大多数题是按新高考通用题型原创的，各省都适用，可以把“卷型”换回“全部”。`
+              : "没有符合条件的题。"}
+          </p>
+        )}
         {list.map((q) => (
           <PracticeCard
             key={q.id}

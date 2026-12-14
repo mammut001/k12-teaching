@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { Badge } from "@/components/ui/badge";
 import { chapterCount, COURSES, getCourse, readyLessons } from "@/lib/curriculum";
+import { asMetadata, pageHead } from "@/lib/page-meta";
 import { cn } from "@/lib/utils";
 
 export function generateStaticParams() {
@@ -11,8 +12,8 @@ export function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: PageProps<"/[course]">): Promise<Metadata> {
-  const c = getCourse((await params).course);
-  return c ? { title: c.title, description: c.blurb } : {};
+  const head = pageHead(`/${(await params).course}`);
+  return head ? asMetadata(head) : {};
 }
 
 export default async function CoursePage({ params }: PageProps<"/[course]">) {

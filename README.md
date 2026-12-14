@@ -61,7 +61,7 @@ src/
 | `/gaokao/moni/<id>/print` | `src/app/gaokao/moni/[paper]/print/page.tsx` | 打印版：试卷 + 另起一页的参考答案与评分标准 |
 | `/gaokao/moni/<id>/jiangping` | `src/app/gaokao/moni/[paper]/jiangping/page.tsx` | 讲评：命题细目表（题型、考点、难度、命题依据）、难度与考点分布、逐题答案和讲解（`bank/review-paper.tsx`） |
 | `/gaokao/cuoti` | `src/app/gaokao/cuoti/page.tsx` | 错题本：题库错题和模拟卷失分题，重做到对为止；可打印（附答案和讲解） |
-| `/gaokao/zujuan` | `src/app/gaokao/zujuan/page.tsx` | 随机组卷：按学科、考点、题量抽题限时小测 |
+| `/gaokao/zujuan` | `src/app/gaokao/zujuan/page.tsx` | 随机组卷：按学科、考点、题量抽题限时小测；组好后可复制分享链接（`?bank=…&ids=…&min=…`，见 `bank/share.ts`），打开同一链接的人做同一套题 |
 | `/gaokao/yicuo` | `src/app/gaokao/yicuo/page.tsx` | 易错点清单：从讲解里自动汇总（讲解中写“易错：……”即可收录） |
 
 大题专题仍是普通课程页（`/rjb/gk-*`、`/math/gk-*`、`/chem/gk-*`），在 `curriculum.ts` 的 `wl-gk`、`sx-gk`、`hx-gk` 三本“书”里，专题页的公共组件在 `src/lessons/gaokao/kit.tsx`。
@@ -73,6 +73,8 @@ src/
 - `figures.tsx`：“如图”的示意图（SVG），题目里写 `fig: "<key>"`。
 - `practice.tsx` 题库页，`exam.tsx` 模拟卷，`review.tsx` 错题本，`score.ts` 判分，`store.ts` 本地记录（localStorage，读写都有 try/catch）。
 - `math.ts`、`chem.ts`、`physics.ts`、`bio.ts` 是题库，`math-paper-*.ts`、`chem-paper-*.ts`、`physics-paper-*.ts`、`bio-paper-*.ts` 是模拟卷，都在 `index.ts` 的 `BANKS`、`PAPERS` 里注册；注册后总览页和静态路由自动出现。物理题的示意图在 `physics-figures.tsx`，并入 `FIGS`。
+
+- `provinces.ts`：31 个省份各考哪套卷（数学新课标Ⅰ卷 / Ⅱ卷 / 京津沪自主命题，选考科目谁命题），每行标确定程度（官方、多源一致、未确认）和来源编号；`paperTags` 从题目 `ref` 里认出参照的真题卷别。`province-ui.tsx` 是省份选择、模拟卷卡片上的卷型标签和题库的“卷型”筛选，省份只存在 localStorage（`gk-province`）。每年新的分组公布后改 `PROVINCES` 和 `SOURCES`，再跑 `npm run check:provinces`。
 
 页面之间的互相链接都是自动算出来的，不用手写：
 

@@ -4,7 +4,6 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
   { href: "/rjb", label: "物理" },
-  { href: "/ial", label: "IAL" },
   { href: "/chem", label: "化学" },
   { href: "/math", label: "数学" },
   { href: "/bio", label: "生物" },

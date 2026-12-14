@@ -482,7 +482,7 @@ export const BIO_BANK: Question[] = [
     stem: t`某植物在黑暗中每小时释放 CO₂ 6 mg，在一定光照下每小时吸收 CO₂ 30 mg。每天光照 10 h、黑暗 14 h，一昼夜积累的葡萄糖约为 ____ mg。（保留一位小数）`,
     ans: (216 * 180) / 264,
     tol: 0.2,
-    ansText: "约 147.3",
+    ansText: "147.3",
     explain: [t`一昼夜净吸收 CO₂ = 30 × 10 − 6 × 14 = 216 mg。`, t`6CO₂ → C₆H₁₂O₆：216 × 180 ÷ 264 ≈ 147.3 mg。`],
     lesson: L("gk-guanghe", "高考专题：光合作用与细胞呼吸"),
   },

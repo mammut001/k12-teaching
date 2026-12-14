@@ -2,8 +2,7 @@ import Link from "next/link";
 
 import { Band, BandTitle } from "@/components/lesson/band";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardTitle } from "@/components/ui/card";
-import { chapterCount, COURSES, readyLessons } from "@/lib/curriculum";
+import { COURSES } from "@/lib/curriculum";
 
 /** Static strobe picture: a ball thrown horizontally, drawn on graph paper. */
 function HeroFigure() {
@@ -72,10 +71,10 @@ export default function Home() {
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild variant="fire" size="lg">
-                <Link href="/rjb/pingpao">从平抛运动开始</Link>
+                <Link href="/rjb">进入人教物理</Link>
               </Button>
               <Button asChild variant="outline" size="lg">
-                <Link href="/ial/1a-1">IAL 1A.1 速度与加速度</Link>
+                <Link href="/gaokao">进入高考专区</Link>
               </Button>
             </div>
           </div>
@@ -84,46 +83,16 @@ export default function Home() {
       </Band>
 
       <Band ruled>
-        <BandTitle title="六套课程，一个网站" sub="物理两套，化学、数学、生物、地理各一套，同一种结构。目录里标“可以学”的章节已经上线，其余在制作中。" />
+        <BandTitle title="六套课程，一个网站" sub="物理两套，化学、数学、生物、地理各一套，同一种结构。点进一门课，目录里是这一门的全部章节。" />
         <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {COURSES.map((c) => {
-            const ready = readyLessons(c);
-            const total = chapterCount(c);
-            return (
-              <Card key={c.id} className="gap-3 p-5 sm:p-6">
-                <span className="text-sm font-medium text-muted-foreground">{c.subject}</span>
-                <CardTitle className="-mt-2 text-2xl font-bold">{c.title}</CardTitle>
-                <CardContent className="text-muted-foreground">{c.blurb}</CardContent>
-                <div>
-                  <div className="flex justify-between text-sm">
-                    <span>进度</span>
-                    <span className="tabular-nums">
-                      {ready.length} / {total} 章
-                    </span>
-                  </div>
-                  <div className="mt-1 h-2 overflow-hidden rounded-full bg-muted">
-                    <div className="h-full rounded-full bg-carmine" style={{ width: `${(ready.length / total) * 100}%` }} />
-                  </div>
-                </div>
-                {ready.length === 0 && <p className="text-sm text-muted-foreground">第一节正在制作中。</p>}
-                <ul className="grid gap-1">
-                  {ready.map(({ book, chapter }) => (
-                    <li key={chapter.slug}>
-                      <Link href={`/${c.id}/${chapter.slug}`} className="-mx-2 block rounded-md px-2 py-1.5 hover:bg-muted">
-                        <b className="font-semibold">{chapter.title}</b>
-                        <span className="ml-2 text-sm text-muted-foreground">
-                          {book.title} · {chapter.interactive}
-                        </span>
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-                <Link href={`/${c.id}`} className="mt-auto text-sm font-medium text-prussian hover:underline">
-                  查看全部 {total} 章目录 →
-                </Link>
-              </Card>
-            );
-          })}
+          {COURSES.map((c) => (
+            <Link key={c.id} href={`/${c.id}`} className="group flex flex-col rounded-xl border p-5 hover:bg-muted sm:p-6">
+              <span className="text-sm font-medium text-muted-foreground">{c.subject}</span>
+              <h3 className="mt-1 text-2xl font-bold">{c.title}</h3>
+              <p className="mt-2 flex-1 text-muted-foreground">{c.blurb}</p>
+              <span className="mt-4 text-sm font-medium text-prussian group-hover:underline">进入目录 →</span>
+            </Link>
+          ))}
         </div>
       </Band>
 
@@ -138,7 +107,7 @@ export default function Home() {
         </div>
         <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-4">
           {[
-            { t: "大题专题", d: "物理 6 类、数学 6 类、化学 4 类大题：真题出处、三级台阶、互动图和按得分点批改的例题。", href: "/gaokao#zhuanti", cta: "看专题" },
+            { t: "大题专题", d: "物理、数学、化学、生物、地理都有大题专题：真题出处、三级台阶、互动图和按得分点批改的例题。", href: "/gaokao#zhuanti", cta: "看专题" },
             { t: "真题拆解", d: "2024–2026 年真题考了什么、说明了什么，以及照着同一题型写的原创仿题。", href: "/gaokao/zhenti", cta: "看拆解" },
             { t: "题库", d: "按新高考题型写的原创题，按考点筛选，当场判分，每题有讲解和易错点。", href: "/gaokao#tiku", cta: "去刷题" },
             { t: "模拟卷", d: "整卷限时作答，自动判分，按考点给出得分率和该回去补的课；每套卷附命题细目表和逐题讲评。", href: "/gaokao#moni", cta: "去考一场" },

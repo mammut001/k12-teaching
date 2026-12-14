@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 import type { Rel } from "./index";
+import { ProvinceSelect, useProvince } from "./province-ui";
+import { MINE, matchesPaper, paperOptions, type PaperSel } from "./provinces";
 import { bankKey } from "./score";
 import { useStored } from "./store";
 import { Tex } from "./tex";
@@ -230,6 +232,10 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
   const level = levelSel ?? hash.level;
   const [onlyWrong, setOnlyWrong] = React.useState(false);
   const [kw, setKw] = React.useState("");
+  const [paper, setPaper] = React.useState<PaperSel>("全部");
+  const [pr] = useProvince();
+  const papers = React.useMemo(() => paperOptions(questions), [questions]);
+  const mineCount = pr ? questions.filter((q) => matchesPaper(q, MINE, pr)).length : 0;
   const [marks, setMarks, clearMarks] = useStored<Record<string, Mark>>(bankKey(bankId), {});
 
   const topics = React.useMemo(() => ["全部", ...Array.from(new Set(questions.map((q) => q.topic)))], [questions]);
@@ -240,6 +246,7 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
     (q) =>
       (type === "全部" || q.type === type) &&
       inBankFilter(q, { topic: topic === "全部" ? "" : topic, level: level as BankFilter["level"] }) &&
+      matchesPaper(q, paper, pr) &&
       (!onlyWrong || marks[q.id] === "bad" || marks[q.id] === "half") &&
       words.every((w) => hay(q).includes(w)),
   );
@@ -277,6 +284,23 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
             </select>
           </label>
           <label className="flex items-center gap-2 text-sm">
+            卷型
+            <select value={paper} onChange={(e) => setPaper(e.target.value)} className="h-9 rounded-md border bg-background px-2 text-sm" data-filter="paper">
+              <option value="全部">全部</option>
+              {pr && (
+                <option value={MINE}>
+                  参照{pr.name}考的卷（{mineCount}）
+                </option>
+              )}
+              {papers.map(([t, n]) => (
+                <option key={t} value={t}>
+                  参照{t}（{n}）
+                </option>
+              ))}
+            </select>
+          </label>
+          <ProvinceSelect label="省份" />
+          <label className="flex items-center gap-2 text-sm">
             <input type="checkbox" checked={onlyWrong} onChange={(e) => setOnlyWrong(e.target.checked)} className="size-4" />
             只看错题
           </label>
@@ -299,7 +323,13 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
         </div>
       </div>
       <div className="mt-5 grid gap-4">
-        {list.length === 0 && <p className="text-muted-foreground">没有符合条件的题。</p>}
+        {list.length === 0 && (
+          <p className="text-muted-foreground">
+            {paper === MINE && pr && mineCount === 0
+              ? `这个题库里还没有写明参照${pr.name}所考试卷的题。大多数题是按新高考通用题型原创的，各省都适用，可以把“卷型”换回“全部”。`
+              : "没有符合条件的题。"}
+          </p>
+        )}
         {list.map((q) => (
           <PracticeCard
             key={q.id}

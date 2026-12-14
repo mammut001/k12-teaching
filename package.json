@@ -12,8 +12,9 @@
     "check:hosts": "tsx scripts/check-hosts.ts",
     "check:integrity": "tsx scripts/check-question-integrity.ts",
     "check:integrity:fixtures": "tsx scripts/question-integrity-fixtures.ts",
-    "check:diagnostic": "tsx scripts/diagnostic-check.ts",
-    "check:share": "tsx scripts/check-share-links.ts"
+    "check:share": "tsx scripts/check-share-links.ts",
+    "check:provinces": "tsx scripts/check-provinces.ts",
+    "check:diagnostic": "tsx scripts/diagnostic-check.ts"
   },
   "dependencies": {
     "@radix-ui/react-slider": "^1.6.4",

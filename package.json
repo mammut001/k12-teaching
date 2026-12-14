@@ -8,7 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "check:integrity": "tsx scripts/check-question-integrity.ts",
-    "check:integrity:fixtures": "tsx scripts/question-integrity-fixtures.ts"
+    "check:integrity:fixtures": "tsx scripts/question-integrity-fixtures.ts",
+    "check:report": "tsx scripts/check-report-buttons.ts",
+    "review-sample": "tsx scripts/review-sample.ts"
   },
   "dependencies": {
     "@radix-ui/react-slider": "^1.6.4",

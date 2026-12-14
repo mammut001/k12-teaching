@@ -82,6 +82,24 @@ export default function Home() {
         </div>
       </Band>
 
+      {/* 摸底入口 */}
+      <Band ruled className="py-6">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 rounded-xl border-2 border-carmine p-5">
+          <div>
+            <h2 className="text-xl font-bold">不知道先补哪块？先做 25 分钟数学摸底</h2>
+            <p className="mt-1 text-[15px] text-muted-foreground">15 道题，覆盖高考数学六个核心板块。交卷后按板块排出得分率，告诉你先补哪块、看哪节课、做哪几道题。</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button asChild variant="fire">
+              <Link href="/gaokao/zhenduan/math">先做 25 分钟摸底</Link>
+            </Button>
+            <Button asChild variant="outline">
+              <Link href="/gaokao/luxian">看复习路线</Link>
+            </Button>
+          </div>
+        </div>
+      </Band>
+
       <Band ruled>
         <BandTitle title="六套课程，一个网站" sub="物理两套，化学、数学、生物、地理各一套，同一种结构。点进一门课，目录里是这一门的全部章节。" />
         <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">

@@ -7,15 +7,15 @@ import { FIGS } from "@/lessons/gaokao/bank/figures";
 import { PrintButton } from "@/lessons/gaokao/bank/print-button";
 import { Tex } from "@/lessons/gaokao/bank/tex";
 import { objPoints, type Question } from "@/lessons/gaokao/bank/types";
+import { asMetadata, pageHead } from "@/lib/page-meta";
 
 export function generateStaticParams() {
   return Object.keys(PAPERS).map((paper) => ({ paper }));
 }
 
 export async function generateMetadata({ params }: PageProps<"/gaokao/moni/[paper]/print">): Promise<Metadata> {
-  const { paper } = await params;
-  const p = PAPERS[paper];
-  return p ? { title: `${p.title}（打印版）` } : {};
+  const head = pageHead(`/gaokao/moni/${(await params).paper}/print`);
+  return head ? asMetadata(head) : {};
 }
 
 const L = "ABCDEFGH";

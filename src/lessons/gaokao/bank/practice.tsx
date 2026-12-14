@@ -105,7 +105,7 @@ export function PracticeCard({
             disabled={checked}
             placeholder="例如 3/4、2√3、-1/2、π/6"
             aria-label="填空答案"
-            className="h-11 w-56 rounded-md border bg-background px-3 text-[16px]"
+            className="h-11 w-full max-w-56 min-w-0 rounded-md border bg-background px-3 text-[16px]"
           />
         </div>
       )}
@@ -125,7 +125,7 @@ export function PracticeCard({
                     onChange={(e) => setPartText((t) => t.map((x, j) => (j === i ? e.target.value : x)))}
                     placeholder={p.ansLabel ? `${p.ansLabel} =（可选）` : "最终数值（可选）"}
                     aria-label={`第 ${i + 1} 问最终答案`}
-                    className="h-10 w-44 rounded-md border bg-background px-3"
+                    className="h-10 w-full max-w-44 min-w-0 rounded-md border bg-background px-3"
                   />
                   {show && partText[i].trim() && (
                     <span className={checkNum(partText[i], p.ans, p.tol, p.ansText) ? "text-ok" : "text-carmine"}>
@@ -266,9 +266,9 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
               </Chip>
             ))}
           </div>
-          <label className="flex items-center gap-2 text-sm">
+          <label className="flex min-w-0 max-w-full items-center gap-2 text-sm">
             考点
-            <select value={topic} onChange={(e) => setTopic(e.target.value)} className="h-9 rounded-md border bg-background px-2 text-sm">
+            <select value={topic} onChange={(e) => setTopic(e.target.value)} className="h-9 min-w-0 max-w-full rounded-md border bg-background px-2 text-sm">
               {topics.map((t) => (
                 <option key={t}>{t}</option>
               ))}
@@ -301,7 +301,7 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
             onChange={(e) => setKw(e.target.value)}
             placeholder="搜题干关键词，如 抛物线、滴定"
             aria-label="搜索题目"
-            className="h-9 w-56 rounded-md border bg-background px-3 text-sm"
+            className="h-9 w-56 min-w-0 max-w-full rounded-md border bg-background px-3 text-sm"
           />
           <span className="ml-auto text-sm tabular-nums text-muted-foreground">
             已做 {done} / {questions.length} · 做对 {ok}

@@ -114,16 +114,22 @@ const unknownDynamic = routes.filter((r) => r.includes("[") && !EXPAND[r] && !NO
 const sitePages = routes.filter((r) => !NOT_INDEXED.has(r)).flatMap((r) => (EXPAND[r] ? EXPAND[r]() : r.includes("[") ? [] : [r]));
 
 // ---- sitemap（阶段 1 之后才有 src/app/sitemap.ts） ----
-async function sitemapCount(): Promise<number | null> {
+async function sitemapPaths(): Promise<string[] | null> {
   const file = path.join(APP, "sitemap.ts");
   if (!fs.existsSync(file)) return null;
   const mod = await import(file);
-  const entries = await mod.default();
-  return Array.isArray(entries) ? entries.length : null;
+  const entries: { url: string }[] = await mod.default();
+  return entries.map((e) => new URL(e.url).pathname.replace(/(.)\/$/, "$1"));
 }
 
 async function main() {
-  const sitemapUrls = await sitemapCount();
+  const sm = await sitemapPaths();
+  const sitemapUrls = sm ? sm.length : null;
+  const sitemapDiff = sm && {
+    missing: sitePages.filter((p) => !sm.includes(p)),
+    extra: sm.filter((p) => !sitePages.includes(p)),
+    duplicates: sm.filter((p, i) => sm.indexOf(p) !== i),
+  };
   const data = {
     generatedAt: new Date().toISOString(),
     banks,
@@ -138,6 +144,7 @@ async function main() {
     lessonPageTotal: lessonPaths.length,
     sitePages: { total: sitePages.length, routeFiles: routes, unexpandedDynamicRoutes: unknownDynamic },
     sitemapUrls,
+    sitemapDiff,
   };
 
   if (process.argv.includes("--json")) {
@@ -180,6 +187,7 @@ async function main() {
       ["课程页数", data.lessonPageTotal],
       ["全站可收录页面数（不含打印版）", data.sitePages.total],
       ["sitemap 网址数", sitemapUrls ?? "（还没有 sitemap）"],
+      ["sitemap 缺的页面 / 多出的网址 / 重复", sitemapDiff ? `${sitemapDiff.missing.length} / ${sitemapDiff.extra.length} / ${sitemapDiff.duplicates.length}` : "—"],
     ],
   );
   if (unknownDynamic.length) console.warn(`\n警告：这些动态路由没有展开规则，没算进页面数：${unknownDynamic.join(", ")}`);

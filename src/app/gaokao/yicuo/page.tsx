@@ -7,8 +7,9 @@ import { BANKS, PAPERS } from "@/lessons/gaokao/bank";
 import { Tex } from "@/lessons/gaokao/bank/tex";
 
 export const metadata: Metadata = {
-  title: "易错点清单",
-  description: "从题库和模拟卷的讲解里汇总的易错点，按学科和考点排好，每条都能点回原题。",
+  title: "高考易错点清单：按学科和考点汇总",
+  description: "从高考题库和模拟卷的讲解里汇总的物理、化学、数学、生物、地理易错点，按学科和考点排好，每条都能点回原题。",
+  alternates: { canonical: "/gaokao/yicuo" },
 };
 
 type Item = { text: string; href: string; from: string };

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 
 import { checkLessons, checkStaticFolders } from "@/lib/known-routes.check";
 import { LESSONS } from "@/lessons/registry";
+import { lessonMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   checkLessons(LESSONS);
@@ -13,7 +14,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/[course]/[lesson]">): Promise<Metadata> {
   const { course, lesson } = await params;
   const l = LESSONS[course]?.[lesson];
-  return l ? { title: l.title, description: l.description } : {};
+  return l ? lessonMetadata(course, lesson, l) : {};
 }
 
 export default async function LessonPage({ params }: PageProps<"/[course]/[lesson]">) {

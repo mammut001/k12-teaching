@@ -8,8 +8,9 @@ import { MyProgress } from "@/lessons/gaokao/bank/progress";
 import { BIO, CHEM, GEO, MATH, RJB, type Course } from "@/lib/curriculum";
 
 export const metadata: Metadata = {
-  title: "高考专区",
-  description: "高考大题专题、原创题库（带讲解）和限时模拟卷：从课本上的一步题，走到考场上的综合题。",
+  title: "高考专区：大题专题、真题拆解、题库与模拟卷",
+  description: "高考物理、化学、数学、生物、地理的大题专题、真题拆解、原创题库（带讲解）和限时模拟卷：从课本上的一步题，走到考场上的综合题。",
+  alternates: { canonical: "/gaokao" },
 };
 
 const STEPS = [

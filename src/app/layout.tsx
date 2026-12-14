@@ -3,11 +3,20 @@ import { Analytics } from "@vercel/analytics/next";
 
 import { SiteFooter, SiteHeader } from "@/components/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
+import { SITE_NAME, SITE_URL } from "@/lib/seo";
 import "./globals.css";
 
+/** Baidu 站长平台的验证码；没设这个环境变量时不输出验证 meta。 */
+const baiduVerification = process.env.NEXT_PUBLIC_BAIDU_SITE_VERIFICATION;
+
 export const metadata: Metadata = {
-  title: { default: "K12 互动讲义", template: "%s · K12 互动讲义" },
-  description: "高中物理（人教版、Edexcel IAL）和高中化学（人教版）的互动讲义：每节一个能动手的模拟，加先猜后验和分步提示练习。",
+  metadataBase: new URL(SITE_URL),
+  title: { default: "高考互动讲义和题库：物理、化学、数学、生物、地理", template: `%s · ${SITE_NAME}` },
+  description:
+    "给高考生的互动讲义和题库：人教版高中物理、化学、数学、生物、地理每章一节互动课，加高考大题专题、真题拆解、原创题库和限时模拟卷，全部免费、不用登录。",
+  applicationName: SITE_NAME,
+  formatDetection: { telephone: false },
+  ...(baiduVerification ? { verification: { other: { "baidu-site-verification": baiduVerification } } } : {}),
 };
 
 export const viewport: Viewport = {
@@ -22,12 +31,6 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="zh-CN" suppressHydrationWarning>
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        {/* eslint-disable-next-line @next/next/no-page-custom-font */}
-        <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet" />
-      </head>
       <body className="flex min-h-svh flex-col antialiased">
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
           <SiteHeader />

@@ -8,6 +8,7 @@ import { BANKS, relatedInPapers, typeCount } from "@/lessons/gaokao/bank";
 import { assertShippedQuestions } from "@/lessons/gaokao/bank/check-integrity";
 import { QuestionBank } from "@/lessons/gaokao/bank/practice";
 import { checkBankIds } from "@/lib/known-routes.check";
+import { bankMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   checkBankIds(Object.keys(BANKS));
@@ -18,7 +19,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/gaokao/tiku/[subject]">): Promise<Metadata> {
   const { subject } = await params;
   const b = BANKS[subject];
-  return b ? { title: `高考${b.title}`, description: b.lede } : {};
+  return b ? bankMetadata(subject, b) : {};
 }
 
 export default async function BankPage({ params }: PageProps<"/gaokao/tiku/[subject]">) {

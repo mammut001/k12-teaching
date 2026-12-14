@@ -6,6 +6,7 @@ import { LessonHeader } from "@/components/lesson/lesson-header";
 import { PAPERS } from "@/lessons/gaokao/bank";
 import { PaperReview } from "@/lessons/gaokao/bank/review-paper";
 import { zhentiFor } from "@/lessons/gaokao/bank/zhenti";
+import { reviewMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return Object.keys(PAPERS).map((paper) => ({ paper }));
@@ -14,7 +15,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/gaokao/moni/[paper]/jiangping">): Promise<Metadata> {
   const { paper } = await params;
   const p = PAPERS[paper];
-  return p ? { title: `${p.title} · 讲评`, description: `${p.title}的命题细目表、难度与考点分布，以及逐题答案和讲解。` } : {};
+  return p ? reviewMetadata(paper, p) : {};
 }
 
 export default async function PaperReviewPage({ params }: PageProps<"/gaokao/moni/[paper]/jiangping">) {

@@ -6,8 +6,9 @@ import { BANKS } from "@/lessons/gaokao/bank";
 import { CustomTest } from "@/lessons/gaokao/bank/custom";
 
 export const metadata: Metadata = {
-  title: "随机组卷",
-  description: "从题库里按考点和题量随机抽题，组成一套限时小测，交卷自动判分。",
+  title: "高考随机组卷：按考点抽题限时小测",
+  description: "从高考物理、化学、数学、生物、地理题库里按考点和题量随机抽题，组成一套限时小测，交卷自动判分。",
+  alternates: { canonical: "/gaokao/zujuan" },
 };
 
 export default function CustomPage() {

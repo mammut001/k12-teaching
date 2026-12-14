@@ -4,7 +4,6 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 const NAV = [
   { href: "/rjb", label: "物理" },
-  { href: "/ial", label: "IAL" },
   { href: "/chem", label: "化学" },
   { href: "/math", label: "数学" },
   { href: "/bio", label: "生物" },
@@ -42,7 +41,7 @@ export function SiteHeader() {
             <circle cx="19" cy="19" r="3" fill="var(--red)" />
             <path d="M3 3v18h18" fill="none" stroke="currentColor" strokeWidth="1.5" />
           </svg>
-          <span className="hidden min-[520px]:inline">K12 互动讲义</span>
+          <span className="hidden min-[520px]:inline">高考互动讲义</span>
         </Link>
         <nav className="ml-auto hidden items-center gap-1 whitespace-nowrap text-sm lg:flex">
           <NavLinks />

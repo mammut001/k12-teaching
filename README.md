@@ -97,6 +97,18 @@ src/
 - 提交作者统一为 `mammut001 <dongpei110@gmail.com>`，不加 `Co-Authored-By`。
 - 共用文件（`src/app/page.tsx`、`src/components/site-header.tsx`、`src/app/gaokao/page.tsx`、`src/lessons/registry.ts`、`src/lib/curriculum.ts`）改动尽量小，只增加自己学科的条目。
 
+## 统计和上线前检查
+
+- `npm run stats`：题库、模拟卷、课程页和全站页面数，以及 sitemap 网址数和页面清单是否一致。`npm run -s stats -- --json` 只输出 JSON。
+- `npm run check:site`（先 `npm run build`）：检查构建出的每个页面都有标题和描述、标题不重复，以及没有从第三方域名加载字体、样式或脚本（Google Fonts、jsDelivr、unpkg 等在大陆常打不开）。
+
+页面标题和描述统一在 `src/lib/seo.ts` 里生成。`/sitemap.xml` 和 `/robots.txt` 由 `src/app/sitemap.ts`、`src/app/robots.ts` 生成。
+
+可选的环境变量（在 Vercel 项目设置里配）：
+
+- `NEXT_PUBLIC_SITE_URL`：网站正式地址，绑定自己的域名后设置，sitemap、robots 和 canonical 链接都用它；不设时用 https://succeed-in-gaokao.vercel.app。
+- `NEXT_PUBLIC_BAIDU_SITE_VERIFICATION`：百度站长平台给的验证码，设了才输出 `baidu-site-verification` meta。
+
 ## 本地开发
 
 ```bash

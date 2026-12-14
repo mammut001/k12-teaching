@@ -7,6 +7,7 @@ import { FIGS } from "@/lessons/gaokao/bank/figures";
 import { PrintButton } from "@/lessons/gaokao/bank/print-button";
 import { Tex } from "@/lessons/gaokao/bank/tex";
 import { objPoints, type Question } from "@/lessons/gaokao/bank/types";
+import { printMetadata } from "@/lib/seo";
 
 export function generateStaticParams() {
   return Object.keys(PAPERS).map((paper) => ({ paper }));
@@ -15,7 +16,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/gaokao/moni/[paper]/print">): Promise<Metadata> {
   const { paper } = await params;
   const p = PAPERS[paper];
-  return p ? { title: `${p.title}（打印版）` } : {};
+  return p ? printMetadata(p) : {};
 }
 
 const L = "ABCDEFGH";

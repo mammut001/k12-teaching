@@ -6,8 +6,9 @@ import { BANKS, PAPERS } from "@/lessons/gaokao/bank";
 import { MistakeBook } from "@/lessons/gaokao/bank/review";
 
 export const metadata: Metadata = {
-  title: "错题本",
-  description: "题库里做错的题和模拟卷里失分的题，自动收集在一起，重做并看讲解。",
+  title: "高考错题本：错题和失分题重做到对",
+  description: "高考物理、化学、数学、生物、地理题库里做错的题和模拟卷里失分的题，自动收集在一起，重做并看讲解，可打印。",
+  alternates: { canonical: "/gaokao/cuoti" },
 };
 
 export default function MistakePage() {

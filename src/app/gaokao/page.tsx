@@ -6,11 +6,9 @@ import { Button } from "@/components/ui/button";
 import { BANKS, PAPERS, typeCount } from "@/lessons/gaokao/bank";
 import { MyProgress } from "@/lessons/gaokao/bank/progress";
 import { BIO, CHEM, GEO, MATH, RJB, type Course } from "@/lib/curriculum";
+import { metadataFor } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "高考专区",
-  description: "高考大题专题、原创题库（带讲解）和限时模拟卷：从课本上的一步题，走到考场上的综合题。",
-};
+export const metadata: Metadata = metadataFor("/gaokao");
 
 const STEPS = [
   {

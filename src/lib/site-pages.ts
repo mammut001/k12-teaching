@@ -16,6 +16,8 @@ export type SitePageKind =
   | "cuoti"
   | "yicuo"
   | "zujuan"
+  | "luxian"
+  | "zhenduan"
   | "bank"
   | "paper"
   | "jiangping";
@@ -36,6 +38,7 @@ export function sitePages(): SitePage[] {
   for (const id of GAOKAO_STATIC) {
     pages.push({ path: `/gaokao/${id}`, kind: id });
   }
+  pages.push({ path: "/gaokao/zhenduan/math", kind: "zhenduan" });
   for (const id of Object.keys(BANKS)) pages.push({ path: `/gaokao/tiku/${id}`, kind: "bank" });
   for (const id of Object.keys(PAPERS)) {
     pages.push({ path: `/gaokao/moni/${id}`, kind: "paper" });

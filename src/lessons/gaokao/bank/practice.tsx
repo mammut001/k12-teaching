@@ -12,7 +12,8 @@ import { MINE, matchesPaper, paperOptions, type PaperSel } from "./provinces";
 import { bankKey } from "./score";
 import { useStored } from "./store";
 import { Tex } from "./tex";
-import { checkNum, parseExpr, scoreMulti, type QType, type Question } from "./types";
+import { inBankFilter, parseBankHash, type BankFilter } from "./filter";
+import { checkNum, LEVEL, parseExpr, scoreMulti, type QType, type Question } from "./types";
 import { Explain, Meta, Options, RefLine, Stem } from "./ui";
 
 export type Mark = "ok" | "half" | "bad";
@@ -217,21 +218,18 @@ function subscribeHash(cb: () => void) {
   window.addEventListener("hashchange", cb);
   return () => window.removeEventListener("hashchange", cb);
 }
-function readHashTopic() {
-  const m = /topic=([^&]+)/.exec(window.location.hash);
-  if (!m) return "";
-  try {
-    return decodeURIComponent(m[1]);
-  } catch {
-    return "";
-  }
+function readHash() {
+  return window.location.hash;
 }
 
 export function QuestionBank({ bankId, questions, related }: { bankId: string; questions: Question[]; related?: Record<string, Rel[]> }) {
   const [type, setType] = React.useState<QType | "全部">("全部");
-  // “#topic=数列” in the address (links from the exam report) preselects a topic
-  const hashTopic = React.useSyncExternalStore(subscribeHash, readHashTopic, () => "");
+  // “#topic=数列&level=2” in the address (links from the exam and 摸底 reports) preselects a topic and a level
+  const hash = parseBankHash(React.useSyncExternalStore(subscribeHash, readHash, () => ""));
+  const hashTopic = hash.topic;
   const [topicSel, setTopic] = React.useState<string | null>(null);
+  const [levelSel, setLevel] = React.useState<number | null>(null);
+  const level = levelSel ?? hash.level;
   const [onlyWrong, setOnlyWrong] = React.useState(false);
   const [kw, setKw] = React.useState("");
   const [paper, setPaper] = React.useState<PaperSel>("全部");
@@ -247,7 +245,7 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
   const list = questions.filter(
     (q) =>
       (type === "全部" || q.type === type) &&
-      (topic === "全部" || q.topic === topic) &&
+      inBankFilter(q, { topic: topic === "全部" ? "" : topic, level: level as BankFilter["level"] }) &&
       matchesPaper(q, paper, pr) &&
       (!onlyWrong || marks[q.id] === "bad" || marks[q.id] === "half") &&
       words.every((w) => hay(q).includes(w)),
@@ -271,6 +269,17 @@ export function QuestionBank({ bankId, questions, related }: { bankId: string; q
             <select value={topic} onChange={(e) => setTopic(e.target.value)} className="h-9 min-w-0 max-w-full rounded-md border bg-background px-2 text-sm">
               {topics.map((t) => (
                 <option key={t}>{t}</option>
+              ))}
+            </select>
+          </label>
+          <label className="flex items-center gap-2 text-sm">
+            难度
+            <select value={level} onChange={(e) => setLevel(Number(e.target.value))} className="h-9 rounded-md border bg-background px-2 text-sm">
+              <option value={0}>全部</option>
+              {([1, 2, 3] as const).map((l) => (
+                <option key={l} value={l}>
+                  {LEVEL[l]}
+                </option>
               ))}
             </select>
           </label>

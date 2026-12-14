@@ -22,7 +22,8 @@ const mmss = (ms: number) => {
   return `${h ? `${h}:` : ""}${String(m).padStart(h ? 2 : 1, "0")}:${String(r).padStart(2, "0")}`;
 };
 
-export function MockExam({ paper }: { paper: Paper }) {
+/** `pages`: the paper has its own print and 讲评 pages (every paper in PAPERS; not 随机组卷 or the 摸底). */
+export function MockExam({ paper, pages = paper.id !== "custom" }: { paper: Paper; pages?: boolean }) {
   const [st, setSt, clear] = useStored<ExamState>(examKey(paper.id), EMPTY);
   const [now, setNow] = React.useState(0);
   const [confirm, setConfirm] = React.useState(false);
@@ -100,12 +101,12 @@ export function MockExam({ paper }: { paper: Paper }) {
           <Button variant="fire" size="lg" onClick={() => setSt({ ...EMPTY, start: Date.now() })}>
             开始计时作答
           </Button>
-          {paper.id !== "custom" && (
+          {pages && (
             <Button asChild variant="outline" size="lg">
               <Link href={`/gaokao/moni/${paper.id}/print`}>打印纸质版</Link>
             </Button>
           )}
-          {paper.id !== "custom" && (
+          {pages && (
             <Button asChild variant="ghost" size="lg">
               <Link href={`/gaokao/moni/${paper.id}/jiangping`}>看命题细目与讲评（含答案）</Link>
             </Button>
@@ -116,7 +117,7 @@ export function MockExam({ paper }: { paper: Paper }) {
   }
 
   /* ───────── after hand-in: the report ───────── */
-  if (st.end !== null) return <Report paper={paper} st={st} setSt={setSt} restart={clear} all={all} full={full} />;
+  if (st.end !== null) return <Report paper={paper} pages={pages} st={st} setSt={setSt} restart={clear} all={all} full={full} />;
 
   /* ───────── during the exam ───────── */
   return (
@@ -255,6 +256,7 @@ export function MockExam({ paper }: { paper: Paper }) {
 
 function Report({
   paper,
+  pages,
   st,
   setSt,
   restart,
@@ -262,6 +264,7 @@ function Report({
   full,
 }: {
   paper: Paper;
+  pages: boolean;
   st: ExamState;
   setSt: (f: (s: ExamState) => ExamState) => void;
   restart: () => void;
@@ -342,7 +345,7 @@ function Report({
             >
               清空，重新考一次
             </Button>
-            {paper.id !== "custom" && (
+            {pages && (
               <Button asChild variant="ghost" size="sm">
                 <Link href={`/gaokao/moni/${paper.id}/jiangping`}>整卷讲评与命题细目</Link>
               </Button>

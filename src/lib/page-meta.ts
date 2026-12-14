@@ -105,6 +105,22 @@ export function pageHead(path: string): PageHead | null {
     };
   }
 
+  if (parts.length === 2 && parts[1] === "luxian") {
+    return {
+      path,
+      title: "高考复习路线 · 数学物理化学生物地理章节与题型三轮安排",
+      description: `从现在到 2027 年 6 月 7 日高考的复习节奏：一轮按章节补漏到 2 月底，二轮按题型练专题（3 到 4 月），三轮整卷（5 月到考前），覆盖${FIVE}。`,
+    };
+  }
+  if (parts.length === 3 && parts[1] === "zhenduan" && parts[2] === "math") {
+    return {
+      path,
+      title: "高考数学摸底 · 25 分钟测出薄弱章节和题型",
+      description:
+        "25 分钟、15 道单选和填空的高考数学摸底，覆盖函数与导数、三角函数与解三角形、数列、立体几何、圆锥曲线、概率统计六个板块。交卷后按板块排出得分率，给出该补的章节和该练的题型。",
+    };
+  }
+
   if (parts[1] === "tiku" && parts.length === 3) {
     const bank = BANKS[parts[2]];
     if (!bank) return null;

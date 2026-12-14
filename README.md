@@ -74,6 +74,8 @@ src/
 - `practice.tsx` 题库页，`exam.tsx` 模拟卷，`review.tsx` 错题本，`score.ts` 判分，`store.ts` 本地记录（localStorage，读写都有 try/catch）。
 - `math.ts`、`chem.ts`、`physics.ts`、`bio.ts` 是题库，`math-paper-*.ts`、`chem-paper-*.ts`、`physics-paper-*.ts`、`bio-paper-*.ts` 是模拟卷，都在 `index.ts` 的 `BANKS`、`PAPERS` 里注册；注册后总览页和静态路由自动出现。物理题的示意图在 `physics-figures.tsx`，并入 `FIGS`。
 
+- `provinces.ts`：31 个省份各考哪套卷（数学新课标Ⅰ卷 / Ⅱ卷 / 京津沪自主命题，选考科目谁命题），每行标确定程度（官方、多源一致、未确认）和来源编号；`paperTags` 从题目 `ref` 里认出参照的真题卷别。`province-ui.tsx` 是省份选择、模拟卷卡片上的卷型标签和题库的“卷型”筛选，省份只存在 localStorage（`gk-province`）。每年新的分组公布后改 `PROVINCES` 和 `SOURCES`，再跑 `npm run check:provinces`。
+
 页面之间的互相链接都是自动算出来的，不用手写：
 
 - 讲评页支持 `…/jiangping#r-<题目 id>` 直达并自动展开那道题；题库每题讲解后列出“模拟卷里同考点的题”（`index.ts` 的 `relatedInPapers`，按 `subject` + `topic` 匹配）。

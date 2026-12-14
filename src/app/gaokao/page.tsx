@@ -5,6 +5,8 @@ import { Band, BandTitle } from "@/components/lesson/band";
 import { Button } from "@/components/ui/button";
 import { BANKS, PAPERS, typeCount } from "@/lessons/gaokao/bank";
 import { MyProgress } from "@/lessons/gaokao/bank/progress";
+import { PaperFitBadge, ProvincePanel } from "@/lessons/gaokao/bank/province-ui";
+import { paperTagOfPaper } from "@/lessons/gaokao/bank/provinces";
 import { BIO, CHEM, GEO, MATH, RJB, type Course } from "@/lib/curriculum";
 
 export const metadata: Metadata = {
@@ -73,6 +75,11 @@ export default function GaokaoHub() {
         </ol>
       </Band>
 
+      <Band ruled id="juanxing" className="scroll-mt-14">
+        <BandTitle title="我考哪套卷" sub="各省用的高考试卷不一样：数学有新课标Ⅰ卷、Ⅱ卷和北京、天津、上海的自主命题卷，物理、化学、生物、地理多数省份自己出卷。选一下省份，模拟卷和题库会按你那套卷标注。只保存在这台设备的浏览器里。" />
+        <ProvincePanel />
+      </Band>
+
       <Band ruled>
         <div className="flex flex-wrap items-end justify-between gap-3">
           <div>
@@ -104,6 +111,7 @@ export default function GaokaoHub() {
                   return (
                     <div key={p.id} className="flex flex-col rounded-xl border p-5">
                       <h4 className="text-xl font-bold">{p.title}</h4>
+                      <PaperFitBadge tag={paperTagOfPaper(p)} subject={p.subject} />
                       <p className="mt-0.5 text-sm font-semibold tabular-nums">
                         {total} 分 · {p.minutes} 分钟 · {qs.length} 题
                       </p>

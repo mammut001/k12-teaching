@@ -4,11 +4,9 @@ import { Band } from "@/components/lesson/band";
 import { LessonHeader } from "@/components/lesson/lesson-header";
 import { BANKS } from "@/lessons/gaokao/bank";
 import { CustomTest } from "@/lessons/gaokao/bank/custom";
+import { metadataFor } from "@/lib/page-meta";
 
-export const metadata: Metadata = {
-  title: "随机组卷",
-  description: "从题库里按考点和题量随机抽题，组成一套限时小测，交卷自动判分。",
-};
+export const metadata: Metadata = metadataFor("/gaokao/zujuan");
 
 export default function CustomPage() {
   return (

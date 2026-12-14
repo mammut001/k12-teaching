@@ -3,6 +3,12 @@ import Link from "next/link";
 import { Band, BandTitle } from "@/components/lesson/band";
 import { Button } from "@/components/ui/button";
 import { COURSES } from "@/lib/curriculum";
+import { metadataFor } from "@/lib/page-meta";
+
+export const metadata = metadataFor("/");
+
+/** IAL stays at /ial. It is last in the course list, and it is not in the header. */
+const COURSE_CARDS = [...COURSES.filter((course) => course.id !== "ial"), ...COURSES.filter((course) => course.id === "ial")];
 
 /** Static strobe picture: a ball thrown horizontally, drawn on graph paper. */
 function HeroFigure() {
@@ -65,16 +71,16 @@ export default function Home() {
       <Band>
         <div className="grid items-center gap-8 md:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
           <div>
-            <h1 className="text-[clamp(38px,6vw,60px)] font-bold tracking-[-0.01em]">K12 互动讲义</h1>
+            <h1 className="text-[clamp(38px,6vw,60px)] font-bold tracking-[-0.01em]">给高考生的互动讲义和题库</h1>
             <p className="mt-4 max-w-[34em] text-lg text-muted-foreground">
-              高中物理（人教版 2019、Edexcel IAL）、高中化学（人教版 2019）、高中数学（人教 A 版 2019）、高中生物学和高中地理（人教版 2019），放在同一个网站里。每一节都有一个能拖、能按的模拟，先猜后验的小题，以及只给下一步提示、不直接给答案的练习。
+              给准备 2027 年高考的高中生。数学、物理、化学、生物、地理每章一份能拖动的讲义；高考专区里按题型刷题、限时做整卷。
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Button asChild variant="fire" size="lg">
-                <Link href="/rjb">进入人教物理</Link>
+                <Link href="/gaokao">高考专区</Link>
               </Button>
-              <Button asChild variant="outline" size="lg">
-                <Link href="/gaokao">进入高考专区</Link>
+              <Button asChild variant="fire" size="lg">
+                <Link href="/math">数学</Link>
               </Button>
             </div>
           </div>
@@ -85,7 +91,7 @@ export default function Home() {
       <Band ruled>
         <BandTitle title="六套课程，一个网站" sub="物理两套，化学、数学、生物、地理各一套，同一种结构。点进一门课，目录里是这一门的全部章节。" />
         <div className="mt-6 grid gap-5 md:grid-cols-2 xl:grid-cols-3">
-          {COURSES.map((c) => (
+          {COURSE_CARDS.map((c) => (
             <Link key={c.id} href={`/${c.id}`} className="group flex flex-col rounded-xl border p-5 hover:bg-muted sm:p-6">
               <span className="text-sm font-medium text-muted-foreground">{c.subject}</span>
               <h3 className="mt-1 text-2xl font-bold">{c.title}</h3>
